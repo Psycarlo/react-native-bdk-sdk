@@ -4349,6 +4349,130 @@ const FfiConverterTypeDerivationInfo = (() => {
   return new FFIConverter();
 })();
 
+/**
+ * Options for [`ElectrumClient::with_options`].
+ */
+export type ElectrumClientOptions = {
+  /**
+   * Scripts sent per batch request in syncs and full scans (at least 1).
+   * Larger batches cut round trips, which matters most on high-latency
+   * links such as Tor. Servers may cap or throttle large batches.
+   */
+  batchSize: bigint;
+  /**
+   * Seconds to connect, or to wait on a single read or write, before the
+   * call fails (at least 1). A failed call is retried once on a new
+   * connection, so a stalled call fails after about twice this. `None`
+   * waits forever, so a stalled server blocks the client, and every later
+   * call that uses it, indefinitely.
+   */
+  timeoutSecs?: bigint;
+};
+
+/**
+ * Generated factory for {@link ElectrumClientOptions} record objects.
+ */
+export const ElectrumClientOptions = (() => {
+  const defaults = () => ({
+    batchSize: BigInt("1"),
+    timeoutSecs: undefined,
+  });
+  const create = (() => {
+    return uniffiCreateRecord<
+      ElectrumClientOptions,
+      ReturnType<typeof defaults>
+    >(defaults);
+  })();
+  return Object.freeze({
+    create,
+    new: create,
+    defaults: () => Object.freeze(defaults()) as Partial<ElectrumClientOptions>,
+  });
+})();
+
+const FfiConverterTypeElectrumClientOptions = (() => {
+  type TypeName = ElectrumClientOptions;
+  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+    readFromCursor(c: Cursor): TypeName {
+      return {
+        batchSize: FfiConverterUInt64.readFromCursor(c),
+        timeoutSecs: FfiConverterOptionalUInt64.readFromCursor(c),
+      };
+    }
+    writeIntoCursor(value: TypeName, c: Cursor): void {
+      FfiConverterUInt64.writeIntoCursor(value.batchSize, c);
+      FfiConverterOptionalUInt64.writeIntoCursor(value.timeoutSecs, c);
+    }
+    allocationSize(value: TypeName): number {
+      return (
+        FfiConverterUInt64.allocationSize(value.batchSize) +
+        FfiConverterOptionalUInt64.allocationSize(value.timeoutSecs)
+      );
+    }
+  }
+  return new FFIConverter();
+})();
+
+/**
+ * Options for [`EsploraClient::with_options`].
+ */
+export type EsploraClientOptions = {
+  /**
+   * HTTP requests run at once in syncs and full scans (at least 1).
+   * Public servers may rate-limit many parallel requests.
+   */
+  parallelRequests: bigint;
+  /**
+   * Seconds a single HTTP request may take before it fails (at least 1).
+   * `None` waits forever.
+   */
+  timeoutSecs?: bigint;
+};
+
+/**
+ * Generated factory for {@link EsploraClientOptions} record objects.
+ */
+export const EsploraClientOptions = (() => {
+  const defaults = () => ({
+    parallelRequests: BigInt("1"),
+    timeoutSecs: undefined,
+  });
+  const create = (() => {
+    return uniffiCreateRecord<
+      EsploraClientOptions,
+      ReturnType<typeof defaults>
+    >(defaults);
+  })();
+  return Object.freeze({
+    create,
+    new: create,
+    defaults: () => Object.freeze(defaults()) as Partial<EsploraClientOptions>,
+  });
+})();
+
+const FfiConverterTypeEsploraClientOptions = (() => {
+  type TypeName = EsploraClientOptions;
+  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+    readFromCursor(c: Cursor): TypeName {
+      return {
+        parallelRequests: FfiConverterUInt64.readFromCursor(c),
+        timeoutSecs: FfiConverterOptionalUInt64.readFromCursor(c),
+      };
+    }
+    writeIntoCursor(value: TypeName, c: Cursor): void {
+      FfiConverterUInt64.writeIntoCursor(value.parallelRequests, c);
+      FfiConverterOptionalUInt64.writeIntoCursor(value.timeoutSecs, c);
+    }
+    allocationSize(value: TypeName): number {
+      return (
+        FfiConverterUInt64.allocationSize(value.parallelRequests) +
+        FfiConverterOptionalUInt64.allocationSize(value.timeoutSecs)
+      );
+    }
+  }
+  return new FFIConverter();
+})();
+
 export type KeychainInfo = {
   keychain: KeychainKind;
   descriptor: string;
@@ -5944,13 +6068,11 @@ export class ElectrumClient
   }
 
   /**
-   * Connect to an Electrum server, sending up to `batch_size` scripts per
-   * request in syncs and full scans. Larger batches cut round trips, which
-   * matters most on high-latency links such as Tor.
+   * Connect to an Electrum server with a batch size and timeout.
    */
   static withOptions(
     url: string,
-    batchSize: bigint
+    options: ElectrumClientOptions
   ): ElectrumClientLike /*throws*/ {
     return FfiConverterTypeElectrumClient.lift(
       uniffiCaller.rustCallWithError(
@@ -5960,8 +6082,8 @@ export class ElectrumClient
         /*caller:*/ (callStatus) => {
           return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_electrumclient_with_options(
             FfiConverterString.lower(url, nativeModule().rustbuffer_alloc),
-            FfiConverterUInt64.lower(
-              batchSize,
+            FfiConverterTypeElectrumClientOptions.lower(
+              options,
               nativeModule().rustbuffer_alloc
             ),
             callStatus
@@ -6100,12 +6222,11 @@ export class EsploraClient
   }
 
   /**
-   * Connect to an Esplora server, running up to `parallel_requests` HTTP
-   * requests at once in syncs and full scans.
+   * Connect to an Esplora server with a request parallelism and timeout.
    */
   static withOptions(
     url: string,
-    parallelRequests: bigint
+    options: EsploraClientOptions
   ): EsploraClientLike /*throws*/ {
     return FfiConverterTypeEsploraClient.lift(
       uniffiCaller.rustCallWithError(
@@ -6115,8 +6236,8 @@ export class EsploraClient
         /*caller:*/ (callStatus) => {
           return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_esploraclient_with_options(
             FfiConverterString.lower(url, nativeModule().rustbuffer_alloc),
-            FfiConverterUInt64.lower(
-              parallelRequests,
+            FfiConverterTypeEsploraClientOptions.lower(
+              options,
               nativeModule().rustbuffer_alloc
             ),
             callStatus
@@ -8612,6 +8733,13 @@ export interface WalletLike {
    * Sync only the given scripts, outpoints and txids against Electrum.
    * Scripts are named by keychain position and must already be revealed.
    * Use [`Wallet::sync_with_electrum`] to check every revealed script.
+   *
+   * Only the chosen scripts are checked for transactions that left the
+   * mempool: a txid given on its own is updated if the server knows it,
+   * and left as is if not. To notice a dropped or replaced unconfirmed
+   * transaction, include a script it pays to or spends from. After a
+   * reorg, confirmed transactions of other scripts may show as unconfirmed
+   * or go missing until a full sync.
    */
   syncScriptsWithElectrum(
     client: ElectrumClientLike,
@@ -8623,6 +8751,13 @@ export interface WalletLike {
    * Sync only the given scripts, outpoints and txids against Esplora.
    * Scripts are named by keychain position and must already be revealed.
    * Use [`Wallet::sync_with_esplora`] to check every revealed script.
+   *
+   * Only the chosen scripts are checked for transactions that left the
+   * mempool: a txid given on its own is updated if the server knows it,
+   * and left as is if not. To notice a dropped or replaced unconfirmed
+   * transaction, include a script it pays to or spends from. After a
+   * reorg, confirmed transactions of other scripts may show as unconfirmed
+   * or go missing until a full sync.
    */
   syncScriptsWithEsplora(
     client: EsploraClientLike,
@@ -10186,6 +10321,13 @@ export class Wallet extends UniffiAbstractObject implements WalletLike {
    * Sync only the given scripts, outpoints and txids against Electrum.
    * Scripts are named by keychain position and must already be revealed.
    * Use [`Wallet::sync_with_electrum`] to check every revealed script.
+   *
+   * Only the chosen scripts are checked for transactions that left the
+   * mempool: a txid given on its own is updated if the server knows it,
+   * and left as is if not. To notice a dropped or replaced unconfirmed
+   * transaction, include a script it pays to or spends from. After a
+   * reorg, confirmed transactions of other scripts may show as unconfirmed
+   * or go missing until a full sync.
    */
   async syncScriptsWithElectrum(
     client: ElectrumClientLike,
@@ -10238,6 +10380,13 @@ export class Wallet extends UniffiAbstractObject implements WalletLike {
    * Sync only the given scripts, outpoints and txids against Esplora.
    * Scripts are named by keychain position and must already be revealed.
    * Use [`Wallet::sync_with_esplora`] to check every revealed script.
+   *
+   * Only the chosen scripts are checked for transactions that left the
+   * mempool: a txid given on its own is updated if the server knows it,
+   * and left as is if not. To notice a dropped or replaced unconfirmed
+   * transaction, include a script it pays to or spends from. After a
+   * reorg, confirmed transactions of other scripts may show as unconfirmed
+   * or go missing until a full sync.
    */
   async syncScriptsWithEsplora(
     client: EsploraClientLike,
@@ -11537,7 +11686,7 @@ function uniffiEnsureInitialized() {
   }
   if (
     nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_electrumclient_with_options() !==
-    39905
+    54404
   ) {
     throw new UniffiInternalError.ApiChecksumMismatch(
       "uniffi_bdk_ffi_checksum_constructor_electrumclient_with_options"
@@ -11553,7 +11702,7 @@ function uniffiEnsureInitialized() {
   }
   if (
     nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_esploraclient_with_options() !==
-    2511
+    61482
   ) {
     throw new UniffiInternalError.ApiChecksumMismatch(
       "uniffi_bdk_ffi_checksum_constructor_esploraclient_with_options"
@@ -12634,7 +12783,7 @@ function uniffiEnsureInitialized() {
   }
   if (
     nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_sync_scripts_with_electrum() !==
-    57712
+    44817
   ) {
     throw new UniffiInternalError.ApiChecksumMismatch(
       "uniffi_bdk_ffi_checksum_method_wallet_sync_scripts_with_electrum"
@@ -12642,7 +12791,7 @@ function uniffiEnsureInitialized() {
   }
   if (
     nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_sync_scripts_with_esplora() !==
-    47791
+    52509
   ) {
     throw new UniffiInternalError.ApiChecksumMismatch(
       "uniffi_bdk_ffi_checksum_method_wallet_sync_scripts_with_esplora"
@@ -12733,7 +12882,9 @@ export default Object.freeze({
     FfiConverterTypeDerivationInfo,
     FfiConverterTypeDescriptorTemplate,
     FfiConverterTypeElectrumClient,
+    FfiConverterTypeElectrumClientOptions,
     FfiConverterTypeEsploraClient,
+    FfiConverterTypeEsploraClientOptions,
     FfiConverterTypeFinalizeInputOutcome,
     FfiConverterTypeFinalizeInputResult,
     FfiConverterTypeFinalizePsbtOutcome,

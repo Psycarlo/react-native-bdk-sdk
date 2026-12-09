@@ -367,7 +367,7 @@ interface NativeModuleInterface {
   ): bigint;
   ubrn_uniffi_bdk_ffi_fn_constructor_electrumclient_with_options(
     url: Uint8Array,
-    batchSize: bigint,
+    options: Uint8Array,
     uniffi_out_err: UniffiRustCallStatus
   ): bigint;
   ubrn_uniffi_bdk_ffi_fn_constructor_esploraclient_new(
@@ -376,7 +376,7 @@ interface NativeModuleInterface {
   ): bigint;
   ubrn_uniffi_bdk_ffi_fn_constructor_esploraclient_with_options(
     url: Uint8Array,
-    parallelRequests: bigint,
+    options: Uint8Array,
     uniffi_out_err: UniffiRustCallStatus
   ): bigint;
   ubrn_uniffi_bdk_ffi_fn_method_finalizer_finalize(

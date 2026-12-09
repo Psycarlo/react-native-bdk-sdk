@@ -4531,6 +4531,56 @@ export declare const DerivationInfo: Readonly<{
     new: (partial: Partial<DerivationInfo> & Required<Omit<DerivationInfo, never>>) => DerivationInfo;
     defaults: () => Partial<DerivationInfo>;
 }>;
+/**
+ * Options for [`ElectrumClient::with_options`].
+ */
+export type ElectrumClientOptions = {
+    /**
+     * Scripts sent per batch request in syncs and full scans (at least 1).
+     * Larger batches cut round trips, which matters most on high-latency
+     * links such as Tor. Servers may cap or throttle large batches.
+     */
+    batchSize: bigint;
+    /**
+     * Seconds to connect, or to wait on a single read or write, before the
+     * call fails (at least 1). A failed call is retried once on a new
+     * connection, so a stalled call fails after about twice this. `None`
+     * waits forever, so a stalled server blocks the client, and every later
+     * call that uses it, indefinitely.
+     */
+    timeoutSecs?: bigint;
+};
+/**
+ * Generated factory for {@link ElectrumClientOptions} record objects.
+ */
+export declare const ElectrumClientOptions: Readonly<{
+    create: (partial: Partial<ElectrumClientOptions> & Required<Omit<ElectrumClientOptions, "batchSize" | "timeoutSecs">>) => ElectrumClientOptions;
+    new: (partial: Partial<ElectrumClientOptions> & Required<Omit<ElectrumClientOptions, "batchSize" | "timeoutSecs">>) => ElectrumClientOptions;
+    defaults: () => Partial<ElectrumClientOptions>;
+}>;
+/**
+ * Options for [`EsploraClient::with_options`].
+ */
+export type EsploraClientOptions = {
+    /**
+     * HTTP requests run at once in syncs and full scans (at least 1).
+     * Public servers may rate-limit many parallel requests.
+     */
+    parallelRequests: bigint;
+    /**
+     * Seconds a single HTTP request may take before it fails (at least 1).
+     * `None` waits forever.
+     */
+    timeoutSecs?: bigint;
+};
+/**
+ * Generated factory for {@link EsploraClientOptions} record objects.
+ */
+export declare const EsploraClientOptions: Readonly<{
+    create: (partial: Partial<EsploraClientOptions> & Required<Omit<EsploraClientOptions, "parallelRequests" | "timeoutSecs">>) => EsploraClientOptions;
+    new: (partial: Partial<EsploraClientOptions> & Required<Omit<EsploraClientOptions, "parallelRequests" | "timeoutSecs">>) => EsploraClientOptions;
+    defaults: () => Partial<EsploraClientOptions>;
+}>;
 export type KeychainInfo = {
     keychain: KeychainKind;
     descriptor: string;
@@ -5152,11 +5202,9 @@ export declare class ElectrumClient extends UniffiAbstractObject implements Elec
      */
     constructor(url: string);
     /**
-     * Connect to an Electrum server, sending up to `batch_size` scripts per
-     * request in syncs and full scans. Larger batches cut round trips, which
-     * matters most on high-latency links such as Tor.
+     * Connect to an Electrum server with a batch size and timeout.
      */
-    static withOptions(url: string, batchSize: bigint): ElectrumClientLike;
+    static withOptions(url: string, options: ElectrumClientOptions): ElectrumClientLike;
     uniffiDestroy(): void;
     static instanceOf(obj_: any): obj_ is ElectrumClient;
 }
@@ -5184,10 +5232,9 @@ export declare class EsploraClient extends UniffiAbstractObject implements Esplo
      */
     constructor(url: string);
     /**
-     * Connect to an Esplora server, running up to `parallel_requests` HTTP
-     * requests at once in syncs and full scans.
+     * Connect to an Esplora server with a request parallelism and timeout.
      */
-    static withOptions(url: string, parallelRequests: bigint): EsploraClientLike;
+    static withOptions(url: string, options: EsploraClientOptions): EsploraClientLike;
     uniffiDestroy(): void;
     static instanceOf(obj_: any): obj_ is EsploraClient;
 }
@@ -5854,6 +5901,13 @@ export interface WalletLike {
      * Sync only the given scripts, outpoints and txids against Electrum.
      * Scripts are named by keychain position and must already be revealed.
      * Use [`Wallet::sync_with_electrum`] to check every revealed script.
+     *
+     * Only the chosen scripts are checked for transactions that left the
+     * mempool: a txid given on its own is updated if the server knows it,
+     * and left as is if not. To notice a dropped or replaced unconfirmed
+     * transaction, include a script it pays to or spends from. After a
+     * reorg, confirmed transactions of other scripts may show as unconfirmed
+     * or go missing until a full sync.
      */
     syncScriptsWithElectrum(client: ElectrumClientLike, request: SyncScriptsRequest, inspector: SyncProgressInspector | undefined, asyncOpts_?: {
         signal: AbortSignal;
@@ -5862,6 +5916,13 @@ export interface WalletLike {
      * Sync only the given scripts, outpoints and txids against Esplora.
      * Scripts are named by keychain position and must already be revealed.
      * Use [`Wallet::sync_with_esplora`] to check every revealed script.
+     *
+     * Only the chosen scripts are checked for transactions that left the
+     * mempool: a txid given on its own is updated if the server knows it,
+     * and left as is if not. To notice a dropped or replaced unconfirmed
+     * transaction, include a script it pays to or spends from. After a
+     * reorg, confirmed transactions of other scripts may show as unconfirmed
+     * or go missing until a full sync.
      */
     syncScriptsWithEsplora(client: EsploraClientLike, request: SyncScriptsRequest, inspector: SyncProgressInspector | undefined, asyncOpts_?: {
         signal: AbortSignal;
@@ -6034,6 +6095,13 @@ export declare class Wallet extends UniffiAbstractObject implements WalletLike {
      * Sync only the given scripts, outpoints and txids against Electrum.
      * Scripts are named by keychain position and must already be revealed.
      * Use [`Wallet::sync_with_electrum`] to check every revealed script.
+     *
+     * Only the chosen scripts are checked for transactions that left the
+     * mempool: a txid given on its own is updated if the server knows it,
+     * and left as is if not. To notice a dropped or replaced unconfirmed
+     * transaction, include a script it pays to or spends from. After a
+     * reorg, confirmed transactions of other scripts may show as unconfirmed
+     * or go missing until a full sync.
      */
     syncScriptsWithElectrum(client: ElectrumClientLike, request: SyncScriptsRequest, inspector: SyncProgressInspector | undefined, asyncOpts_?: {
         signal: AbortSignal;
@@ -6042,6 +6110,13 @@ export declare class Wallet extends UniffiAbstractObject implements WalletLike {
      * Sync only the given scripts, outpoints and txids against Esplora.
      * Scripts are named by keychain position and must already be revealed.
      * Use [`Wallet::sync_with_esplora`] to check every revealed script.
+     *
+     * Only the chosen scripts are checked for transactions that left the
+     * mempool: a txid given on its own is updated if the server knows it,
+     * and left as is if not. To notice a dropped or replaced unconfirmed
+     * transaction, include a script it pays to or spends from. After a
+     * reorg, confirmed transactions of other scripts may show as unconfirmed
+     * or go missing until a full sync.
      */
     syncScriptsWithEsplora(client: EsploraClientLike, request: SyncScriptsRequest, inspector: SyncProgressInspector | undefined, asyncOpts_?: {
         signal: AbortSignal;
@@ -6274,7 +6349,21 @@ declare const _default: Readonly<{
             lower(value: DescriptorTemplate, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeElectrumClient: FfiConverterObject<ElectrumClientLike>;
+        FfiConverterTypeElectrumClientOptions: {
+            readFromCursor(c: Cursor): ElectrumClientOptions;
+            writeIntoCursor(value: ElectrumClientOptions, c: Cursor): void;
+            allocationSize(value: ElectrumClientOptions): number;
+            lift(value: UniffiByteArray): ElectrumClientOptions;
+            lower(value: ElectrumClientOptions, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
+        };
         FfiConverterTypeEsploraClient: FfiConverterObject<EsploraClientLike>;
+        FfiConverterTypeEsploraClientOptions: {
+            readFromCursor(c: Cursor): EsploraClientOptions;
+            writeIntoCursor(value: EsploraClientOptions, c: Cursor): void;
+            allocationSize(value: EsploraClientOptions): number;
+            lift(value: UniffiByteArray): EsploraClientOptions;
+            lower(value: EsploraClientOptions, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
+        };
         FfiConverterTypeFinalizeInputOutcome: {
             readFromCursor(c: Cursor): FinalizeInputOutcome;
             writeIntoCursor(value: FinalizeInputOutcome, c: Cursor): void;

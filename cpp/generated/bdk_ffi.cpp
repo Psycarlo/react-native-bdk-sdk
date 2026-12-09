@@ -194,7 +194,7 @@ extern "C" {
     );
     /*handle*/ uint64_t uniffi_bdk_ffi_fn_constructor_electrumclient_with_options(
         RustBuffer url, 
-        uint64_t batch_size, 
+        RustBuffer options, 
         RustCallStatus *uniffi_out_err
     );
     /*handle*/ uint64_t uniffi_bdk_ffi_fn_clone_esploraclient(
@@ -211,7 +211,7 @@ extern "C" {
     );
     /*handle*/ uint64_t uniffi_bdk_ffi_fn_constructor_esploraclient_with_options(
         RustBuffer url, 
-        uint64_t parallel_requests, 
+        RustBuffer options, 
         RustCallStatus *uniffi_out_err
     );
     /*handle*/ uint64_t uniffi_bdk_ffi_fn_clone_kyotoclient(
@@ -8594,7 +8594,7 @@ jsi::Value NativeBdkFfi::cpp_uniffi_bdk_ffi_fn_constructor_electrumclient_new(js
 }
 jsi::Value NativeBdkFfi::cpp_uniffi_bdk_ffi_fn_constructor_electrumclient_with_options(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
         RustCallStatus status = uniffi::bdk_ffi::Bridging<RustCallStatus>::rustSuccess(rt);
-        auto value = uniffi_bdk_ffi_fn_constructor_electrumclient_with_options(uniffi::bdk_ffi::Bridging<RustBuffer>::fromJs(rt, callInvoker, args[0]), uniffi_jsi::Bridging<uint64_t>::fromJs(rt, callInvoker, args[1]), 
+        auto value = uniffi_bdk_ffi_fn_constructor_electrumclient_with_options(uniffi::bdk_ffi::Bridging<RustBuffer>::fromJs(rt, callInvoker, args[0]), uniffi::bdk_ffi::Bridging<RustBuffer>::fromJs(rt, callInvoker, args[1]), 
             &status
         );
         uniffi::bdk_ffi::Bridging<RustCallStatus>::copyIntoJs(rt, callInvoker, status, args[count - 1]);
@@ -8634,7 +8634,7 @@ jsi::Value NativeBdkFfi::cpp_uniffi_bdk_ffi_fn_constructor_esploraclient_new(jsi
 }
 jsi::Value NativeBdkFfi::cpp_uniffi_bdk_ffi_fn_constructor_esploraclient_with_options(jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count) {
         RustCallStatus status = uniffi::bdk_ffi::Bridging<RustCallStatus>::rustSuccess(rt);
-        auto value = uniffi_bdk_ffi_fn_constructor_esploraclient_with_options(uniffi::bdk_ffi::Bridging<RustBuffer>::fromJs(rt, callInvoker, args[0]), uniffi_jsi::Bridging<uint64_t>::fromJs(rt, callInvoker, args[1]), 
+        auto value = uniffi_bdk_ffi_fn_constructor_esploraclient_with_options(uniffi::bdk_ffi::Bridging<RustBuffer>::fromJs(rt, callInvoker, args[0]), uniffi::bdk_ffi::Bridging<RustBuffer>::fromJs(rt, callInvoker, args[1]), 
             &status
         );
         uniffi::bdk_ffi::Bridging<RustCallStatus>::copyIntoJs(rt, callInvoker, status, args[count - 1]);

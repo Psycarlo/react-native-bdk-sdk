@@ -99,30 +99,52 @@ export type TxDetailsN = {
 };
 /** Pass a URL string (creates temp connection) or a BdkElectrumClient (reuses). */
 export type ElectrumInput = string | BdkElectrumClient;
-export type ElectrumClientOptions = {
+export type BdkElectrumClientOptions = {
     /**
-     * Scripts sent per batch request in syncs and full scans (default 1).
-     * Larger batches cut round trips, which matters most over Tor.
+     * Scripts sent per batch request in syncs and full scans: a whole number,
+     * at least 1 (default 1). Larger batches cut round trips, which matters most over Tor. Servers may
+     * cap or throttle large batches.
      */
     batchSize?: number;
+    /**
+     * Seconds to connect, or to wait on a single read or write, before the
+     * call fails: a whole number, at least 1 (default: wait forever). A failed
+     * call is retried once on a new connection, so a stalled call fails after
+     * about twice this. Without it a stalled server blocks the client, and
+     * every later call that uses it, indefinitely.
+     */
+    timeoutSecs?: number;
 };
 export declare class BdkElectrumClient {
     private readonly inner;
-    constructor(url: string, options?: ElectrumClientOptions);
+    constructor(url: string, options?: BdkElectrumClientOptions);
     get raw(): ElectrumClientLike;
 }
 /** Pass a URL string (creates temp client) or a BdkEsploraClient (reuses). */
 export type EsploraInput = string | BdkEsploraClient;
-export type EsploraClientOptions = {
-    /** HTTP requests run at once in syncs and full scans (default 1). */
+export type BdkEsploraClientOptions = {
+    /**
+     * HTTP requests run at once in syncs and full scans: a whole number, at
+     * least 1 (default 1). Public servers may rate-limit many parallel requests.
+     */
     parallelRequests?: number;
+    /**
+     * Seconds a single HTTP request may take before it fails: a whole number,
+     * at least 1 (default: no limit).
+     */
+    timeoutSecs?: number;
 };
 export declare class BdkEsploraClient {
     private readonly inner;
-    constructor(url: string, options?: EsploraClientOptions);
+    constructor(url: string, options?: BdkEsploraClientOptions);
     get raw(): EsploraClientLike;
 }
-/** Cancels a sync, full scan or partial sync when `signal` aborts. */
+/**
+ * Cancels a sync, full scan or partial sync when `signal` aborts: the promise
+ * rejects and the wallet is left unchanged. Electrum requests already sent
+ * cannot be interrupted and hold the client until they finish, so give
+ * `BdkElectrumClient` a `timeoutSecs`, or use a new client after aborting.
+ */
 export type SyncOptions = {
     signal?: AbortSignal;
 };
@@ -261,6 +283,13 @@ export declare class BdkWallet {
      * Sync only the given scripts (by keychain position, already revealed),
      * outpoints and txids. Much cheaper than {@link syncWithEsplora} on wallets
      * with many used addresses; use that one to check every revealed script.
+     *
+     * Only the chosen scripts are checked for transactions that left the
+     * mempool: a txid given on its own is updated if the server knows it, and
+     * left as is if not. To notice a dropped or replaced unconfirmed
+     * transaction, include a script it pays to or spends from. After a reorg,
+     * confirmed transactions of other scripts may show as unconfirmed or go
+     * missing until a full sync.
      */
     syncScriptsWithEsplora(client: EsploraInput, request: SyncScriptsRequest, inspector?: SyncProgressInspectorN, options?: SyncOptions): Promise<void>;
     /** Electrum version of {@link syncScriptsWithEsplora}. */
