@@ -1119,6 +1119,9 @@ export declare const BdkError: Readonly<{
         new (inner: {
             message: string;
         }): {
+            name: string;
+            message: string;
+            stack?: string;
             /**
              * @private
              * This field is private and should not be used, use `tag` instead.
@@ -1128,14 +1131,14 @@ export declare const BdkError: Readonly<{
             readonly inner: Readonly<{
                 message: string;
             }>;
-            name: string;
-            message: string;
-            stack?: string;
             cause?: unknown;
         };
         "new"(inner: {
             message: string;
         }): {
+            name: string;
+            message: string;
+            stack?: string;
             /**
              * @private
              * This field is private and should not be used, use `tag` instead.
@@ -1145,12 +1148,12 @@ export declare const BdkError: Readonly<{
             readonly inner: Readonly<{
                 message: string;
             }>;
-            name: string;
-            message: string;
-            stack?: string;
             cause?: unknown;
         };
         instanceOf(obj: any): obj is {
+            name: string;
+            message: string;
+            stack?: string;
             /**
              * @private
              * This field is private and should not be used, use `tag` instead.
@@ -1160,12 +1163,12 @@ export declare const BdkError: Readonly<{
             readonly inner: Readonly<{
                 message: string;
             }>;
-            name: string;
-            message: string;
-            stack?: string;
             cause?: unknown;
         };
         hasInner(obj: any): obj is {
+            name: string;
+            message: string;
+            stack?: string;
             /**
              * @private
              * This field is private and should not be used, use `tag` instead.
@@ -1175,12 +1178,12 @@ export declare const BdkError: Readonly<{
             readonly inner: Readonly<{
                 message: string;
             }>;
-            name: string;
-            message: string;
-            stack?: string;
             cause?: unknown;
         };
         getInner(obj: {
+            name: string;
+            message: string;
+            stack?: string;
             /**
              * @private
              * This field is private and should not be used, use `tag` instead.
@@ -1190,9 +1193,6 @@ export declare const BdkError: Readonly<{
             readonly inner: Readonly<{
                 message: string;
             }>;
-            name: string;
-            message: string;
-            stack?: string;
             cause?: unknown;
         }): Readonly<{
             message: string;
@@ -1287,9 +1287,6 @@ export declare const BdkError: Readonly<{
         new (inner: {
             message: string;
         }): {
-            name: string;
-            message: string;
-            stack?: string;
             /**
              * @private
              * This field is private and should not be used, use `tag` instead.
@@ -1299,14 +1296,14 @@ export declare const BdkError: Readonly<{
             readonly inner: Readonly<{
                 message: string;
             }>;
+            name: string;
+            message: string;
+            stack?: string;
             cause?: unknown;
         };
         "new"(inner: {
             message: string;
         }): {
-            name: string;
-            message: string;
-            stack?: string;
             /**
              * @private
              * This field is private and should not be used, use `tag` instead.
@@ -1316,12 +1313,12 @@ export declare const BdkError: Readonly<{
             readonly inner: Readonly<{
                 message: string;
             }>;
+            name: string;
+            message: string;
+            stack?: string;
             cause?: unknown;
         };
         instanceOf(obj: any): obj is {
-            name: string;
-            message: string;
-            stack?: string;
             /**
              * @private
              * This field is private and should not be used, use `tag` instead.
@@ -1331,12 +1328,12 @@ export declare const BdkError: Readonly<{
             readonly inner: Readonly<{
                 message: string;
             }>;
+            name: string;
+            message: string;
+            stack?: string;
             cause?: unknown;
         };
         hasInner(obj: any): obj is {
-            name: string;
-            message: string;
-            stack?: string;
             /**
              * @private
              * This field is private and should not be used, use `tag` instead.
@@ -1346,12 +1343,12 @@ export declare const BdkError: Readonly<{
             readonly inner: Readonly<{
                 message: string;
             }>;
+            name: string;
+            message: string;
+            stack?: string;
             cause?: unknown;
         };
         getInner(obj: {
-            name: string;
-            message: string;
-            stack?: string;
             /**
              * @private
              * This field is private and should not be used, use `tag` instead.
@@ -1361,6 +1358,9 @@ export declare const BdkError: Readonly<{
             readonly inner: Readonly<{
                 message: string;
             }>;
+            name: string;
+            message: string;
+            stack?: string;
             cause?: unknown;
         }): Readonly<{
             message: string;
@@ -4224,7 +4224,7 @@ export declare const BdkError: Readonly<{
         isError(error: unknown): error is Error;
     };
 }>;
-export type BdkError = InstanceType<(typeof BdkError)["InvalidDescriptor" | "WalletCreationFailed" | "WalletLoadFailed" | "WalletLoadMismatch" | "PersistError" | "InvalidAddress" | "InvalidScript" | "TransactionBuildFailed" | "NoRecipients" | "NoUtxosSelected" | "OutputBelowDustLimit" | "InsufficientFunds" | "FeeRateTooLow" | "FeeTooLow" | "LockTimeConflict" | "RbfSequenceConflict" | "VersionZero" | "VersionOneCsv" | "SpendingPolicyRequired" | "MissingKeyOrigin" | "MissingNonWitnessUtxo" | "OutpointNotFound" | "FeeBumpTargetNotFound" | "FeeBumpAlreadyConfirmed" | "FeeBumpIrreplaceable" | "FeeBumpFeeRateUnavailable" | "FeeBumpInvalidOutputIndex" | "InvalidPsbt" | "SignFailed" | "SignerMissingKey" | "SignerInvalidKey" | "SignerUserCanceled" | "SignerInputIndexOutOfRange" | "SignerMissingNonWitnessUtxo" | "SignerMissingWitnessUtxo" | "SignerMissingWitnessScript" | "SignerNonStandardSighash" | "SignerInvalidSighash" | "SyncFailed" | "BroadcastFailed" | "InvalidTransaction" | "TransactionNotFound" | "CannotConnect" | "CalculateFeeError" | "InvalidMnemonic" | "InvalidEntropy" | "KeyError" | "Generic"]>;
+export type BdkError = InstanceType<typeof BdkError['InvalidDescriptor' | 'WalletCreationFailed' | 'WalletLoadFailed' | 'WalletLoadMismatch' | 'PersistError' | 'InvalidAddress' | 'InvalidScript' | 'TransactionBuildFailed' | 'NoRecipients' | 'NoUtxosSelected' | 'OutputBelowDustLimit' | 'InsufficientFunds' | 'FeeRateTooLow' | 'FeeTooLow' | 'LockTimeConflict' | 'RbfSequenceConflict' | 'VersionZero' | 'VersionOneCsv' | 'SpendingPolicyRequired' | 'MissingKeyOrigin' | 'MissingNonWitnessUtxo' | 'OutpointNotFound' | 'FeeBumpTargetNotFound' | 'FeeBumpAlreadyConfirmed' | 'FeeBumpIrreplaceable' | 'FeeBumpFeeRateUnavailable' | 'FeeBumpInvalidOutputIndex' | 'InvalidPsbt' | 'SignFailed' | 'SignerMissingKey' | 'SignerInvalidKey' | 'SignerUserCanceled' | 'SignerInputIndexOutOfRange' | 'SignerMissingNonWitnessUtxo' | 'SignerMissingWitnessUtxo' | 'SignerMissingWitnessScript' | 'SignerNonStandardSighash' | 'SignerInvalidSighash' | 'SyncFailed' | 'BroadcastFailed' | 'InvalidTransaction' | 'TransactionNotFound' | 'CannotConnect' | 'CalculateFeeError' | 'InvalidMnemonic' | 'InvalidEntropy' | 'KeyError' | 'Generic']>;
 export type TxOut = {
     value: bigint;
     scriptPubkeyHex: string;
@@ -4434,7 +4434,7 @@ export declare const FinalizeInputOutcome: Readonly<{
 /**
  * Finalization status of a single PSBT input.
  */
-export type FinalizeInputOutcome = InstanceType<(typeof FinalizeInputOutcome)["AlreadyFinalized" | "Finalized" | "MissingDescriptor" | "CouldNotSatisfy"]>;
+export type FinalizeInputOutcome = InstanceType<typeof FinalizeInputOutcome['AlreadyFinalized' | 'Finalized' | 'MissingDescriptor' | 'CouldNotSatisfy']>;
 export type FinalizeInputResult = {
     inputIndex: number;
     outcome: FinalizeInputOutcome;
@@ -4920,7 +4920,7 @@ export declare const KyotoRecoveryStart: Readonly<{
 /**
  * Where a Kyoto recovery scan should begin in the chain.
  */
-export type KyotoRecoveryStart = InstanceType<(typeof KyotoRecoveryStart)["Genesis" | "SegwitActivation" | "TaprootActivation" | "FromBlock"]>;
+export type KyotoRecoveryStart = InstanceType<typeof KyotoRecoveryStart['Genesis' | 'SegwitActivation' | 'TaprootActivation' | 'FromBlock']>;
 export declare enum KyotoScanType_Tags {
     Sync = "Sync",
     Recovery = "Recovery",
@@ -5031,7 +5031,7 @@ export declare const KyotoScanType: Readonly<{
 /**
  * How the Kyoto (BIP157/158) light client should scan filters on start-up.
  */
-export type KyotoScanType = InstanceType<(typeof KyotoScanType)["Sync" | "Recovery" | "NewWallet"]>;
+export type KyotoScanType = InstanceType<typeof KyotoScanType['Sync' | 'Recovery' | 'NewWallet']>;
 export declare enum Language {
     English = 0,
     SimplifiedChinese = 1,
@@ -5160,7 +5160,7 @@ export declare const SelectionStrategy: Readonly<{
 /**
  * Coin selection strategy for [`crate::PsbtParams`].
  */
-export type SelectionStrategy = InstanceType<(typeof SelectionStrategy)["SingleRandomDraw" | "LowestFee" | "All"]>;
+export type SelectionStrategy = InstanceType<typeof SelectionStrategy['SingleRandomDraw' | 'LowestFee' | 'All']>;
 export declare enum SingleKeyDescriptorTemplate {
     P2Pkh = 0,
     P2Wpkh = 1,

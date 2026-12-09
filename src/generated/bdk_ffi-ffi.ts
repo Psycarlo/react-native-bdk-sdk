@@ -12,1398 +12,479 @@ import {
   type UniffiGcObject,
   type UniffiRustFutureContinuationCallback as RuntimeUniffiRustFutureContinuationCallback,
   type UniffiResult,
-} from "@ubjs/core";
+ } from '@ubjs/core';
 
 interface NativeModuleInterface {
-  ubrn_uniffi_internal_fn_func_ffi__string_to_byte_length(
-    string: string,
-    uniffi_out_err: UniffiRustCallStatus
-  ): number;
-  ubrn_uniffi_internal_fn_func_ffi__string_to_buffer(
-    string: string,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_internal_fn_func_ffi__string_from_buffer(
-    buffer: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): string;
-  ubrn_uniffi_internal_fn_func_ffi__read_string_from_buffer(
-    buffer: any,
-    offset: number,
-    length: number
-  ): string;
-  ubrn_ffi_bdk_ffi_rust_future_poll_u8(
-    handle: bigint,
-    callback: UniffiRustFutureContinuationCallback,
-    callbackData: bigint
-  ): void;
-  ubrn_ffi_bdk_ffi_rust_future_cancel_u8(handle: bigint): void;
-  ubrn_ffi_bdk_ffi_rust_future_complete_u8(
-    handle: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): number;
-  ubrn_ffi_bdk_ffi_rust_future_free_u8(handle: bigint): void;
-  ubrn_ffi_bdk_ffi_rust_future_poll_i8(
-    handle: bigint,
-    callback: UniffiRustFutureContinuationCallback,
-    callbackData: bigint
-  ): void;
-  ubrn_ffi_bdk_ffi_rust_future_cancel_i8(handle: bigint): void;
-  ubrn_ffi_bdk_ffi_rust_future_complete_i8(
-    handle: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): number;
-  ubrn_ffi_bdk_ffi_rust_future_free_i8(handle: bigint): void;
-  ubrn_ffi_bdk_ffi_rust_future_poll_u16(
-    handle: bigint,
-    callback: UniffiRustFutureContinuationCallback,
-    callbackData: bigint
-  ): void;
-  ubrn_ffi_bdk_ffi_rust_future_cancel_u16(handle: bigint): void;
-  ubrn_ffi_bdk_ffi_rust_future_complete_u16(
-    handle: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): number;
-  ubrn_ffi_bdk_ffi_rust_future_free_u16(handle: bigint): void;
-  ubrn_ffi_bdk_ffi_rust_future_poll_i16(
-    handle: bigint,
-    callback: UniffiRustFutureContinuationCallback,
-    callbackData: bigint
-  ): void;
-  ubrn_ffi_bdk_ffi_rust_future_cancel_i16(handle: bigint): void;
-  ubrn_ffi_bdk_ffi_rust_future_complete_i16(
-    handle: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): number;
-  ubrn_ffi_bdk_ffi_rust_future_free_i16(handle: bigint): void;
-  ubrn_ffi_bdk_ffi_rust_future_poll_u32(
-    handle: bigint,
-    callback: UniffiRustFutureContinuationCallback,
-    callbackData: bigint
-  ): void;
-  ubrn_ffi_bdk_ffi_rust_future_cancel_u32(handle: bigint): void;
-  ubrn_ffi_bdk_ffi_rust_future_complete_u32(
-    handle: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): number;
-  ubrn_ffi_bdk_ffi_rust_future_free_u32(handle: bigint): void;
-  ubrn_ffi_bdk_ffi_rust_future_poll_i32(
-    handle: bigint,
-    callback: UniffiRustFutureContinuationCallback,
-    callbackData: bigint
-  ): void;
-  ubrn_ffi_bdk_ffi_rust_future_cancel_i32(handle: bigint): void;
-  ubrn_ffi_bdk_ffi_rust_future_complete_i32(
-    handle: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): number;
-  ubrn_ffi_bdk_ffi_rust_future_free_i32(handle: bigint): void;
-  ubrn_ffi_bdk_ffi_rust_future_poll_u64(
-    handle: bigint,
-    callback: UniffiRustFutureContinuationCallback,
-    callbackData: bigint
-  ): void;
-  ubrn_ffi_bdk_ffi_rust_future_cancel_u64(handle: bigint): void;
-  ubrn_ffi_bdk_ffi_rust_future_complete_u64(
-    handle: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_ffi_bdk_ffi_rust_future_free_u64(handle: bigint): void;
-  ubrn_ffi_bdk_ffi_rust_future_poll_i64(
-    handle: bigint,
-    callback: UniffiRustFutureContinuationCallback,
-    callbackData: bigint
-  ): void;
-  ubrn_ffi_bdk_ffi_rust_future_cancel_i64(handle: bigint): void;
-  ubrn_ffi_bdk_ffi_rust_future_complete_i64(
-    handle: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_ffi_bdk_ffi_rust_future_free_i64(handle: bigint): void;
-  ubrn_ffi_bdk_ffi_rust_future_poll_f32(
-    handle: bigint,
-    callback: UniffiRustFutureContinuationCallback,
-    callbackData: bigint
-  ): void;
-  ubrn_ffi_bdk_ffi_rust_future_cancel_f32(handle: bigint): void;
-  ubrn_ffi_bdk_ffi_rust_future_complete_f32(
-    handle: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): number;
-  ubrn_ffi_bdk_ffi_rust_future_free_f32(handle: bigint): void;
-  ubrn_ffi_bdk_ffi_rust_future_poll_f64(
-    handle: bigint,
-    callback: UniffiRustFutureContinuationCallback,
-    callbackData: bigint
-  ): void;
-  ubrn_ffi_bdk_ffi_rust_future_cancel_f64(handle: bigint): void;
-  ubrn_ffi_bdk_ffi_rust_future_complete_f64(
-    handle: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): number;
-  ubrn_ffi_bdk_ffi_rust_future_free_f64(handle: bigint): void;
-  ubrn_ffi_bdk_ffi_rust_future_poll_rust_buffer(
-    handle: bigint,
-    callback: UniffiRustFutureContinuationCallback,
-    callbackData: bigint
-  ): void;
-  ubrn_ffi_bdk_ffi_rust_future_cancel_rust_buffer(handle: bigint): void;
-  ubrn_ffi_bdk_ffi_rust_future_complete_rust_buffer(
-    handle: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_ffi_bdk_ffi_rust_future_free_rust_buffer(handle: bigint): void;
-  ubrn_ffi_bdk_ffi_rust_future_poll_void(
-    handle: bigint,
-    callback: UniffiRustFutureContinuationCallback,
-    callbackData: bigint
-  ): void;
-  ubrn_ffi_bdk_ffi_rust_future_cancel_void(handle: bigint): void;
-  ubrn_ffi_bdk_ffi_rust_future_complete_void(
-    handle: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_ffi_bdk_ffi_rust_future_free_void(handle: bigint): void;
-  ubrn_uniffi_bdk_ffi_fn_clone_electrumclient(
-    ptr: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_free_electrumclient(
-    ptr: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_clone_esploraclient(
-    ptr: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_free_esploraclient(
-    ptr: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_clone_finalizer(
-    ptr: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_free_finalizer(
-    ptr: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_clone_fullscanprogressinspector(
-    ptr: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_free_fullscanprogressinspector(
-    ptr: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_clone_kyotoclient(
-    ptr: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_free_kyotoclient(
-    ptr: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_clone_kyotonodeeventhandler(
-    ptr: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_free_kyotonodeeventhandler(
-    ptr: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_clone_mnemonic(
-    ptr: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_free_mnemonic(
-    ptr: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_clone_psbt(
-    ptr: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_free_psbt(
-    ptr: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_clone_psbtparams(
-    ptr: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_free_psbtparams(
-    ptr: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_clone_rpcclient(
-    ptr: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_free_rpcclient(
-    ptr: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_clone_rpcsyncprogressinspector(
-    ptr: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_free_rpcsyncprogressinspector(
-    ptr: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_clone_syncprogressinspector(
-    ptr: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_free_syncprogressinspector(
-    ptr: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_clone_txbuilder(
-    ptr: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_free_txbuilder(
-    ptr: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_clone_wallet(
-    ptr: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_free_wallet(
-    ptr: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_init_callback_vtable_fullscanprogressinspector(
-    vtable: UniffiVTableCallbackInterfaceBdkFfiFullScanProgressInspector
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_init_callback_vtable_kyotonodeeventhandler(
-    vtable: UniffiVTableCallbackInterfaceBdkFfiKyotoNodeEventHandler
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_init_callback_vtable_rpcsyncprogressinspector(
-    vtable: UniffiVTableCallbackInterfaceBdkFfiRpcSyncProgressInspector
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_init_callback_vtable_syncprogressinspector(
-    vtable: UniffiVTableCallbackInterfaceBdkFfiSyncProgressInspector
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_func_address_from_script(
-    scriptHex: Uint8Array,
-    network: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_func_create_descriptor(
-    mnemonic: bigint,
-    template: Uint8Array,
-    keychain: Uint8Array,
-    network: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_func_create_descriptor_from_string(
-    mnemonic: Uint8Array,
-    template: Uint8Array,
-    keychain: Uint8Array,
-    network: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_func_create_public_descriptor(
-    xpub: Uint8Array,
-    template: Uint8Array,
-    keychain: Uint8Array,
-    network: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_func_create_single_key_descriptor(
-    key: Uint8Array,
-    template: Uint8Array,
-    network: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_func_create_wallet(
-    descriptor: Uint8Array,
-    changeDescriptor: Uint8Array,
-    network: Uint8Array,
-    dbPath: Uint8Array
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_func_create_wallet_from_multipath(
-    descriptor: Uint8Array,
-    network: Uint8Array,
-    dbPath: Uint8Array
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_func_export_wallet(
-    wallet: bigint,
-    label: Uint8Array,
-    includeBlockHeight: number,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_func_is_valid_address(
-    address: Uint8Array,
-    network: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): number;
-  ubrn_uniffi_bdk_ffi_fn_func_merge_conditions(
-    a: Uint8Array,
-    b: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_func_validate_descriptor(
-    descriptor: Uint8Array,
-    network: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): number;
-  ubrn_uniffi_bdk_ffi_fn_func_version(
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_func_wallet_name_from_descriptor(
-    descriptor: Uint8Array,
-    changeDescriptor: Uint8Array,
-    network: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_constructor_electrumclient_new(
-    url: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_constructor_electrumclient_with_options(
-    url: Uint8Array,
-    options: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_constructor_esploraclient_new(
-    url: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_constructor_esploraclient_with_options(
-    url: Uint8Array,
-    options: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_method_finalizer_finalize(
-    uniffiSelf: bigint,
-    psbt: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_fullscanprogressinspector_inspect(
-    uniffiSelf: bigint,
-    keychain: Uint8Array,
-    index: number,
-    visited: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_constructor_kyotoclient_new(
-    wallet: bigint,
-    scanType: Uint8Array,
-    requiredPeers: number,
-    peers: Uint8Array,
-    dataDir: Uint8Array,
-    handler: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_method_kyotoclient_is_running(
-    uniffiSelf: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): number;
-  ubrn_uniffi_bdk_ffi_fn_method_kyotoclient_shutdown(
-    uniffiSelf: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_kyotonodeeventhandler_on_info(
-    uniffiSelf: bigint,
-    message: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_kyotonodeeventhandler_on_warning(
-    uniffiSelf: bigint,
-    message: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_constructor_mnemonic_from_entropy(
-    entropy: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_constructor_mnemonic_from_entropy_in(
-    entropy: Uint8Array,
-    language: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_constructor_mnemonic_from_string(
-    mnemonic: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_constructor_mnemonic_from_string_in(
-    mnemonic: Uint8Array,
-    language: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_constructor_mnemonic_new(
-    wordCount: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_method_mnemonic_language(
-    uniffiSelf: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_mnemonic_to_seed_hex(
-    uniffiSelf: bigint,
-    passphrase: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_mnemonic_to_string(
-    uniffiSelf: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_mnemonic_word_count(
-    uniffiSelf: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): number;
-  ubrn_uniffi_bdk_ffi_fn_method_mnemonic_words(
-    uniffiSelf: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_constructor_psbt_new(
-    psbtBase64: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_method_psbt_extract_tx_hex(
-    uniffiSelf: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_psbt_fee_amount(
-    uniffiSelf: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_psbt_fee_rate(
-    uniffiSelf: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_psbt_get_utxo_for(
-    uniffiSelf: bigint,
-    inputIndex: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_psbt_to_base64(
-    uniffiSelf: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_psbt_txid(
-    uniffiSelf: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_constructor_psbtparams_new(
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_method_psbtparams_add_assets(
-    uniffiSelf: bigint,
-    assets: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_psbtparams_add_data(
-    uniffiSelf: bigint,
-    data: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_psbtparams_add_global_xpubs(
-    uniffiSelf: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_psbtparams_add_recipient(
-    uniffiSelf: bigint,
-    address: Uint8Array,
-    amountSats: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_psbtparams_add_recipients(
-    uniffiSelf: bigint,
-    recipients: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_psbtparams_add_unspendable(
-    uniffiSelf: bigint,
-    outpoint: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_psbtparams_add_utxo(
-    uniffiSelf: bigint,
-    outpoint: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_psbtparams_add_utxos(
-    uniffiSelf: bigint,
-    outpoints: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_psbtparams_anti_fee_sniping_height(
-    uniffiSelf: bigint,
-    tipHeight: number,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_psbtparams_assume_canonical(
-    uniffiSelf: bigint,
-    txids: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_psbtparams_change_address(
-    uniffiSelf: bigint,
-    address: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_psbtparams_change_policy(
-    uniffiSelf: bigint,
-    policy: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_psbtparams_coin_selection(
-    uniffiSelf: bigint,
-    strategy: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_psbtparams_exclude_below_confirmations(
-    uniffiSelf: bigint,
-    minConfirms: number,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_psbtparams_exclude_unconfirmed(
-    uniffiSelf: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_psbtparams_fallback_sequence(
-    uniffiSelf: bigint,
-    nsequence: number,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_psbtparams_fee_rate(
-    uniffiSelf: bigint,
-    satPerVbyte: number,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_psbtparams_locktime(
-    uniffiSelf: bigint,
-    locktime: number,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_psbtparams_manually_selected_only(
-    uniffiSelf: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_psbtparams_maturity_height(
-    uniffiSelf: bigint,
-    height: number,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_psbtparams_only_witness_utxo(
-    uniffiSelf: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_psbtparams_ordering(
-    uniffiSelf: bigint,
-    ordering: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_psbtparams_remove_utxo(
-    uniffiSelf: bigint,
-    outpoint: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_psbtparams_sequence_override(
-    uniffiSelf: bigint,
-    outpoint: Uint8Array,
-    nsequence: number,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_psbtparams_unspendable(
-    uniffiSelf: bigint,
-    outpoints: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_psbtparams_version(
-    uniffiSelf: bigint,
-    version: number,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_constructor_rpcclient_new(
-    url: Uint8Array,
-    username: Uint8Array,
-    password: Uint8Array,
-    cookieFile: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_method_rpcclient_get_block_height(
-    uniffiSelf: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): number;
-  ubrn_uniffi_bdk_ffi_fn_method_rpcsyncprogressinspector_inspect(
-    uniffiSelf: bigint,
-    currentHeight: number,
-    tipHeight: number,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_syncprogressinspector_inspect(
-    uniffiSelf: bigint,
-    consumed: bigint,
-    total: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_constructor_txbuilder_new(
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_method_txbuilder_add_data(
-    uniffiSelf: bigint,
-    data: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_txbuilder_add_global_xpubs(
-    uniffiSelf: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_txbuilder_add_recipient(
-    uniffiSelf: bigint,
-    address: Uint8Array,
-    amountSats: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_txbuilder_add_unspendable(
-    uniffiSelf: bigint,
-    outpoint: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_txbuilder_add_utxo(
-    uniffiSelf: bigint,
-    outpoint: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_txbuilder_add_utxos(
-    uniffiSelf: bigint,
-    outpoints: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_txbuilder_allow_dust(
-    uniffiSelf: bigint,
-    allow: number,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_txbuilder_change_policy(
-    uniffiSelf: bigint,
-    policy: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_txbuilder_current_height(
-    uniffiSelf: bigint,
-    height: number,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_txbuilder_do_not_spend_change(
-    uniffiSelf: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_txbuilder_drain_to(
-    uniffiSelf: bigint,
-    address: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_txbuilder_drain_wallet(
-    uniffiSelf: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_txbuilder_enable_rbf(
-    uniffiSelf: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_txbuilder_enable_rbf_with_sequence(
-    uniffiSelf: bigint,
-    nsequence: number,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_txbuilder_exclude_below_confirmations(
-    uniffiSelf: bigint,
-    minConfirms: number,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_txbuilder_exclude_unconfirmed(
-    uniffiSelf: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_txbuilder_fee_absolute(
-    uniffiSelf: bigint,
-    feeSats: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_txbuilder_fee_rate(
-    uniffiSelf: bigint,
-    satPerVbyte: number,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_txbuilder_finish(
-    uniffiSelf: bigint,
-    wallet: bigint
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_method_txbuilder_manually_selected_only(
-    uniffiSelf: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_txbuilder_nlocktime(
-    uniffiSelf: bigint,
-    lockHeight: number,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_txbuilder_only_spend_change(
-    uniffiSelf: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_txbuilder_only_witness_utxo(
-    uniffiSelf: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_txbuilder_ordering(
-    uniffiSelf: bigint,
-    ordering: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_txbuilder_policy_path(
-    uniffiSelf: bigint,
-    pathMapJson: Uint8Array,
-    keychain: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_txbuilder_set_condition(
-    uniffiSelf: bigint,
-    condition: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_txbuilder_set_exact_sequence(
-    uniffiSelf: bigint,
-    nsequence: number,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_txbuilder_set_recipients(
-    uniffiSelf: bigint,
-    recipients: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_txbuilder_sighash(
-    uniffiSelf: bigint,
-    sighashType: number,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_txbuilder_tx_version(
-    uniffiSelf: bigint,
-    version: number,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_txbuilder_unspendable(
-    uniffiSelf: bigint,
-    outpoints: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_constructor_wallet_new(
-    descriptor: Uint8Array,
-    changeDescriptor: Uint8Array,
-    network: Uint8Array,
-    dbPath: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_constructor_wallet_new_from_multipath(
-    descriptor: Uint8Array,
-    network: Uint8Array,
-    dbPath: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_broadcast_with_electrum(
-    uniffiSelf: bigint,
-    client: bigint,
-    psbt: bigint
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_broadcast_with_esplora(
-    uniffiSelf: bigint,
-    client: bigint,
-    psbt: bigint
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_broadcast_with_kyoto(
-    uniffiSelf: bigint,
-    client: bigint,
-    psbt: bigint
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_broadcast_with_rpc(
-    uniffiSelf: bigint,
-    client: bigint,
-    psbt: bigint
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_build_fee_bump(
-    uniffiSelf: bigint,
-    txid: Uint8Array,
-    newFeeRate: number,
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_calculate_fee(
-    uniffiSelf: bigint,
-    txHex: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_calculate_fee_rate(
-    uniffiSelf: bigint,
-    txHex: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): number;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_checkpoints(
-    uniffiSelf: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_create_psbt(
-    uniffiSelf: bigint,
-    params: bigint
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_derivation_index(
-    uniffiSelf: bigint,
-    keychain: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_derivation_of_spk(
-    uniffiSelf: bigint,
-    scriptHex: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_descriptor_checksum(
-    uniffiSelf: bigint,
-    keychain: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_drain(
-    uniffiSelf: bigint,
-    address: Uint8Array,
-    feeRate: number,
-    client: bigint
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_drain_with_electrum(
-    uniffiSelf: bigint,
-    address: Uint8Array,
-    feeRate: number,
-    client: bigint
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_finalize_psbt(
-    uniffiSelf: bigint,
-    psbt: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): number;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_full_scan_with_electrum(
-    uniffiSelf: bigint,
-    client: bigint,
-    stopGap: bigint,
-    inspector: Uint8Array
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_full_scan_with_esplora(
-    uniffiSelf: bigint,
-    client: bigint,
-    stopGap: bigint,
-    inspector: Uint8Array
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_get_balance(
-    uniffiSelf: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_get_tx(
-    uniffiSelf: bigint,
-    txid: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_get_utxo(
-    uniffiSelf: bigint,
-    outpoint: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_insert_txout(
-    uniffiSelf: bigint,
-    outpoint: Uint8Array,
-    txout: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): void;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_is_mine(
-    uniffiSelf: bigint,
-    scriptHex: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): number;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_keychains(
-    uniffiSelf: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_latest_checkpoint(
-    uniffiSelf: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_list_output(
-    uniffiSelf: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_list_unspent(
-    uniffiSelf: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_list_unused_addresses(
-    uniffiSelf: bigint,
-    keychain: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_mark_used(
-    uniffiSelf: bigint,
-    keychain: Uint8Array,
-    index: number,
-    uniffi_out_err: UniffiRustCallStatus
-  ): number;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_network(
-    uniffiSelf: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_next_derivation_index(
-    uniffiSelf: bigint,
-    keychain: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): number;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_next_unused_address(
-    uniffiSelf: bigint,
-    keychain: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_peek_address(
-    uniffiSelf: bigint,
-    keychain: Uint8Array,
-    index: number,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_persist(
-    uniffiSelf: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): number;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_policies(
-    uniffiSelf: bigint,
-    keychain: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_policy_condition(
-    uniffiSelf: bigint,
-    pathMapJson: Uint8Array,
-    keychain: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_public_descriptor(
-    uniffiSelf: bigint,
-    keychain: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_replace_by_fee(
-    uniffiSelf: bigint,
-    params: bigint,
-    txids: Uint8Array
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_reveal_addresses_to(
-    uniffiSelf: bigint,
-    keychain: Uint8Array,
-    index: number,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_reveal_next_address(
-    uniffiSelf: bigint,
-    keychain: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_revealed_scripts(
-    uniffiSelf: bigint,
-    keychain: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_send(
-    uniffiSelf: bigint,
-    address: Uint8Array,
-    amountSats: bigint,
-    feeRate: number,
-    client: bigint
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_send_with_electrum(
-    uniffiSelf: bigint,
-    address: Uint8Array,
-    amountSats: bigint,
-    feeRate: number,
-    client: bigint
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_sent_and_received(
-    uniffiSelf: bigint,
-    txHex: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_sign(
-    uniffiSelf: bigint,
-    psbt: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): number;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_sign_with_descriptors(
-    uniffiSelf: bigint,
-    psbt: bigint,
-    descriptors: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): number;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_spending_policy(
-    uniffiSelf: bigint,
-    keychain: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_sync_scripts_with_electrum(
-    uniffiSelf: bigint,
-    client: bigint,
-    request: Uint8Array,
-    inspector: Uint8Array
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_sync_scripts_with_esplora(
-    uniffiSelf: bigint,
-    client: bigint,
-    request: Uint8Array,
-    inspector: Uint8Array
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_sync_with_electrum(
-    uniffiSelf: bigint,
-    client: bigint,
-    stopGap: bigint,
-    inspector: Uint8Array
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_sync_with_esplora(
-    uniffiSelf: bigint,
-    client: bigint,
-    stopGap: bigint,
-    inspector: Uint8Array
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_sync_with_kyoto(
-    uniffiSelf: bigint,
-    client: bigint
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_sync_with_rpc(
-    uniffiSelf: bigint,
-    client: bigint,
-    startHeight: number,
-    fetchMempool: number,
-    inspector: Uint8Array
-  ): bigint;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_transactions(
-    uniffiSelf: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_try_finalize_psbt(
-    uniffiSelf: bigint,
-    psbt: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_tx_details(
-    uniffiSelf: bigint,
-    txid: Uint8Array,
-    uniffi_out_err: UniffiRustCallStatus
-  ): Uint8Array;
-  ubrn_uniffi_bdk_ffi_fn_method_wallet_unmark_used(
-    uniffiSelf: bigint,
-    keychain: Uint8Array,
-    index: number,
-    uniffi_out_err: UniffiRustCallStatus
-  ): number;
-  ubrn_ffi_bdk_ffi_uniffi_contract_version(): number;
-  ubrn_uniffi_bdk_ffi_checksum_func_address_from_script(): number;
-  ubrn_uniffi_bdk_ffi_checksum_func_create_descriptor(): number;
-  ubrn_uniffi_bdk_ffi_checksum_func_create_descriptor_from_string(): number;
-  ubrn_uniffi_bdk_ffi_checksum_func_create_public_descriptor(): number;
-  ubrn_uniffi_bdk_ffi_checksum_func_create_single_key_descriptor(): number;
-  ubrn_uniffi_bdk_ffi_checksum_func_create_wallet(): number;
-  ubrn_uniffi_bdk_ffi_checksum_func_create_wallet_from_multipath(): number;
-  ubrn_uniffi_bdk_ffi_checksum_func_export_wallet(): number;
-  ubrn_uniffi_bdk_ffi_checksum_func_is_valid_address(): number;
-  ubrn_uniffi_bdk_ffi_checksum_func_merge_conditions(): number;
-  ubrn_uniffi_bdk_ffi_checksum_func_validate_descriptor(): number;
-  ubrn_uniffi_bdk_ffi_checksum_func_version(): number;
-  ubrn_uniffi_bdk_ffi_checksum_func_wallet_name_from_descriptor(): number;
-  ubrn_uniffi_bdk_ffi_checksum_constructor_electrumclient_new(): number;
-  ubrn_uniffi_bdk_ffi_checksum_constructor_electrumclient_with_options(): number;
-  ubrn_uniffi_bdk_ffi_checksum_constructor_esploraclient_new(): number;
-  ubrn_uniffi_bdk_ffi_checksum_constructor_esploraclient_with_options(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_finalizer_finalize(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_fullscanprogressinspector_inspect(): number;
-  ubrn_uniffi_bdk_ffi_checksum_constructor_kyotoclient_new(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_kyotoclient_is_running(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_kyotoclient_shutdown(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_kyotonodeeventhandler_on_info(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_kyotonodeeventhandler_on_warning(): number;
-  ubrn_uniffi_bdk_ffi_checksum_constructor_mnemonic_from_entropy(): number;
-  ubrn_uniffi_bdk_ffi_checksum_constructor_mnemonic_from_entropy_in(): number;
-  ubrn_uniffi_bdk_ffi_checksum_constructor_mnemonic_from_string(): number;
-  ubrn_uniffi_bdk_ffi_checksum_constructor_mnemonic_from_string_in(): number;
-  ubrn_uniffi_bdk_ffi_checksum_constructor_mnemonic_new(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_mnemonic_language(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_mnemonic_to_seed_hex(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_mnemonic_to_string(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_mnemonic_word_count(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_mnemonic_words(): number;
-  ubrn_uniffi_bdk_ffi_checksum_constructor_psbt_new(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_psbt_extract_tx_hex(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_psbt_fee_amount(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_psbt_fee_rate(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_psbt_get_utxo_for(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_psbt_to_base64(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_psbt_txid(): number;
-  ubrn_uniffi_bdk_ffi_checksum_constructor_psbtparams_new(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_add_assets(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_add_data(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_add_global_xpubs(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_add_recipient(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_add_recipients(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_add_unspendable(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_add_utxo(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_add_utxos(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_anti_fee_sniping_height(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_assume_canonical(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_change_address(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_change_policy(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_coin_selection(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_exclude_below_confirmations(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_exclude_unconfirmed(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_fallback_sequence(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_fee_rate(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_locktime(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_manually_selected_only(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_maturity_height(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_only_witness_utxo(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_ordering(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_remove_utxo(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_sequence_override(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_unspendable(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_version(): number;
-  ubrn_uniffi_bdk_ffi_checksum_constructor_rpcclient_new(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_rpcclient_get_block_height(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_rpcsyncprogressinspector_inspect(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_syncprogressinspector_inspect(): number;
-  ubrn_uniffi_bdk_ffi_checksum_constructor_txbuilder_new(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_add_data(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_add_global_xpubs(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_add_recipient(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_add_unspendable(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_add_utxo(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_add_utxos(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_allow_dust(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_change_policy(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_current_height(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_do_not_spend_change(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_drain_to(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_drain_wallet(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_enable_rbf(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_enable_rbf_with_sequence(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_exclude_below_confirmations(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_exclude_unconfirmed(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_fee_absolute(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_fee_rate(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_finish(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_manually_selected_only(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_nlocktime(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_only_spend_change(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_only_witness_utxo(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_ordering(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_policy_path(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_set_condition(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_set_exact_sequence(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_set_recipients(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_sighash(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_tx_version(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_unspendable(): number;
-  ubrn_uniffi_bdk_ffi_checksum_constructor_wallet_new(): number;
-  ubrn_uniffi_bdk_ffi_checksum_constructor_wallet_new_from_multipath(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_broadcast_with_electrum(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_broadcast_with_esplora(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_broadcast_with_kyoto(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_broadcast_with_rpc(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_build_fee_bump(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_calculate_fee(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_calculate_fee_rate(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_checkpoints(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_create_psbt(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_derivation_index(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_derivation_of_spk(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_descriptor_checksum(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_drain(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_drain_with_electrum(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_finalize_psbt(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_full_scan_with_electrum(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_full_scan_with_esplora(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_get_balance(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_get_tx(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_get_utxo(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_insert_txout(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_is_mine(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_keychains(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_latest_checkpoint(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_list_output(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_list_unspent(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_list_unused_addresses(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_mark_used(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_network(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_next_derivation_index(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_next_unused_address(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_peek_address(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_persist(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_policies(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_policy_condition(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_public_descriptor(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_replace_by_fee(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_reveal_addresses_to(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_reveal_next_address(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_revealed_scripts(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_send(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_send_with_electrum(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_sent_and_received(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_sign(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_sign_with_descriptors(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_spending_policy(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_sync_scripts_with_electrum(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_sync_scripts_with_esplora(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_sync_with_electrum(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_sync_with_esplora(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_sync_with_kyoto(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_sync_with_rpc(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_transactions(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_try_finalize_psbt(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_tx_details(): number;
-  ubrn_uniffi_bdk_ffi_checksum_method_wallet_unmark_used(): number;
-  ubrn_uniffi_internal_fn_method_psbt_ffi__bless_pointer(
-    pointer: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): UniffiGcObject;
-  ubrn_uniffi_internal_fn_method_finalizer_ffi__bless_pointer(
-    pointer: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): UniffiGcObject;
-  ubrn_uniffi_internal_fn_method_electrumclient_ffi__bless_pointer(
-    pointer: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): UniffiGcObject;
-  ubrn_uniffi_internal_fn_method_esploraclient_ffi__bless_pointer(
-    pointer: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): UniffiGcObject;
-  ubrn_uniffi_internal_fn_method_fullscanprogressinspector_ffi__bless_pointer(
-    pointer: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): UniffiGcObject;
-  ubrn_uniffi_internal_fn_method_kyotoclient_ffi__bless_pointer(
-    pointer: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): UniffiGcObject;
-  ubrn_uniffi_internal_fn_method_kyotonodeeventhandler_ffi__bless_pointer(
-    pointer: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): UniffiGcObject;
-  ubrn_uniffi_internal_fn_method_mnemonic_ffi__bless_pointer(
-    pointer: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): UniffiGcObject;
-  ubrn_uniffi_internal_fn_method_psbtparams_ffi__bless_pointer(
-    pointer: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): UniffiGcObject;
-  ubrn_uniffi_internal_fn_method_rpcclient_ffi__bless_pointer(
-    pointer: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): UniffiGcObject;
-  ubrn_uniffi_internal_fn_method_rpcsyncprogressinspector_ffi__bless_pointer(
-    pointer: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): UniffiGcObject;
-  ubrn_uniffi_internal_fn_method_syncprogressinspector_ffi__bless_pointer(
-    pointer: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): UniffiGcObject;
-  ubrn_uniffi_internal_fn_method_wallet_ffi__bless_pointer(
-    pointer: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): UniffiGcObject;
-  ubrn_uniffi_internal_fn_method_txbuilder_ffi__bless_pointer(
-    pointer: bigint,
-    uniffi_out_err: UniffiRustCallStatus
-  ): UniffiGcObject;
-  // Codegen call sites use these via `nativeModule().rustbuffer_alloc(...)`
-  // and `nativeModule().rustbuffer_free(...)`. The JSI host object exposes
-  // them as properties; see `props["rustbuffer_alloc"]` / `props["rustbuffer_free"]`
-  // in the C++ wrapper template.
-  rustbuffer_alloc(n: number): Uint8Array;
-  rustbuffer_free(view: Uint8Array): void;
+    ubrn_uniffi_internal_fn_func_ffi__string_to_byte_length(string: string, uniffi_out_err: UniffiRustCallStatus): number;
+    ubrn_uniffi_internal_fn_func_ffi__string_to_buffer(string: string, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_internal_fn_func_ffi__string_from_buffer(buffer: Uint8Array, uniffi_out_err: UniffiRustCallStatus): string;
+    ubrn_uniffi_internal_fn_func_ffi__read_string_from_buffer(buffer: any, offset: number, length: number): string;
+    ubrn_ffi_bdk_ffi_rust_future_poll_u8(handle: bigint, callback: UniffiRustFutureContinuationCallback, callbackData: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_cancel_u8(handle: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_complete_u8(handle: bigint, uniffi_out_err: UniffiRustCallStatus): number;
+    ubrn_ffi_bdk_ffi_rust_future_free_u8(handle: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_poll_i8(handle: bigint, callback: UniffiRustFutureContinuationCallback, callbackData: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_cancel_i8(handle: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_complete_i8(handle: bigint, uniffi_out_err: UniffiRustCallStatus): number;
+    ubrn_ffi_bdk_ffi_rust_future_free_i8(handle: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_poll_u16(handle: bigint, callback: UniffiRustFutureContinuationCallback, callbackData: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_cancel_u16(handle: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_complete_u16(handle: bigint, uniffi_out_err: UniffiRustCallStatus): number;
+    ubrn_ffi_bdk_ffi_rust_future_free_u16(handle: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_poll_i16(handle: bigint, callback: UniffiRustFutureContinuationCallback, callbackData: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_cancel_i16(handle: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_complete_i16(handle: bigint, uniffi_out_err: UniffiRustCallStatus): number;
+    ubrn_ffi_bdk_ffi_rust_future_free_i16(handle: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_poll_u32(handle: bigint, callback: UniffiRustFutureContinuationCallback, callbackData: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_cancel_u32(handle: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_complete_u32(handle: bigint, uniffi_out_err: UniffiRustCallStatus): number;
+    ubrn_ffi_bdk_ffi_rust_future_free_u32(handle: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_poll_i32(handle: bigint, callback: UniffiRustFutureContinuationCallback, callbackData: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_cancel_i32(handle: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_complete_i32(handle: bigint, uniffi_out_err: UniffiRustCallStatus): number;
+    ubrn_ffi_bdk_ffi_rust_future_free_i32(handle: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_poll_u64(handle: bigint, callback: UniffiRustFutureContinuationCallback, callbackData: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_cancel_u64(handle: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_complete_u64(handle: bigint, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_ffi_bdk_ffi_rust_future_free_u64(handle: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_poll_i64(handle: bigint, callback: UniffiRustFutureContinuationCallback, callbackData: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_cancel_i64(handle: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_complete_i64(handle: bigint, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_ffi_bdk_ffi_rust_future_free_i64(handle: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_poll_f32(handle: bigint, callback: UniffiRustFutureContinuationCallback, callbackData: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_cancel_f32(handle: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_complete_f32(handle: bigint, uniffi_out_err: UniffiRustCallStatus): number;
+    ubrn_ffi_bdk_ffi_rust_future_free_f32(handle: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_poll_f64(handle: bigint, callback: UniffiRustFutureContinuationCallback, callbackData: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_cancel_f64(handle: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_complete_f64(handle: bigint, uniffi_out_err: UniffiRustCallStatus): number;
+    ubrn_ffi_bdk_ffi_rust_future_free_f64(handle: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_poll_rust_buffer(handle: bigint, callback: UniffiRustFutureContinuationCallback, callbackData: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_cancel_rust_buffer(handle: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_complete_rust_buffer(handle: bigint, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_ffi_bdk_ffi_rust_future_free_rust_buffer(handle: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_poll_void(handle: bigint, callback: UniffiRustFutureContinuationCallback, callbackData: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_cancel_void(handle: bigint): void;
+    ubrn_ffi_bdk_ffi_rust_future_complete_void(handle: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_ffi_bdk_ffi_rust_future_free_void(handle: bigint): void;
+    ubrn_uniffi_bdk_ffi_fn_clone_electrumclient(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_free_electrumclient(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_clone_esploraclient(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_free_esploraclient(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_clone_finalizer(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_free_finalizer(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_clone_fullscanprogressinspector(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_free_fullscanprogressinspector(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_clone_kyotoclient(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_free_kyotoclient(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_clone_kyotonodeeventhandler(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_free_kyotonodeeventhandler(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_clone_mnemonic(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_free_mnemonic(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_clone_psbt(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_free_psbt(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_clone_psbtparams(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_free_psbtparams(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_clone_rpcclient(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_free_rpcclient(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_clone_rpcsyncprogressinspector(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_free_rpcsyncprogressinspector(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_clone_syncprogressinspector(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_free_syncprogressinspector(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_clone_txbuilder(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_free_txbuilder(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_clone_wallet(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_free_wallet(ptr: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_init_callback_vtable_fullscanprogressinspector(vtable: UniffiVTableCallbackInterfaceBdkFfiFullScanProgressInspector): void;
+    ubrn_uniffi_bdk_ffi_fn_init_callback_vtable_kyotonodeeventhandler(vtable: UniffiVTableCallbackInterfaceBdkFfiKyotoNodeEventHandler): void;
+    ubrn_uniffi_bdk_ffi_fn_init_callback_vtable_rpcsyncprogressinspector(vtable: UniffiVTableCallbackInterfaceBdkFfiRpcSyncProgressInspector): void;
+    ubrn_uniffi_bdk_ffi_fn_init_callback_vtable_syncprogressinspector(vtable: UniffiVTableCallbackInterfaceBdkFfiSyncProgressInspector): void;
+    ubrn_uniffi_bdk_ffi_fn_func_address_from_script(scriptHex: Uint8Array, network: Uint8Array, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_func_create_descriptor(mnemonic: bigint, template: Uint8Array, keychain: Uint8Array, network: Uint8Array, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_func_create_descriptor_from_string(mnemonic: Uint8Array, template: Uint8Array, keychain: Uint8Array, network: Uint8Array, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_func_create_public_descriptor(xpub: Uint8Array, template: Uint8Array, keychain: Uint8Array, network: Uint8Array, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_func_create_single_key_descriptor(key: Uint8Array, template: Uint8Array, network: Uint8Array, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_func_create_wallet(descriptor: Uint8Array, changeDescriptor: Uint8Array, network: Uint8Array, dbPath: Uint8Array): bigint;
+    ubrn_uniffi_bdk_ffi_fn_func_create_wallet_from_multipath(descriptor: Uint8Array, network: Uint8Array, dbPath: Uint8Array): bigint;
+    ubrn_uniffi_bdk_ffi_fn_func_export_wallet(wallet: bigint, label: Uint8Array, includeBlockHeight: number, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_func_is_valid_address(address: Uint8Array, network: Uint8Array, uniffi_out_err: UniffiRustCallStatus): number;
+    ubrn_uniffi_bdk_ffi_fn_func_merge_conditions(a: Uint8Array, b: Uint8Array, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_func_validate_descriptor(descriptor: Uint8Array, network: Uint8Array, uniffi_out_err: UniffiRustCallStatus): number;
+    ubrn_uniffi_bdk_ffi_fn_func_version(uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_func_wallet_name_from_descriptor(descriptor: Uint8Array, changeDescriptor: Uint8Array, network: Uint8Array, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_constructor_electrumclient_new(url: Uint8Array, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_constructor_electrumclient_with_options(url: Uint8Array, options: Uint8Array, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_constructor_esploraclient_new(url: Uint8Array, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_constructor_esploraclient_with_options(url: Uint8Array, options: Uint8Array, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_method_finalizer_finalize(uniffiSelf: bigint, psbt: bigint, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_fullscanprogressinspector_inspect(uniffiSelf: bigint, keychain: Uint8Array, index: number, visited: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_constructor_kyotoclient_new(wallet: bigint, scanType: Uint8Array, requiredPeers: number, peers: Uint8Array, dataDir: Uint8Array, handler: bigint, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_method_kyotoclient_is_running(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): number;
+    ubrn_uniffi_bdk_ffi_fn_method_kyotoclient_shutdown(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_kyotonodeeventhandler_on_info(uniffiSelf: bigint, message: Uint8Array, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_kyotonodeeventhandler_on_warning(uniffiSelf: bigint, message: Uint8Array, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_constructor_mnemonic_from_entropy(entropy: Uint8Array, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_constructor_mnemonic_from_entropy_in(entropy: Uint8Array, language: Uint8Array, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_constructor_mnemonic_from_string(mnemonic: Uint8Array, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_constructor_mnemonic_from_string_in(mnemonic: Uint8Array, language: Uint8Array, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_constructor_mnemonic_new(wordCount: Uint8Array, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_method_mnemonic_language(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_mnemonic_to_seed_hex(uniffiSelf: bigint, passphrase: Uint8Array, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_mnemonic_to_string(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_mnemonic_word_count(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): number;
+    ubrn_uniffi_bdk_ffi_fn_method_mnemonic_words(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_constructor_psbt_new(psbtBase64: Uint8Array, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_method_psbt_extract_tx_hex(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_psbt_fee_amount(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_psbt_fee_rate(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_psbt_get_utxo_for(uniffiSelf: bigint, inputIndex: bigint, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_psbt_to_base64(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_psbt_txid(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_constructor_psbtparams_new(uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_method_psbtparams_add_assets(uniffiSelf: bigint, assets: Uint8Array, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_psbtparams_add_data(uniffiSelf: bigint, data: Uint8Array, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_psbtparams_add_global_xpubs(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_psbtparams_add_recipient(uniffiSelf: bigint, address: Uint8Array, amountSats: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_psbtparams_add_recipients(uniffiSelf: bigint, recipients: Uint8Array, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_psbtparams_add_unspendable(uniffiSelf: bigint, outpoint: Uint8Array, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_psbtparams_add_utxo(uniffiSelf: bigint, outpoint: Uint8Array, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_psbtparams_add_utxos(uniffiSelf: bigint, outpoints: Uint8Array, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_psbtparams_anti_fee_sniping_height(uniffiSelf: bigint, tipHeight: number, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_psbtparams_assume_canonical(uniffiSelf: bigint, txids: Uint8Array, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_psbtparams_change_address(uniffiSelf: bigint, address: Uint8Array, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_psbtparams_change_policy(uniffiSelf: bigint, policy: Uint8Array, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_psbtparams_coin_selection(uniffiSelf: bigint, strategy: Uint8Array, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_psbtparams_exclude_below_confirmations(uniffiSelf: bigint, minConfirms: number, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_psbtparams_exclude_unconfirmed(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_psbtparams_fallback_sequence(uniffiSelf: bigint, nsequence: number, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_psbtparams_fee_rate(uniffiSelf: bigint, satPerVbyte: number, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_psbtparams_locktime(uniffiSelf: bigint, locktime: number, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_psbtparams_manually_selected_only(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_psbtparams_maturity_height(uniffiSelf: bigint, height: number, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_psbtparams_only_witness_utxo(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_psbtparams_ordering(uniffiSelf: bigint, ordering: Uint8Array, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_psbtparams_remove_utxo(uniffiSelf: bigint, outpoint: Uint8Array, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_psbtparams_sequence_override(uniffiSelf: bigint, outpoint: Uint8Array, nsequence: number, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_psbtparams_unspendable(uniffiSelf: bigint, outpoints: Uint8Array, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_psbtparams_version(uniffiSelf: bigint, version: number, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_constructor_rpcclient_new(url: Uint8Array, username: Uint8Array, password: Uint8Array, cookieFile: Uint8Array, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_method_rpcclient_get_block_height(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): number;
+    ubrn_uniffi_bdk_ffi_fn_method_rpcsyncprogressinspector_inspect(uniffiSelf: bigint, currentHeight: number, tipHeight: number, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_syncprogressinspector_inspect(uniffiSelf: bigint, consumed: bigint, total: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_constructor_txbuilder_new(uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_method_txbuilder_add_data(uniffiSelf: bigint, data: Uint8Array, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_txbuilder_add_global_xpubs(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_txbuilder_add_recipient(uniffiSelf: bigint, address: Uint8Array, amountSats: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_txbuilder_add_unspendable(uniffiSelf: bigint, outpoint: Uint8Array, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_txbuilder_add_utxo(uniffiSelf: bigint, outpoint: Uint8Array, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_txbuilder_add_utxos(uniffiSelf: bigint, outpoints: Uint8Array, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_txbuilder_allow_dust(uniffiSelf: bigint, allow: number, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_txbuilder_change_policy(uniffiSelf: bigint, policy: Uint8Array, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_txbuilder_current_height(uniffiSelf: bigint, height: number, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_txbuilder_do_not_spend_change(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_txbuilder_drain_to(uniffiSelf: bigint, address: Uint8Array, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_txbuilder_drain_wallet(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_txbuilder_enable_rbf(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_txbuilder_enable_rbf_with_sequence(uniffiSelf: bigint, nsequence: number, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_txbuilder_exclude_below_confirmations(uniffiSelf: bigint, minConfirms: number, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_txbuilder_exclude_unconfirmed(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_txbuilder_fee_absolute(uniffiSelf: bigint, feeSats: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_txbuilder_fee_rate(uniffiSelf: bigint, satPerVbyte: number, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_txbuilder_finish(uniffiSelf: bigint, wallet: bigint): bigint;
+    ubrn_uniffi_bdk_ffi_fn_method_txbuilder_manually_selected_only(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_txbuilder_nlocktime(uniffiSelf: bigint, lockHeight: number, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_txbuilder_only_spend_change(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_txbuilder_only_witness_utxo(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_txbuilder_ordering(uniffiSelf: bigint, ordering: Uint8Array, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_txbuilder_policy_path(uniffiSelf: bigint, pathMapJson: Uint8Array, keychain: Uint8Array, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_txbuilder_set_condition(uniffiSelf: bigint, condition: Uint8Array, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_txbuilder_set_exact_sequence(uniffiSelf: bigint, nsequence: number, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_txbuilder_set_recipients(uniffiSelf: bigint, recipients: Uint8Array, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_txbuilder_sighash(uniffiSelf: bigint, sighashType: number, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_txbuilder_tx_version(uniffiSelf: bigint, version: number, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_txbuilder_unspendable(uniffiSelf: bigint, outpoints: Uint8Array, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_constructor_wallet_new(descriptor: Uint8Array, changeDescriptor: Uint8Array, network: Uint8Array, dbPath: Uint8Array, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_constructor_wallet_new_from_multipath(descriptor: Uint8Array, network: Uint8Array, dbPath: Uint8Array, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_broadcast_with_electrum(uniffiSelf: bigint, client: bigint, psbt: bigint): bigint;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_broadcast_with_esplora(uniffiSelf: bigint, client: bigint, psbt: bigint): bigint;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_broadcast_with_kyoto(uniffiSelf: bigint, client: bigint, psbt: bigint): bigint;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_broadcast_with_rpc(uniffiSelf: bigint, client: bigint, psbt: bigint): bigint;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_build_fee_bump(uniffiSelf: bigint, txid: Uint8Array, newFeeRate: number, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_calculate_fee(uniffiSelf: bigint, txHex: Uint8Array, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_calculate_fee_rate(uniffiSelf: bigint, txHex: Uint8Array, uniffi_out_err: UniffiRustCallStatus): number;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_checkpoints(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_create_psbt(uniffiSelf: bigint, params: bigint): bigint;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_derivation_index(uniffiSelf: bigint, keychain: Uint8Array, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_derivation_of_spk(uniffiSelf: bigint, scriptHex: Uint8Array, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_descriptor_checksum(uniffiSelf: bigint, keychain: Uint8Array, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_drain(uniffiSelf: bigint, address: Uint8Array, feeRate: number, client: bigint): bigint;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_drain_with_electrum(uniffiSelf: bigint, address: Uint8Array, feeRate: number, client: bigint): bigint;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_finalize_psbt(uniffiSelf: bigint, psbt: bigint, uniffi_out_err: UniffiRustCallStatus): number;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_full_scan_with_electrum(uniffiSelf: bigint, client: bigint, stopGap: bigint, inspector: Uint8Array): bigint;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_full_scan_with_esplora(uniffiSelf: bigint, client: bigint, stopGap: bigint, inspector: Uint8Array): bigint;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_get_balance(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_get_tx(uniffiSelf: bigint, txid: Uint8Array, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_get_utxo(uniffiSelf: bigint, outpoint: Uint8Array, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_insert_txout(uniffiSelf: bigint, outpoint: Uint8Array, txout: Uint8Array, uniffi_out_err: UniffiRustCallStatus): void;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_is_mine(uniffiSelf: bigint, scriptHex: Uint8Array, uniffi_out_err: UniffiRustCallStatus): number;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_keychains(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_latest_checkpoint(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_list_output(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_list_unspent(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_list_unused_addresses(uniffiSelf: bigint, keychain: Uint8Array, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_mark_used(uniffiSelf: bigint, keychain: Uint8Array, index: number, uniffi_out_err: UniffiRustCallStatus): number;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_network(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_next_derivation_index(uniffiSelf: bigint, keychain: Uint8Array, uniffi_out_err: UniffiRustCallStatus): number;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_next_unused_address(uniffiSelf: bigint, keychain: Uint8Array, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_peek_address(uniffiSelf: bigint, keychain: Uint8Array, index: number, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_persist(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): number;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_policies(uniffiSelf: bigint, keychain: Uint8Array, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_policy_condition(uniffiSelf: bigint, pathMapJson: Uint8Array, keychain: Uint8Array, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_public_descriptor(uniffiSelf: bigint, keychain: Uint8Array, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_replace_by_fee(uniffiSelf: bigint, params: bigint, txids: Uint8Array): bigint;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_reveal_addresses_to(uniffiSelf: bigint, keychain: Uint8Array, index: number, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_reveal_next_address(uniffiSelf: bigint, keychain: Uint8Array, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_revealed_scripts(uniffiSelf: bigint, keychain: Uint8Array, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_send(uniffiSelf: bigint, address: Uint8Array, amountSats: bigint, feeRate: number, client: bigint): bigint;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_send_with_electrum(uniffiSelf: bigint, address: Uint8Array, amountSats: bigint, feeRate: number, client: bigint): bigint;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_sent_and_received(uniffiSelf: bigint, txHex: Uint8Array, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_sign(uniffiSelf: bigint, psbt: bigint, uniffi_out_err: UniffiRustCallStatus): number;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_sign_with_descriptors(uniffiSelf: bigint, psbt: bigint, descriptors: Uint8Array, uniffi_out_err: UniffiRustCallStatus): number;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_spending_policy(uniffiSelf: bigint, keychain: Uint8Array, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_sync_scripts_with_electrum(uniffiSelf: bigint, client: bigint, request: Uint8Array, inspector: Uint8Array): bigint;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_sync_scripts_with_esplora(uniffiSelf: bigint, client: bigint, request: Uint8Array, inspector: Uint8Array): bigint;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_sync_with_electrum(uniffiSelf: bigint, client: bigint, stopGap: bigint, inspector: Uint8Array): bigint;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_sync_with_esplora(uniffiSelf: bigint, client: bigint, stopGap: bigint, inspector: Uint8Array): bigint;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_sync_with_kyoto(uniffiSelf: bigint, client: bigint): bigint;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_sync_with_rpc(uniffiSelf: bigint, client: bigint, startHeight: number, fetchMempool: number, inspector: Uint8Array): bigint;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_transactions(uniffiSelf: bigint, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_try_finalize_psbt(uniffiSelf: bigint, psbt: bigint, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_tx_details(uniffiSelf: bigint, txid: Uint8Array, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
+    ubrn_uniffi_bdk_ffi_fn_method_wallet_unmark_used(uniffiSelf: bigint, keychain: Uint8Array, index: number, uniffi_out_err: UniffiRustCallStatus): number;
+    ubrn_ffi_bdk_ffi_uniffi_contract_version(): number;
+    ubrn_uniffi_bdk_ffi_checksum_func_address_from_script(): number;
+    ubrn_uniffi_bdk_ffi_checksum_func_create_descriptor(): number;
+    ubrn_uniffi_bdk_ffi_checksum_func_create_descriptor_from_string(): number;
+    ubrn_uniffi_bdk_ffi_checksum_func_create_public_descriptor(): number;
+    ubrn_uniffi_bdk_ffi_checksum_func_create_single_key_descriptor(): number;
+    ubrn_uniffi_bdk_ffi_checksum_func_create_wallet(): number;
+    ubrn_uniffi_bdk_ffi_checksum_func_create_wallet_from_multipath(): number;
+    ubrn_uniffi_bdk_ffi_checksum_func_export_wallet(): number;
+    ubrn_uniffi_bdk_ffi_checksum_func_is_valid_address(): number;
+    ubrn_uniffi_bdk_ffi_checksum_func_merge_conditions(): number;
+    ubrn_uniffi_bdk_ffi_checksum_func_validate_descriptor(): number;
+    ubrn_uniffi_bdk_ffi_checksum_func_version(): number;
+    ubrn_uniffi_bdk_ffi_checksum_func_wallet_name_from_descriptor(): number;
+    ubrn_uniffi_bdk_ffi_checksum_constructor_electrumclient_new(): number;
+    ubrn_uniffi_bdk_ffi_checksum_constructor_electrumclient_with_options(): number;
+    ubrn_uniffi_bdk_ffi_checksum_constructor_esploraclient_new(): number;
+    ubrn_uniffi_bdk_ffi_checksum_constructor_esploraclient_with_options(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_finalizer_finalize(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_fullscanprogressinspector_inspect(): number;
+    ubrn_uniffi_bdk_ffi_checksum_constructor_kyotoclient_new(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_kyotoclient_is_running(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_kyotoclient_shutdown(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_kyotonodeeventhandler_on_info(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_kyotonodeeventhandler_on_warning(): number;
+    ubrn_uniffi_bdk_ffi_checksum_constructor_mnemonic_from_entropy(): number;
+    ubrn_uniffi_bdk_ffi_checksum_constructor_mnemonic_from_entropy_in(): number;
+    ubrn_uniffi_bdk_ffi_checksum_constructor_mnemonic_from_string(): number;
+    ubrn_uniffi_bdk_ffi_checksum_constructor_mnemonic_from_string_in(): number;
+    ubrn_uniffi_bdk_ffi_checksum_constructor_mnemonic_new(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_mnemonic_language(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_mnemonic_to_seed_hex(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_mnemonic_to_string(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_mnemonic_word_count(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_mnemonic_words(): number;
+    ubrn_uniffi_bdk_ffi_checksum_constructor_psbt_new(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_psbt_extract_tx_hex(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_psbt_fee_amount(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_psbt_fee_rate(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_psbt_get_utxo_for(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_psbt_to_base64(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_psbt_txid(): number;
+    ubrn_uniffi_bdk_ffi_checksum_constructor_psbtparams_new(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_add_assets(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_add_data(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_add_global_xpubs(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_add_recipient(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_add_recipients(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_add_unspendable(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_add_utxo(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_add_utxos(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_anti_fee_sniping_height(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_assume_canonical(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_change_address(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_change_policy(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_coin_selection(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_exclude_below_confirmations(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_exclude_unconfirmed(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_fallback_sequence(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_fee_rate(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_locktime(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_manually_selected_only(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_maturity_height(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_only_witness_utxo(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_ordering(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_remove_utxo(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_sequence_override(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_unspendable(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_version(): number;
+    ubrn_uniffi_bdk_ffi_checksum_constructor_rpcclient_new(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_rpcclient_get_block_height(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_rpcsyncprogressinspector_inspect(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_syncprogressinspector_inspect(): number;
+    ubrn_uniffi_bdk_ffi_checksum_constructor_txbuilder_new(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_add_data(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_add_global_xpubs(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_add_recipient(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_add_unspendable(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_add_utxo(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_add_utxos(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_allow_dust(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_change_policy(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_current_height(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_do_not_spend_change(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_drain_to(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_drain_wallet(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_enable_rbf(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_enable_rbf_with_sequence(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_exclude_below_confirmations(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_exclude_unconfirmed(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_fee_absolute(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_fee_rate(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_finish(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_manually_selected_only(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_nlocktime(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_only_spend_change(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_only_witness_utxo(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_ordering(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_policy_path(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_set_condition(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_set_exact_sequence(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_set_recipients(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_sighash(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_tx_version(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_unspendable(): number;
+    ubrn_uniffi_bdk_ffi_checksum_constructor_wallet_new(): number;
+    ubrn_uniffi_bdk_ffi_checksum_constructor_wallet_new_from_multipath(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_broadcast_with_electrum(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_broadcast_with_esplora(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_broadcast_with_kyoto(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_broadcast_with_rpc(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_build_fee_bump(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_calculate_fee(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_calculate_fee_rate(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_checkpoints(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_create_psbt(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_derivation_index(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_derivation_of_spk(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_descriptor_checksum(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_drain(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_drain_with_electrum(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_finalize_psbt(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_full_scan_with_electrum(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_full_scan_with_esplora(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_get_balance(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_get_tx(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_get_utxo(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_insert_txout(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_is_mine(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_keychains(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_latest_checkpoint(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_list_output(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_list_unspent(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_list_unused_addresses(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_mark_used(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_network(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_next_derivation_index(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_next_unused_address(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_peek_address(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_persist(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_policies(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_policy_condition(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_public_descriptor(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_replace_by_fee(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_reveal_addresses_to(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_reveal_next_address(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_revealed_scripts(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_send(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_send_with_electrum(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_sent_and_received(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_sign(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_sign_with_descriptors(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_spending_policy(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_sync_scripts_with_electrum(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_sync_scripts_with_esplora(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_sync_with_electrum(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_sync_with_esplora(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_sync_with_kyoto(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_sync_with_rpc(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_transactions(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_try_finalize_psbt(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_tx_details(): number;
+    ubrn_uniffi_bdk_ffi_checksum_method_wallet_unmark_used(): number;
+    ubrn_uniffi_internal_fn_method_psbt_ffi__bless_pointer(pointer: bigint, uniffi_out_err: UniffiRustCallStatus): UniffiGcObject;
+    ubrn_uniffi_internal_fn_method_finalizer_ffi__bless_pointer(pointer: bigint, uniffi_out_err: UniffiRustCallStatus): UniffiGcObject;
+    ubrn_uniffi_internal_fn_method_electrumclient_ffi__bless_pointer(pointer: bigint, uniffi_out_err: UniffiRustCallStatus): UniffiGcObject;
+    ubrn_uniffi_internal_fn_method_esploraclient_ffi__bless_pointer(pointer: bigint, uniffi_out_err: UniffiRustCallStatus): UniffiGcObject;
+    ubrn_uniffi_internal_fn_method_fullscanprogressinspector_ffi__bless_pointer(pointer: bigint, uniffi_out_err: UniffiRustCallStatus): UniffiGcObject;
+    ubrn_uniffi_internal_fn_method_kyotoclient_ffi__bless_pointer(pointer: bigint, uniffi_out_err: UniffiRustCallStatus): UniffiGcObject;
+    ubrn_uniffi_internal_fn_method_kyotonodeeventhandler_ffi__bless_pointer(pointer: bigint, uniffi_out_err: UniffiRustCallStatus): UniffiGcObject;
+    ubrn_uniffi_internal_fn_method_mnemonic_ffi__bless_pointer(pointer: bigint, uniffi_out_err: UniffiRustCallStatus): UniffiGcObject;
+    ubrn_uniffi_internal_fn_method_psbtparams_ffi__bless_pointer(pointer: bigint, uniffi_out_err: UniffiRustCallStatus): UniffiGcObject;
+    ubrn_uniffi_internal_fn_method_rpcclient_ffi__bless_pointer(pointer: bigint, uniffi_out_err: UniffiRustCallStatus): UniffiGcObject;
+    ubrn_uniffi_internal_fn_method_rpcsyncprogressinspector_ffi__bless_pointer(pointer: bigint, uniffi_out_err: UniffiRustCallStatus): UniffiGcObject;
+    ubrn_uniffi_internal_fn_method_syncprogressinspector_ffi__bless_pointer(pointer: bigint, uniffi_out_err: UniffiRustCallStatus): UniffiGcObject;
+    ubrn_uniffi_internal_fn_method_wallet_ffi__bless_pointer(pointer: bigint, uniffi_out_err: UniffiRustCallStatus): UniffiGcObject;
+    ubrn_uniffi_internal_fn_method_txbuilder_ffi__bless_pointer(pointer: bigint, uniffi_out_err: UniffiRustCallStatus): UniffiGcObject;
+    // Codegen call sites use these via `nativeModule().rustbuffer_alloc(...)`
+    // and `nativeModule().rustbuffer_free(...)`. The JSI host object exposes
+    // them as properties; see `props["rustbuffer_alloc"]` / `props["rustbuffer_free"]`
+    // in the C++ wrapper template.
+    rustbuffer_alloc(n: number): Uint8Array;
+    rustbuffer_free(view: Uint8Array): void;
 }
 
-const getter: () => NativeModuleInterface = () =>
-  (globalThis as any).NativeBdkFfi;
+const getter: () => NativeModuleInterface = () => (globalThis as any).NativeBdkFfi;
 export default getter;
 
 // Structs and function types for calling back into Typescript from Rust.
-export type UniffiRustFutureContinuationCallback = (
-  data: bigint,
-  pollResult: number
-) => void;
+export type UniffiRustFutureContinuationCallback = (data: bigint, pollResult: number) => void;
 export type UniffiForeignFutureDroppedCallback = (handle: bigint) => void;
 export type UniffiForeignFutureDroppedCallbackStruct = {
   handle: bigint;
   free: UniffiForeignFutureDroppedCallback;
 };
-type UniffiCallbackInterfaceBdkFfiFullScanProgressInspectorMethod0 = (
-  uniffiHandle: bigint,
-  keychain: Uint8Array,
-  index: number,
-  visited: bigint
-) => UniffiResult<void>;
-type UniffiCallbackInterfaceCloneBdkFfiFullScanProgressInspector = (
-  handle: bigint
-) => UniffiResult<void>;
-type UniffiCallbackInterfaceFreeBdkFfiFullScanProgressInspector = (
-  handle: bigint
-) => void;
+type UniffiCallbackInterfaceBdkFfiFullScanProgressInspectorMethod0 = (uniffiHandle: bigint, keychain: Uint8Array, index: number, visited: bigint) => UniffiResult<void>;
+type UniffiCallbackInterfaceCloneBdkFfiFullScanProgressInspector = (handle: bigint) => UniffiResult<void>;
+type UniffiCallbackInterfaceFreeBdkFfiFullScanProgressInspector = (handle: bigint) => void;
 export type UniffiVTableCallbackInterfaceBdkFfiFullScanProgressInspector = {
   uniffi_free: UniffiCallbackInterfaceFreeBdkFfiFullScanProgressInspector;
   uniffi_clone: UniffiCallbackInterfaceCloneBdkFfiFullScanProgressInspector;
   inspect: UniffiCallbackInterfaceBdkFfiFullScanProgressInspectorMethod0;
 };
-type UniffiCallbackInterfaceBdkFfiKyotoNodeEventHandlerMethod0 = (
-  uniffiHandle: bigint,
-  message: Uint8Array
-) => UniffiResult<void>;
-type UniffiCallbackInterfaceBdkFfiKyotoNodeEventHandlerMethod1 = (
-  uniffiHandle: bigint,
-  message: Uint8Array
-) => UniffiResult<void>;
-type UniffiCallbackInterfaceCloneBdkFfiKyotoNodeEventHandler = (
-  handle: bigint
-) => UniffiResult<void>;
-type UniffiCallbackInterfaceFreeBdkFfiKyotoNodeEventHandler = (
-  handle: bigint
-) => void;
+type UniffiCallbackInterfaceBdkFfiKyotoNodeEventHandlerMethod0 = (uniffiHandle: bigint, message: Uint8Array) => UniffiResult<void>;
+type UniffiCallbackInterfaceBdkFfiKyotoNodeEventHandlerMethod1 = (uniffiHandle: bigint, message: Uint8Array) => UniffiResult<void>;
+type UniffiCallbackInterfaceCloneBdkFfiKyotoNodeEventHandler = (handle: bigint) => UniffiResult<void>;
+type UniffiCallbackInterfaceFreeBdkFfiKyotoNodeEventHandler = (handle: bigint) => void;
 export type UniffiVTableCallbackInterfaceBdkFfiKyotoNodeEventHandler = {
   uniffi_free: UniffiCallbackInterfaceFreeBdkFfiKyotoNodeEventHandler;
   uniffi_clone: UniffiCallbackInterfaceCloneBdkFfiKyotoNodeEventHandler;
   on_info: UniffiCallbackInterfaceBdkFfiKyotoNodeEventHandlerMethod0;
   on_warning: UniffiCallbackInterfaceBdkFfiKyotoNodeEventHandlerMethod1;
 };
-type UniffiCallbackInterfaceBdkFfiRpcSyncProgressInspectorMethod0 = (
-  uniffiHandle: bigint,
-  currentHeight: number,
-  tipHeight: number
-) => UniffiResult<void>;
-type UniffiCallbackInterfaceCloneBdkFfiRpcSyncProgressInspector = (
-  handle: bigint
-) => UniffiResult<void>;
-type UniffiCallbackInterfaceFreeBdkFfiRpcSyncProgressInspector = (
-  handle: bigint
-) => void;
+type UniffiCallbackInterfaceBdkFfiRpcSyncProgressInspectorMethod0 = (uniffiHandle: bigint, currentHeight: number, tipHeight: number) => UniffiResult<void>;
+type UniffiCallbackInterfaceCloneBdkFfiRpcSyncProgressInspector = (handle: bigint) => UniffiResult<void>;
+type UniffiCallbackInterfaceFreeBdkFfiRpcSyncProgressInspector = (handle: bigint) => void;
 export type UniffiVTableCallbackInterfaceBdkFfiRpcSyncProgressInspector = {
   uniffi_free: UniffiCallbackInterfaceFreeBdkFfiRpcSyncProgressInspector;
   uniffi_clone: UniffiCallbackInterfaceCloneBdkFfiRpcSyncProgressInspector;
   inspect: UniffiCallbackInterfaceBdkFfiRpcSyncProgressInspectorMethod0;
 };
-type UniffiCallbackInterfaceBdkFfiSyncProgressInspectorMethod0 = (
-  uniffiHandle: bigint,
-  consumed: bigint,
-  total: bigint
-) => UniffiResult<void>;
-type UniffiCallbackInterfaceCloneBdkFfiSyncProgressInspector = (
-  handle: bigint
-) => UniffiResult<void>;
-type UniffiCallbackInterfaceFreeBdkFfiSyncProgressInspector = (
-  handle: bigint
-) => void;
+type UniffiCallbackInterfaceBdkFfiSyncProgressInspectorMethod0 = (uniffiHandle: bigint, consumed: bigint, total: bigint) => UniffiResult<void>;
+type UniffiCallbackInterfaceCloneBdkFfiSyncProgressInspector = (handle: bigint) => UniffiResult<void>;
+type UniffiCallbackInterfaceFreeBdkFfiSyncProgressInspector = (handle: bigint) => void;
 export type UniffiVTableCallbackInterfaceBdkFfiSyncProgressInspector = {
   uniffi_free: UniffiCallbackInterfaceFreeBdkFfiSyncProgressInspector;
   uniffi_clone: UniffiCallbackInterfaceCloneBdkFfiSyncProgressInspector;
