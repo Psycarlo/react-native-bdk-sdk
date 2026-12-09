@@ -1,4 +1,4 @@
-import { type UniffiRustCallStatus, type UniffiGcObject, type UniffiResult } from "@ubjs/core";
+import { type UniffiRustCallStatus, type UniffiGcObject, type UniffiResult } from '@ubjs/core';
 interface NativeModuleInterface {
     ubrn_uniffi_internal_fn_func_ffi__string_to_byte_length(string: string, uniffi_out_err: UniffiRustCallStatus): number;
     ubrn_uniffi_internal_fn_func_ffi__string_to_buffer(string: string, uniffi_out_err: UniffiRustCallStatus): Uint8Array;

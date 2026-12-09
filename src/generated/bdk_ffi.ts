@@ -4,52 +4,9 @@
 /* eslint-disable */
 // @ts-nocheck
 import nativeModule from "./bdk_ffi-ffi";
-import {
-  type UniffiRustFutureContinuationCallback,
-  type UniffiForeignFutureDroppedCallback,
-  type UniffiForeignFutureDroppedCallbackStruct,
-  type UniffiVTableCallbackInterfaceBdkFfiFullScanProgressInspector,
-  type UniffiVTableCallbackInterfaceBdkFfiKyotoNodeEventHandler,
-  type UniffiVTableCallbackInterfaceBdkFfiRpcSyncProgressInspector,
-  type UniffiVTableCallbackInterfaceBdkFfiSyncProgressInspector,
+import { type UniffiRustFutureContinuationCallback, type UniffiForeignFutureDroppedCallback, type UniffiForeignFutureDroppedCallbackStruct, type UniffiVTableCallbackInterfaceBdkFfiFullScanProgressInspector, type UniffiVTableCallbackInterfaceBdkFfiKyotoNodeEventHandler, type UniffiVTableCallbackInterfaceBdkFfiRpcSyncProgressInspector, type UniffiVTableCallbackInterfaceBdkFfiSyncProgressInspector,
 } from "./bdk_ffi-ffi";
-import {
-  type FfiConverter,
-  type UniffiByteArray,
-  type UniffiGcObject,
-  type UniffiHandle,
-  type UniffiObjectFactory,
-  type UniffiReferenceHolder,
-  type UniffiRustCallStatus,
-  AbstractFfiConverterByteArray,
-  Cursor,
-  FfiConverterArray,
-  FfiConverterArrayBuffer,
-  FfiConverterBool,
-  FfiConverterFloat64,
-  FfiConverterInt32,
-  FfiConverterInt64,
-  FfiConverterObject,
-  FfiConverterObjectWithCallbacks,
-  FfiConverterOptional,
-  FfiConverterUInt32,
-  FfiConverterUInt64,
-  FfiConverterUInt8,
-  RustBuffer,
-  UniffiAbstractObject,
-  UniffiEnum,
-  UniffiError,
-  UniffiInternalError,
-  UniffiResult,
-  UniffiRustCaller,
-  destructorGuardSymbol,
-  pointerLiteralSymbol,
-  uniffiCreateFfiConverterString,
-  uniffiCreateRecord,
-  uniffiRustCallAsync,
-  uniffiTraitInterfaceCall,
-  uniffiTypeNameSymbol,
-  variantOrdinalSymbol,
+import { type FfiConverter, type UniffiByteArray, type UniffiGcObject, type UniffiHandle, type UniffiObjectFactory, type UniffiReferenceHolder, type UniffiRustCallStatus, AbstractFfiConverterByteArray, Cursor, FfiConverterArray, FfiConverterArrayBuffer, FfiConverterBool, FfiConverterFloat64, FfiConverterInt32, FfiConverterInt64, FfiConverterObject, FfiConverterObjectWithCallbacks, FfiConverterOptional, FfiConverterUInt32, FfiConverterUInt64, FfiConverterUInt8, RustBuffer, UniffiAbstractObject, UniffiEnum, UniffiError, UniffiInternalError, UniffiResult, UniffiRustCaller, destructorGuardSymbol, pointerLiteralSymbol, uniffiCreateFfiConverterString, uniffiCreateRecord, uniffiRustCallAsync, uniffiTraitInterfaceCall, uniffiTypeNameSymbol, variantOrdinalSymbol,
 } from "@ubjs/core";
 const uniffiCaller = new UniffiRustCaller(() => ({ code: 0 }));
 
@@ -66,412 +23,294 @@ const uniffiIsDebug =
  * Convert a scriptPubKey (hex) to an address string for the given network.
  * Returns the address string, or an error if the script cannot be converted.
  */
-export function addressFromScript(
-  scriptHex: string,
-  network: Network
-): string /*throws*/ {
-  const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-    /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
-    /*caller:*/ (callStatus) => {
-      return nativeModule().ubrn_uniffi_bdk_ffi_fn_func_address_from_script(
+export function addressFromScript(scriptHex: string, network: Network): string /*throws*/ {
+    const __rb: Uint8Array = uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_func_address_from_script(
         FfiConverterString.lower(scriptHex, nativeModule().rustbuffer_alloc),
         FfiConverterTypeNetwork.lower(network, nativeModule().rustbuffer_alloc),
-        callStatus
-      );
-    },
-    /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-  );
-  try {
-    return FfiConverterString.lift(__rb);
-  } finally {
-    nativeModule().rustbuffer_free(__rb);
-  }
-}
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    try {
+        return FfiConverterString.lift(__rb);
+    } finally {
+        nativeModule().rustbuffer_free(__rb);
+    }
+    }
 
 /**
  * Generate an output descriptor string from a mnemonic using a standard BIP template.
  */
-export function createDescriptor(
-  mnemonic: MnemonicLike,
-  template: DescriptorTemplate,
-  keychain: KeychainKind,
-  network: Network
-): string /*throws*/ {
-  const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-    /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
-    /*caller:*/ (callStatus) => {
-      return nativeModule().ubrn_uniffi_bdk_ffi_fn_func_create_descriptor(
-        FfiConverterTypeMnemonic.lower(
-          mnemonic,
-          nativeModule().rustbuffer_alloc
-        ),
-        FfiConverterTypeDescriptorTemplate.lower(
-          template,
-          nativeModule().rustbuffer_alloc
-        ),
-        FfiConverterTypeKeychainKind.lower(
-          keychain,
-          nativeModule().rustbuffer_alloc
-        ),
+export function createDescriptor(mnemonic: MnemonicLike, template: DescriptorTemplate, keychain: KeychainKind, network: Network): string /*throws*/ {
+    const __rb: Uint8Array = uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_func_create_descriptor(
+        FfiConverterTypeMnemonic.lower(mnemonic, nativeModule().rustbuffer_alloc),
+        FfiConverterTypeDescriptorTemplate.lower(template, nativeModule().rustbuffer_alloc),
+        FfiConverterTypeKeychainKind.lower(keychain, nativeModule().rustbuffer_alloc),
         FfiConverterTypeNetwork.lower(network, nativeModule().rustbuffer_alloc),
-        callStatus
-      );
-    },
-    /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-  );
-  try {
-    return FfiConverterString.lift(__rb);
-  } finally {
-    nativeModule().rustbuffer_free(__rb);
-  }
-}
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    try {
+        return FfiConverterString.lift(__rb);
+    } finally {
+        nativeModule().rustbuffer_free(__rb);
+    }
+    }
 
 /**
  * Generate an output descriptor from a mnemonic string (convenience overload).
  */
-export function createDescriptorFromString(
-  mnemonic: string,
-  template: DescriptorTemplate,
-  keychain: KeychainKind,
-  network: Network
-): string /*throws*/ {
-  const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-    /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
-    /*caller:*/ (callStatus) => {
-      return nativeModule().ubrn_uniffi_bdk_ffi_fn_func_create_descriptor_from_string(
+export function createDescriptorFromString(mnemonic: string, template: DescriptorTemplate, keychain: KeychainKind, network: Network): string /*throws*/ {
+    const __rb: Uint8Array = uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_func_create_descriptor_from_string(
         FfiConverterString.lower(mnemonic, nativeModule().rustbuffer_alloc),
-        FfiConverterTypeDescriptorTemplate.lower(
-          template,
-          nativeModule().rustbuffer_alloc
-        ),
-        FfiConverterTypeKeychainKind.lower(
-          keychain,
-          nativeModule().rustbuffer_alloc
-        ),
+        FfiConverterTypeDescriptorTemplate.lower(template, nativeModule().rustbuffer_alloc),
+        FfiConverterTypeKeychainKind.lower(keychain, nativeModule().rustbuffer_alloc),
         FfiConverterTypeNetwork.lower(network, nativeModule().rustbuffer_alloc),
-        callStatus
-      );
-    },
-    /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-  );
-  try {
-    return FfiConverterString.lift(__rb);
-  } finally {
-    nativeModule().rustbuffer_free(__rb);
-  }
-}
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    try {
+        return FfiConverterString.lift(__rb);
+    } finally {
+        nativeModule().rustbuffer_free(__rb);
+    }
+    }
 
 /**
  * Generate a public (watch-only) descriptor from an xpub string.
  */
-export function createPublicDescriptor(
-  xpub: string,
-  template: DescriptorTemplate,
-  keychain: KeychainKind,
-  network: Network
-): string /*throws*/ {
-  const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-    /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
-    /*caller:*/ (callStatus) => {
-      return nativeModule().ubrn_uniffi_bdk_ffi_fn_func_create_public_descriptor(
+export function createPublicDescriptor(xpub: string, template: DescriptorTemplate, keychain: KeychainKind, network: Network): string /*throws*/ {
+    const __rb: Uint8Array = uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_func_create_public_descriptor(
         FfiConverterString.lower(xpub, nativeModule().rustbuffer_alloc),
-        FfiConverterTypeDescriptorTemplate.lower(
-          template,
-          nativeModule().rustbuffer_alloc
-        ),
-        FfiConverterTypeKeychainKind.lower(
-          keychain,
-          nativeModule().rustbuffer_alloc
-        ),
+        FfiConverterTypeDescriptorTemplate.lower(template, nativeModule().rustbuffer_alloc),
+        FfiConverterTypeKeychainKind.lower(keychain, nativeModule().rustbuffer_alloc),
         FfiConverterTypeNetwork.lower(network, nativeModule().rustbuffer_alloc),
-        callStatus
-      );
-    },
-    /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-  );
-  try {
-    return FfiConverterString.lift(__rb);
-  } finally {
-    nativeModule().rustbuffer_free(__rb);
-  }
-}
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    try {
+        return FfiConverterString.lift(__rb);
+    } finally {
+        nativeModule().rustbuffer_free(__rb);
+    }
+    }
 
 /**
  * Generate a single-key descriptor from a key string.
  */
-export function createSingleKeyDescriptor(
-  key: string,
-  template: SingleKeyDescriptorTemplate,
-  network: Network
-): string /*throws*/ {
-  const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-    /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
-    /*caller:*/ (callStatus) => {
-      return nativeModule().ubrn_uniffi_bdk_ffi_fn_func_create_single_key_descriptor(
+export function createSingleKeyDescriptor(key: string, template: SingleKeyDescriptorTemplate, network: Network): string /*throws*/ {
+    const __rb: Uint8Array = uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_func_create_single_key_descriptor(
         FfiConverterString.lower(key, nativeModule().rustbuffer_alloc),
-        FfiConverterTypeSingleKeyDescriptorTemplate.lower(
-          template,
-          nativeModule().rustbuffer_alloc
-        ),
+        FfiConverterTypeSingleKeyDescriptorTemplate.lower(template, nativeModule().rustbuffer_alloc),
         FfiConverterTypeNetwork.lower(network, nativeModule().rustbuffer_alloc),
-        callStatus
-      );
-    },
-    /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-  );
-  try {
-    return FfiConverterString.lift(__rb);
-  } finally {
-    nativeModule().rustbuffer_free(__rb);
-  }
-}
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    try {
+        return FfiConverterString.lift(__rb);
+    } finally {
+        nativeModule().rustbuffer_free(__rb);
+    }
+    }
 
 /**
  * Async wallet factory — creates or loads a wallet without blocking the JS thread.
  * Pass null/undefined for change_descriptor to use the main descriptor for both keychains.
  */
-export async function createWallet(
-  descriptor: string,
-  changeDescriptor: string | undefined,
-  network: Network,
-  dbPath: string,
-  asyncOpts_?: { signal: AbortSignal }
-): Promise<WalletLike> /*throws*/ {
-  const __stack = uniffiIsDebug ? new Error().stack : undefined;
-  try {
-    return await uniffiRustCallAsync(
-      /*rustCaller:*/ uniffiCaller,
-      /*rustFutureFunc:*/ () => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_func_create_wallet(
-          FfiConverterString.lower(descriptor, nativeModule().rustbuffer_alloc),
-          FfiConverterOptionalString.lower(
-            changeDescriptor,
-            nativeModule().rustbuffer_alloc
-          ),
-          FfiConverterTypeNetwork.lower(
-            network,
-            nativeModule().rustbuffer_alloc
-          ),
-          FfiConverterString.lower(dbPath, nativeModule().rustbuffer_alloc)
+export async function createWallet(descriptor: string, changeDescriptor: string | undefined, network: Network, dbPath: string, asyncOpts_?: { signal: AbortSignal }): Promise<WalletLike> /*throws*/ {
+    const __stack = uniffiIsDebug ? new Error().stack : undefined;
+    try {
+        return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller,
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_func_create_wallet(FfiConverterString.lower(descriptor, nativeModule().rustbuffer_alloc),FfiConverterOptionalString.lower(changeDescriptor, nativeModule().rustbuffer_alloc),FfiConverterTypeNetwork.lower(network, nativeModule().rustbuffer_alloc),FfiConverterString.lower(dbPath, nativeModule().rustbuffer_alloc)
+                );
+            },
+            /*pollFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_poll_u64,
+            /*cancelFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_cancel_u64,
+            /*completeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_complete_u64,
+            /*freeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_free_u64,
+            // Async returns always go through the JS-side converter: the
+            // FFI symbol returns the future handle (u64), and the user-level
+            // RustBuffer comes back via the shared `rust_future_complete_*`
+            // export. The bytes the runtime hands back must be deserialized
+            // here using the per-callable return-type converter.
+            /*liftFunc:*/ FfiConverterTypeWallet.lift.bind(FfiConverterTypeWallet),
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+            /*asyncOpts:*/ asyncOpts_,
+            /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError)
         );
-      },
-      /*pollFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_poll_u64,
-      /*cancelFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_cancel_u64,
-      /*completeFunc:*/ nativeModule()
-        .ubrn_ffi_bdk_ffi_rust_future_complete_u64,
-      /*freeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_free_u64,
-      // Async returns always go through the JS-side converter: the
-      // FFI symbol returns the future handle (u64), and the user-level
-      // RustBuffer comes back via the shared `rust_future_complete_*`
-      // export. The bytes the runtime hands back must be deserialized
-      // here using the per-callable return-type converter.
-      /*liftFunc:*/ FfiConverterTypeWallet.lift.bind(FfiConverterTypeWallet),
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
-      /*asyncOpts:*/ asyncOpts_,
-      /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      )
-    );
-  } catch (__error: any) {
-    if (uniffiIsDebug && __error instanceof Error) {
-      __error.stack = __stack;
+    } catch (__error: any) {
+        if (uniffiIsDebug && __error instanceof Error) {
+            __error.stack = __stack;
+        }
+        throw __error;
     }
-    throw __error;
-  }
-}
+    }
 
-export async function createWalletFromMultipath(
-  descriptor: string,
-  network: Network,
-  dbPath: string,
-  asyncOpts_?: { signal: AbortSignal }
-): Promise<WalletLike> /*throws*/ {
-  const __stack = uniffiIsDebug ? new Error().stack : undefined;
-  try {
-    return await uniffiRustCallAsync(
-      /*rustCaller:*/ uniffiCaller,
-      /*rustFutureFunc:*/ () => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_func_create_wallet_from_multipath(
-          FfiConverterString.lower(descriptor, nativeModule().rustbuffer_alloc),
-          FfiConverterTypeNetwork.lower(
-            network,
-            nativeModule().rustbuffer_alloc
-          ),
-          FfiConverterString.lower(dbPath, nativeModule().rustbuffer_alloc)
+export async function createWalletFromMultipath(descriptor: string, network: Network, dbPath: string, asyncOpts_?: { signal: AbortSignal }): Promise<WalletLike> /*throws*/ {
+    const __stack = uniffiIsDebug ? new Error().stack : undefined;
+    try {
+        return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller,
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_func_create_wallet_from_multipath(FfiConverterString.lower(descriptor, nativeModule().rustbuffer_alloc),FfiConverterTypeNetwork.lower(network, nativeModule().rustbuffer_alloc),FfiConverterString.lower(dbPath, nativeModule().rustbuffer_alloc)
+                );
+            },
+            /*pollFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_poll_u64,
+            /*cancelFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_cancel_u64,
+            /*completeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_complete_u64,
+            /*freeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_free_u64,
+            // Async returns always go through the JS-side converter: the
+            // FFI symbol returns the future handle (u64), and the user-level
+            // RustBuffer comes back via the shared `rust_future_complete_*`
+            // export. The bytes the runtime hands back must be deserialized
+            // here using the per-callable return-type converter.
+            /*liftFunc:*/ FfiConverterTypeWallet.lift.bind(FfiConverterTypeWallet),
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+            /*asyncOpts:*/ asyncOpts_,
+            /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError)
         );
-      },
-      /*pollFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_poll_u64,
-      /*cancelFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_cancel_u64,
-      /*completeFunc:*/ nativeModule()
-        .ubrn_ffi_bdk_ffi_rust_future_complete_u64,
-      /*freeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_free_u64,
-      // Async returns always go through the JS-side converter: the
-      // FFI symbol returns the future handle (u64), and the user-level
-      // RustBuffer comes back via the shared `rust_future_complete_*`
-      // export. The bytes the runtime hands back must be deserialized
-      // here using the per-callable return-type converter.
-      /*liftFunc:*/ FfiConverterTypeWallet.lift.bind(FfiConverterTypeWallet),
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
-      /*asyncOpts:*/ asyncOpts_,
-      /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      )
-    );
-  } catch (__error: any) {
-    if (uniffiIsDebug && __error instanceof Error) {
-      __error.stack = __stack;
+    } catch (__error: any) {
+        if (uniffiIsDebug && __error instanceof Error) {
+            __error.stack = __stack;
+        }
+        throw __error;
     }
-    throw __error;
-  }
-}
+    }
 
 /**
  * Export a wallet in FullyNoded-compatible JSON format for backup.
  */
-export function exportWallet(
-  wallet: WalletLike,
-  label: string,
-  includeBlockHeight: boolean
-): string /*throws*/ {
-  const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-    /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
-    /*caller:*/ (callStatus) => {
-      return nativeModule().ubrn_uniffi_bdk_ffi_fn_func_export_wallet(
+export function exportWallet(wallet: WalletLike, label: string, includeBlockHeight: boolean): string /*throws*/ {
+    const __rb: Uint8Array = uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_func_export_wallet(
         FfiConverterTypeWallet.lower(wallet, nativeModule().rustbuffer_alloc),
         FfiConverterString.lower(label, nativeModule().rustbuffer_alloc),
-        FfiConverterBool.lower(
-          includeBlockHeight,
-          nativeModule().rustbuffer_alloc
-        ),
-        callStatus
-      );
-    },
-    /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-  );
-  try {
-    return FfiConverterString.lift(__rb);
-  } finally {
-    nativeModule().rustbuffer_free(__rb);
-  }
-}
+        FfiConverterBool.lower(includeBlockHeight, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    try {
+        return FfiConverterString.lift(__rb);
+    } finally {
+        nativeModule().rustbuffer_free(__rb);
+    }
+    }
 
 /**
  * Returns true if the address string is valid for the given network.
  */
 export function isValidAddress(address: string, network: Network): boolean {
-  return FfiConverterBool.lift(
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_func_is_valid_address(
-          FfiConverterString.lower(address, nativeModule().rustbuffer_alloc),
-          FfiConverterTypeNetwork.lower(
-            network,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    )
-  );
-}
+    return FfiConverterBool.lift(uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_func_is_valid_address(
+        FfiConverterString.lower(address, nativeModule().rustbuffer_alloc),
+        FfiConverterTypeNetwork.lower(network, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    ));
+    }
 
 /**
  * Combine two spending conditions (e.g. from different keychains or
  * policies). Fails if their timelocks use different units (height vs time).
  */
-export function mergeConditions(
-  a: Condition,
-  b: Condition
-): Condition /*throws*/ {
-  const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-    /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
-    /*caller:*/ (callStatus) => {
-      return nativeModule().ubrn_uniffi_bdk_ffi_fn_func_merge_conditions(
+export function mergeConditions(a: Condition, b: Condition): Condition /*throws*/ {
+    const __rb: Uint8Array = uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_func_merge_conditions(
         FfiConverterTypeCondition.lower(a, nativeModule().rustbuffer_alloc),
         FfiConverterTypeCondition.lower(b, nativeModule().rustbuffer_alloc),
-        callStatus
-      );
-    },
-    /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-  );
-  try {
-    return FfiConverterTypeCondition.lift(__rb);
-  } finally {
-    nativeModule().rustbuffer_free(__rb);
-  }
-}
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    try {
+        return FfiConverterTypeCondition.lift(__rb);
+    } finally {
+        nativeModule().rustbuffer_free(__rb);
+    }
+    }
 
 /**
  * Validate a descriptor string for the given network without creating a wallet.
  */
-export function validateDescriptor(
-  descriptor: string,
-  network: Network
-): boolean {
-  return FfiConverterBool.lift(
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_func_validate_descriptor(
-          FfiConverterString.lower(descriptor, nativeModule().rustbuffer_alloc),
-          FfiConverterTypeNetwork.lower(
-            network,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    )
-  );
-}
+export function validateDescriptor(descriptor: string, network: Network): boolean {
+    return FfiConverterBool.lift(uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_func_validate_descriptor(
+        FfiConverterString.lower(descriptor, nativeModule().rustbuffer_alloc),
+        FfiConverterTypeNetwork.lower(network, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    ));
+    }
 
 /**
  * Runtime version of the bdk_wallet crate.
  */
 export function version(): string {
-  const __rb: Uint8Array = uniffiCaller.rustCall(
-    /*caller:*/ (callStatus) => {
-      return nativeModule().ubrn_uniffi_bdk_ffi_fn_func_version(callStatus);
-    },
-    /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-  );
-  try {
-    return FfiConverterString.lift(__rb);
-  } finally {
-    nativeModule().rustbuffer_free(__rb);
-  }
-}
+    const __rb: Uint8Array = uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_func_version(
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    try {
+        return FfiConverterString.lift(__rb);
+    } finally {
+        nativeModule().rustbuffer_free(__rb);
+    }
+    }
 
 /**
  * Compute a deterministic wallet name from its descriptors.
  */
-export function walletNameFromDescriptor(
-  descriptor: string,
-  changeDescriptor: string | undefined,
-  network: Network
-): string /*throws*/ {
-  const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-    /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
-    /*caller:*/ (callStatus) => {
-      return nativeModule().ubrn_uniffi_bdk_ffi_fn_func_wallet_name_from_descriptor(
+export function walletNameFromDescriptor(descriptor: string, changeDescriptor: string | undefined, network: Network): string /*throws*/ {
+    const __rb: Uint8Array = uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_func_wallet_name_from_descriptor(
         FfiConverterString.lower(descriptor, nativeModule().rustbuffer_alloc),
-        FfiConverterOptionalString.lower(
-          changeDescriptor,
-          nativeModule().rustbuffer_alloc
-        ),
+        FfiConverterOptionalString.lower(changeDescriptor, nativeModule().rustbuffer_alloc),
         FfiConverterTypeNetwork.lower(network, nativeModule().rustbuffer_alloc),
-        callStatus
-      );
-    },
-    /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-  );
-  try {
-    return FfiConverterString.lift(__rb);
-  } finally {
-    nativeModule().rustbuffer_free(__rb);
-  }
-}
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    try {
+        return FfiConverterString.lift(__rb);
+    } finally {
+        nativeModule().rustbuffer_free(__rb);
+    }
+    }
 
 // Hermes (React Native ≥ 0.74) ships TextEncoder and encodeInto, but not
 // TextDecoder. For single-string decode (bytesToString), we polyfill via the
@@ -485,238 +324,221 @@ export function walletNameFromDescriptor(
 // call, due to the per-read view allocation and extra property lookups in
 // string_from_buffer.
 const stringConverter = (() => {
-  const encoder = new TextEncoder();
-  const decoder: { decode(input: UniffiByteArray): string } =
-    typeof TextDecoder !== "undefined"
-      ? new TextDecoder()
-      : {
-          decode: (bytes: UniffiByteArray) =>
-            nativeModule().ubrn_uniffi_internal_fn_func_ffi__string_from_buffer(
-              bytes,
-              undefined as any
-            ) as string,
-        };
-  return {
-    // Single-string lower() uses the C++ helper — TextEncoder.encode
-    // measured ~43% slower on takeString benchmarks.
-    stringToBytes: (s: string) =>
-      nativeModule().ubrn_uniffi_internal_fn_func_ffi__string_to_buffer(
-        s,
-        undefined as any
-      ),
-    bytesToString: (ab: UniffiByteArray) => decoder.decode(ab),
-    // Direct C++ call — bypasses uniffiCaller.rustCall() overhead.
-    // Matters for N-element arrays.
-    stringByteLength: (s: string) =>
-      nativeModule().ubrn_uniffi_internal_fn_func_ffi__string_to_byte_length(
-        s,
-        undefined as any
-      ) as number,
-    // Encode directly into the RustBuffer backing store via
-    // TextEncoder.encodeInto — zero intermediate allocation. Replaces
-    // the old C++ write_string_into_buffer helper.
-    writeStringIntoBuffer: (s: string, buf: any, offset: number): number => {
-      const view = new Uint8Array(
-        buf.arrayBuffer,
-        offset,
-        buf.arrayBuffer.byteLength - offset
-      );
-      return encoder.encodeInto(s, view).written;
-    },
-    // Dedicated C++ helper — avoids per-read Uint8Array allocation and
-    // the double property-lookup in string_from_buffer.
-    readStringFromBuffer: (buf: any, offset: number, length: number): string =>
-      nativeModule().ubrn_uniffi_internal_fn_func_ffi__read_string_from_buffer(
-        buf,
-        offset,
-        length
-      ) as string,
-  };
+    const encoder = new TextEncoder();
+    const decoder: { decode(input: UniffiByteArray): string } =
+        typeof TextDecoder !== "undefined"
+            ? new TextDecoder()
+            : {
+                  decode: (bytes: UniffiByteArray) =>
+                      nativeModule().ubrn_uniffi_internal_fn_func_ffi__string_from_buffer(
+                          bytes,
+                          undefined as any,
+                      ) as string,
+              };
+    return {
+        // Single-string lower() uses the C++ helper — TextEncoder.encode
+        // measured ~43% slower on takeString benchmarks.
+        stringToBytes: (s: string) =>
+            nativeModule().ubrn_uniffi_internal_fn_func_ffi__string_to_buffer(s, undefined as any),
+        bytesToString: (ab: UniffiByteArray) => decoder.decode(ab),
+        // Direct C++ call — bypasses uniffiCaller.rustCall() overhead.
+        // Matters for N-element arrays.
+        stringByteLength: (s: string) =>
+            nativeModule().ubrn_uniffi_internal_fn_func_ffi__string_to_byte_length(s, undefined as any) as number,
+        // Encode directly into the RustBuffer backing store via
+        // TextEncoder.encodeInto — zero intermediate allocation. Replaces
+        // the old C++ write_string_into_buffer helper.
+        writeStringIntoBuffer: (s: string, buf: any, offset: number): number => {
+            const view = new Uint8Array(
+                buf.arrayBuffer,
+                offset,
+                buf.arrayBuffer.byteLength - offset,
+            );
+            return encoder.encodeInto(s, view).written;
+        },
+        // Dedicated C++ helper — avoids per-read Uint8Array allocation and
+        // the double property-lookup in string_from_buffer.
+        readStringFromBuffer: (buf: any, offset: number, length: number): string =>
+            nativeModule().ubrn_uniffi_internal_fn_func_ffi__read_string_from_buffer(buf, offset, length) as string,
+    };
 })();
 const FfiConverterString = uniffiCreateFfiConverterString(stringConverter);
 
 export enum KeychainKind {
-  External,
-  Internal,
+    External,
+    Internal
 }
 
 const FfiConverterTypeKeychainKind = (() => {
-  type TypeName = KeychainKind;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      switch (c.readI32()) {
-        case 1:
-          return KeychainKind.External;
-        case 2:
-          return KeychainKind.Internal;
-        default:
-          throw new UniffiInternalError.UnexpectedEnumCase();
-      }
+    type TypeName = KeychainKind;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            switch (c.readI32()) {
+                case 1: return KeychainKind.External;
+                case 2: return KeychainKind.Internal;
+                default: throw new UniffiInternalError.UnexpectedEnumCase();
+            }
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            switch (value) {
+                case KeychainKind.External: return c.writeI32(1);
+                case KeychainKind.Internal: return c.writeI32(2);
+            }
+        }
+        allocationSize(value: TypeName): number {
+            return 4;
+        }
     }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      switch (value) {
-        case KeychainKind.External:
-          return c.writeI32(1);
-        case KeychainKind.Internal:
-          return c.writeI32(2);
-      }
-    }
-    allocationSize(value: TypeName): number {
-      return 4;
-    }
-  }
-  return new FFIConverter();
+    return new FFIConverter();
 })();
 
 export type AddressInfo = {
-  index: number;
-  address: string;
-  keychain: KeychainKind;
-};
+    index: number,
+    address: string,
+    keychain: KeychainKind
+}
 
 /**
  * Generated factory for {@link AddressInfo} record objects.
  */
 export const AddressInfo = (() => {
-  const defaults = () => ({});
-  const create = (() => {
-    return uniffiCreateRecord<AddressInfo, ReturnType<typeof defaults>>(
-      defaults
-    );
-  })();
-  return Object.freeze({
-    create,
-    new: create,
-    defaults: () => Object.freeze(defaults()) as Partial<AddressInfo>,
-  });
+    const defaults = () => ({
+    });
+    const create = (() => {
+        return uniffiCreateRecord<AddressInfo, ReturnType<typeof defaults>>(defaults);
+    })();
+    return Object.freeze({
+        create,
+        new: create,
+        defaults: () => Object.freeze(defaults()) as Partial<AddressInfo>,
+    });
 })();
 
 const FfiConverterTypeAddressInfo = (() => {
-  type TypeName = AddressInfo;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      return {
-        index: FfiConverterUInt32.readFromCursor(c),
-        address: FfiConverterString.readFromCursor(c),
-        keychain: FfiConverterTypeKeychainKind.readFromCursor(c),
-      };
-    }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      FfiConverterUInt32.writeIntoCursor(value.index, c);
-      FfiConverterString.writeIntoCursor(value.address, c);
-      FfiConverterTypeKeychainKind.writeIntoCursor(value.keychain, c);
-    }
-    allocationSize(value: TypeName): number {
-      return (
-        FfiConverterUInt32.allocationSize(value.index) +
-        FfiConverterString.allocationSize(value.address) +
-        FfiConverterTypeKeychainKind.allocationSize(value.keychain)
-      );
-    }
-  }
-  return new FFIConverter();
+    type TypeName = AddressInfo;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            return {
+                index: FfiConverterUInt32.readFromCursor(c), 
+                address: FfiConverterString.readFromCursor(c), 
+                keychain: FfiConverterTypeKeychainKind.readFromCursor(c)
+            };
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            FfiConverterUInt32.writeIntoCursor(value.index, c);
+            FfiConverterString.writeIntoCursor(value.address, c);
+            FfiConverterTypeKeychainKind.writeIntoCursor(value.keychain, c);
+        }
+        allocationSize(value: TypeName): number {
+            return FfiConverterUInt32.allocationSize(value.index) +
+             FfiConverterString.allocationSize(value.address) +
+             FfiConverterTypeKeychainKind.allocationSize(value.keychain);
+            
+        }
+    };
+    return new FFIConverter();
 })();
 
 export type Balance = {
-  immature: bigint;
-  trustedPending: bigint;
-  untrustedPending: bigint;
-  confirmed: bigint;
-  trustedSpendable: bigint;
-  total: bigint;
-};
+    immature: bigint,
+    trustedPending: bigint,
+    untrustedPending: bigint,
+    confirmed: bigint,
+    trustedSpendable: bigint,
+    total: bigint
+}
 
 /**
  * Generated factory for {@link Balance} record objects.
  */
 export const Balance = (() => {
-  const defaults = () => ({});
-  const create = (() => {
-    return uniffiCreateRecord<Balance, ReturnType<typeof defaults>>(defaults);
-  })();
-  return Object.freeze({
-    create,
-    new: create,
-    defaults: () => Object.freeze(defaults()) as Partial<Balance>,
-  });
+    const defaults = () => ({
+    });
+    const create = (() => {
+        return uniffiCreateRecord<Balance, ReturnType<typeof defaults>>(defaults);
+    })();
+    return Object.freeze({
+        create,
+        new: create,
+        defaults: () => Object.freeze(defaults()) as Partial<Balance>,
+    });
 })();
 
 const FfiConverterTypeBalance = (() => {
-  type TypeName = Balance;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      return {
-        immature: FfiConverterUInt64.readFromCursor(c),
-        trustedPending: FfiConverterUInt64.readFromCursor(c),
-        untrustedPending: FfiConverterUInt64.readFromCursor(c),
-        confirmed: FfiConverterUInt64.readFromCursor(c),
-        trustedSpendable: FfiConverterUInt64.readFromCursor(c),
-        total: FfiConverterUInt64.readFromCursor(c),
-      };
-    }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      FfiConverterUInt64.writeIntoCursor(value.immature, c);
-      FfiConverterUInt64.writeIntoCursor(value.trustedPending, c);
-      FfiConverterUInt64.writeIntoCursor(value.untrustedPending, c);
-      FfiConverterUInt64.writeIntoCursor(value.confirmed, c);
-      FfiConverterUInt64.writeIntoCursor(value.trustedSpendable, c);
-      FfiConverterUInt64.writeIntoCursor(value.total, c);
-    }
-    allocationSize(value: TypeName): number {
-      return (
-        FfiConverterUInt64.allocationSize(value.immature) +
-        FfiConverterUInt64.allocationSize(value.trustedPending) +
-        FfiConverterUInt64.allocationSize(value.untrustedPending) +
-        FfiConverterUInt64.allocationSize(value.confirmed) +
-        FfiConverterUInt64.allocationSize(value.trustedSpendable) +
-        FfiConverterUInt64.allocationSize(value.total)
-      );
-    }
-  }
-  return new FFIConverter();
+    type TypeName = Balance;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            return {
+                immature: FfiConverterUInt64.readFromCursor(c), 
+                trustedPending: FfiConverterUInt64.readFromCursor(c), 
+                untrustedPending: FfiConverterUInt64.readFromCursor(c), 
+                confirmed: FfiConverterUInt64.readFromCursor(c), 
+                trustedSpendable: FfiConverterUInt64.readFromCursor(c), 
+                total: FfiConverterUInt64.readFromCursor(c)
+            };
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            FfiConverterUInt64.writeIntoCursor(value.immature, c);
+            FfiConverterUInt64.writeIntoCursor(value.trustedPending, c);
+            FfiConverterUInt64.writeIntoCursor(value.untrustedPending, c);
+            FfiConverterUInt64.writeIntoCursor(value.confirmed, c);
+            FfiConverterUInt64.writeIntoCursor(value.trustedSpendable, c);
+            FfiConverterUInt64.writeIntoCursor(value.total, c);
+        }
+        allocationSize(value: TypeName): number {
+            return FfiConverterUInt64.allocationSize(value.immature) +
+             FfiConverterUInt64.allocationSize(value.trustedPending) +
+             FfiConverterUInt64.allocationSize(value.untrustedPending) +
+             FfiConverterUInt64.allocationSize(value.confirmed) +
+             FfiConverterUInt64.allocationSize(value.trustedSpendable) +
+             FfiConverterUInt64.allocationSize(value.total);
+            
+        }
+    };
+    return new FFIConverter();
 })();
 
 export type BlockId = {
-  height: number;
-  hash: string;
-};
+    height: number,
+    hash: string
+}
 
 /**
  * Generated factory for {@link BlockId} record objects.
  */
 export const BlockId = (() => {
-  const defaults = () => ({});
-  const create = (() => {
-    return uniffiCreateRecord<BlockId, ReturnType<typeof defaults>>(defaults);
-  })();
-  return Object.freeze({
-    create,
-    new: create,
-    defaults: () => Object.freeze(defaults()) as Partial<BlockId>,
-  });
+    const defaults = () => ({
+    });
+    const create = (() => {
+        return uniffiCreateRecord<BlockId, ReturnType<typeof defaults>>(defaults);
+    })();
+    return Object.freeze({
+        create,
+        new: create,
+        defaults: () => Object.freeze(defaults()) as Partial<BlockId>,
+    });
 })();
 
 const FfiConverterTypeBlockId = (() => {
-  type TypeName = BlockId;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      return {
-        height: FfiConverterUInt32.readFromCursor(c),
-        hash: FfiConverterString.readFromCursor(c),
-      };
-    }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      FfiConverterUInt32.writeIntoCursor(value.height, c);
-      FfiConverterString.writeIntoCursor(value.hash, c);
-    }
-    allocationSize(value: TypeName): number {
-      return (
-        FfiConverterUInt32.allocationSize(value.height) +
-        FfiConverterString.allocationSize(value.hash)
-      );
-    }
-  }
-  return new FFIConverter();
+    type TypeName = BlockId;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            return {
+                height: FfiConverterUInt32.readFromCursor(c), 
+                hash: FfiConverterString.readFromCursor(c)
+            };
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            FfiConverterUInt32.writeIntoCursor(value.height, c);
+            FfiConverterString.writeIntoCursor(value.hash, c);
+        }
+        allocationSize(value: TypeName): number {
+            return FfiConverterUInt32.allocationSize(value.height) +
+             FfiConverterString.allocationSize(value.hash);
+            
+        }
+    };
+    return new FFIConverter();
 })();
 
 /**
@@ -727,3392 +549,3332 @@ const FfiConverterTypeBlockId = (() => {
  * build it directly when the values are known (e.g. a fixed `older(144)`).
  */
 export type Condition = {
-  /**
-   * Relative timelock (`older(n)`) as a consensus nSequence value.
-   */
-  csv?: number;
-  /**
-   * Absolute timelock (`after(n)`) as a consensus nLockTime value: a block
-   * height below 500,000,000, otherwise a UNIX timestamp.
-   */
-  timelock?: number;
-};
+    /**
+     * Relative timelock (`older(n)`) as a consensus nSequence value.
+     */
+    csv?: number,
+    /**
+     * Absolute timelock (`after(n)`) as a consensus nLockTime value: a block
+     * height below 500,000,000, otherwise a UNIX timestamp.
+     */
+    timelock?: number
+}
 
 /**
  * Generated factory for {@link Condition} record objects.
  */
 export const Condition = (() => {
-  const defaults = () => ({});
-  const create = (() => {
-    return uniffiCreateRecord<Condition, ReturnType<typeof defaults>>(defaults);
-  })();
-  return Object.freeze({
-    create,
-    new: create,
-    defaults: () => Object.freeze(defaults()) as Partial<Condition>,
-  });
+    const defaults = () => ({
+    });
+    const create = (() => {
+        return uniffiCreateRecord<Condition, ReturnType<typeof defaults>>(defaults);
+    })();
+    return Object.freeze({
+        create,
+        new: create,
+        defaults: () => Object.freeze(defaults()) as Partial<Condition>,
+    });
 })();
 
 const FfiConverterTypeCondition = (() => {
-  type TypeName = Condition;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      return {
-        csv: FfiConverterOptionalUInt32.readFromCursor(c),
-        timelock: FfiConverterOptionalUInt32.readFromCursor(c),
-      };
-    }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      FfiConverterOptionalUInt32.writeIntoCursor(value.csv, c);
-      FfiConverterOptionalUInt32.writeIntoCursor(value.timelock, c);
-    }
-    allocationSize(value: TypeName): number {
-      return (
-        FfiConverterOptionalUInt32.allocationSize(value.csv) +
-        FfiConverterOptionalUInt32.allocationSize(value.timelock)
-      );
-    }
-  }
-  return new FFIConverter();
+    type TypeName = Condition;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            return {
+                csv: FfiConverterOptionalUInt32.readFromCursor(c), 
+                timelock: FfiConverterOptionalUInt32.readFromCursor(c)
+            };
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            FfiConverterOptionalUInt32.writeIntoCursor(value.csv, c);
+            FfiConverterOptionalUInt32.writeIntoCursor(value.timelock, c);
+        }
+        allocationSize(value: TypeName): number {
+            return FfiConverterOptionalUInt32.allocationSize(value.csv) +
+             FfiConverterOptionalUInt32.allocationSize(value.timelock);
+            
+        }
+    };
+    return new FFIConverter();
 })();
 
 export type ConfirmationBlockTime = {
-  height: number;
-  blockHash: string;
-  timestamp: bigint;
-};
+    height: number,
+    blockHash: string,
+    timestamp: bigint
+}
 
 /**
  * Generated factory for {@link ConfirmationBlockTime} record objects.
  */
 export const ConfirmationBlockTime = (() => {
-  const defaults = () => ({});
-  const create = (() => {
-    return uniffiCreateRecord<
-      ConfirmationBlockTime,
-      ReturnType<typeof defaults>
-    >(defaults);
-  })();
-  return Object.freeze({
-    create,
-    new: create,
-    defaults: () => Object.freeze(defaults()) as Partial<ConfirmationBlockTime>,
-  });
+    const defaults = () => ({
+    });
+    const create = (() => {
+        return uniffiCreateRecord<ConfirmationBlockTime, ReturnType<typeof defaults>>(defaults);
+    })();
+    return Object.freeze({
+        create,
+        new: create,
+        defaults: () => Object.freeze(defaults()) as Partial<ConfirmationBlockTime>,
+    });
 })();
 
 const FfiConverterTypeConfirmationBlockTime = (() => {
-  type TypeName = ConfirmationBlockTime;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      return {
-        height: FfiConverterUInt32.readFromCursor(c),
-        blockHash: FfiConverterString.readFromCursor(c),
-        timestamp: FfiConverterUInt64.readFromCursor(c),
-      };
-    }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      FfiConverterUInt32.writeIntoCursor(value.height, c);
-      FfiConverterString.writeIntoCursor(value.blockHash, c);
-      FfiConverterUInt64.writeIntoCursor(value.timestamp, c);
-    }
-    allocationSize(value: TypeName): number {
-      return (
-        FfiConverterUInt32.allocationSize(value.height) +
-        FfiConverterString.allocationSize(value.blockHash) +
-        FfiConverterUInt64.allocationSize(value.timestamp)
-      );
-    }
-  }
-  return new FFIConverter();
+    type TypeName = ConfirmationBlockTime;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            return {
+                height: FfiConverterUInt32.readFromCursor(c), 
+                blockHash: FfiConverterString.readFromCursor(c), 
+                timestamp: FfiConverterUInt64.readFromCursor(c)
+            };
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            FfiConverterUInt32.writeIntoCursor(value.height, c);
+            FfiConverterString.writeIntoCursor(value.blockHash, c);
+            FfiConverterUInt64.writeIntoCursor(value.timestamp, c);
+        }
+        allocationSize(value: TypeName): number {
+            return FfiConverterUInt32.allocationSize(value.height) +
+             FfiConverterString.allocationSize(value.blockHash) +
+             FfiConverterUInt64.allocationSize(value.timestamp);
+            
+        }
+    };
+    return new FFIConverter();
 })();
+
 
 // Error type: BdkError
 export enum BdkError_Tags {
-  InvalidDescriptor = "InvalidDescriptor",
-  WalletCreationFailed = "WalletCreationFailed",
-  WalletLoadFailed = "WalletLoadFailed",
-  WalletLoadMismatch = "WalletLoadMismatch",
-  PersistError = "PersistError",
-  InvalidAddress = "InvalidAddress",
-  InvalidScript = "InvalidScript",
-  TransactionBuildFailed = "TransactionBuildFailed",
-  NoRecipients = "NoRecipients",
-  NoUtxosSelected = "NoUtxosSelected",
-  OutputBelowDustLimit = "OutputBelowDustLimit",
-  InsufficientFunds = "InsufficientFunds",
-  FeeRateTooLow = "FeeRateTooLow",
-  FeeTooLow = "FeeTooLow",
-  LockTimeConflict = "LockTimeConflict",
-  RbfSequenceConflict = "RbfSequenceConflict",
-  VersionZero = "VersionZero",
-  VersionOneCsv = "VersionOneCsv",
-  SpendingPolicyRequired = "SpendingPolicyRequired",
-  MissingKeyOrigin = "MissingKeyOrigin",
-  MissingNonWitnessUtxo = "MissingNonWitnessUtxo",
-  OutpointNotFound = "OutpointNotFound",
-  FeeBumpTargetNotFound = "FeeBumpTargetNotFound",
-  FeeBumpAlreadyConfirmed = "FeeBumpAlreadyConfirmed",
-  FeeBumpIrreplaceable = "FeeBumpIrreplaceable",
-  FeeBumpFeeRateUnavailable = "FeeBumpFeeRateUnavailable",
-  FeeBumpInvalidOutputIndex = "FeeBumpInvalidOutputIndex",
-  InvalidPsbt = "InvalidPsbt",
-  SignFailed = "SignFailed",
-  SignerMissingKey = "SignerMissingKey",
-  SignerInvalidKey = "SignerInvalidKey",
-  SignerUserCanceled = "SignerUserCanceled",
-  SignerInputIndexOutOfRange = "SignerInputIndexOutOfRange",
-  SignerMissingNonWitnessUtxo = "SignerMissingNonWitnessUtxo",
-  SignerMissingWitnessUtxo = "SignerMissingWitnessUtxo",
-  SignerMissingWitnessScript = "SignerMissingWitnessScript",
-  SignerNonStandardSighash = "SignerNonStandardSighash",
-  SignerInvalidSighash = "SignerInvalidSighash",
-  SyncFailed = "SyncFailed",
-  BroadcastFailed = "BroadcastFailed",
-  InvalidTransaction = "InvalidTransaction",
-  TransactionNotFound = "TransactionNotFound",
-  CannotConnect = "CannotConnect",
-  CalculateFeeError = "CalculateFeeError",
-  InvalidMnemonic = "InvalidMnemonic",
-  InvalidEntropy = "InvalidEntropy",
-  KeyError = "KeyError",
-  Generic = "Generic",
+    InvalidDescriptor = "InvalidDescriptor",
+    WalletCreationFailed = "WalletCreationFailed",
+    WalletLoadFailed = "WalletLoadFailed",
+    WalletLoadMismatch = "WalletLoadMismatch",
+    PersistError = "PersistError",
+    InvalidAddress = "InvalidAddress",
+    InvalidScript = "InvalidScript",
+    TransactionBuildFailed = "TransactionBuildFailed",
+    NoRecipients = "NoRecipients",
+    NoUtxosSelected = "NoUtxosSelected",
+    OutputBelowDustLimit = "OutputBelowDustLimit",
+    InsufficientFunds = "InsufficientFunds",
+    FeeRateTooLow = "FeeRateTooLow",
+    FeeTooLow = "FeeTooLow",
+    LockTimeConflict = "LockTimeConflict",
+    RbfSequenceConflict = "RbfSequenceConflict",
+    VersionZero = "VersionZero",
+    VersionOneCsv = "VersionOneCsv",
+    SpendingPolicyRequired = "SpendingPolicyRequired",
+    MissingKeyOrigin = "MissingKeyOrigin",
+    MissingNonWitnessUtxo = "MissingNonWitnessUtxo",
+    OutpointNotFound = "OutpointNotFound",
+    FeeBumpTargetNotFound = "FeeBumpTargetNotFound",
+    FeeBumpAlreadyConfirmed = "FeeBumpAlreadyConfirmed",
+    FeeBumpIrreplaceable = "FeeBumpIrreplaceable",
+    FeeBumpFeeRateUnavailable = "FeeBumpFeeRateUnavailable",
+    FeeBumpInvalidOutputIndex = "FeeBumpInvalidOutputIndex",
+    InvalidPsbt = "InvalidPsbt",
+    SignFailed = "SignFailed",
+    SignerMissingKey = "SignerMissingKey",
+    SignerInvalidKey = "SignerInvalidKey",
+    SignerUserCanceled = "SignerUserCanceled",
+    SignerInputIndexOutOfRange = "SignerInputIndexOutOfRange",
+    SignerMissingNonWitnessUtxo = "SignerMissingNonWitnessUtxo",
+    SignerMissingWitnessUtxo = "SignerMissingWitnessUtxo",
+    SignerMissingWitnessScript = "SignerMissingWitnessScript",
+    SignerNonStandardSighash = "SignerNonStandardSighash",
+    SignerInvalidSighash = "SignerInvalidSighash",
+    SyncFailed = "SyncFailed",
+    BroadcastFailed = "BroadcastFailed",
+    InvalidTransaction = "InvalidTransaction",
+    TransactionNotFound = "TransactionNotFound",
+    CannotConnect = "CannotConnect",
+    CalculateFeeError = "CalculateFeeError",
+    InvalidMnemonic = "InvalidMnemonic",
+    InvalidEntropy = "InvalidEntropy",
+    KeyError = "KeyError",
+    Generic = "Generic"
 }
 export const BdkError = (() => {
-  type InvalidDescriptor__interface = {
-    tag: BdkError_Tags.InvalidDescriptor;
-    inner: Readonly<{ message: string }>;
-  };
-  class InvalidDescriptor_
-    extends UniffiError
-    implements InvalidDescriptor__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.InvalidDescriptor;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "InvalidDescriptor");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): InvalidDescriptor_ {
-      return new InvalidDescriptor_(inner);
-    }
-
-    static instanceOf(obj: any): obj is InvalidDescriptor_ {
-      return obj.tag === BdkError_Tags.InvalidDescriptor;
-    }
-    static hasInner(obj: any): obj is InvalidDescriptor_ {
-      return InvalidDescriptor_.instanceOf(obj);
-    }
-
-    static getInner(obj: InvalidDescriptor_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type WalletCreationFailed__interface = {
-    tag: BdkError_Tags.WalletCreationFailed;
-    inner: Readonly<{ message: string }>;
-  };
-  class WalletCreationFailed_
-    extends UniffiError
-    implements WalletCreationFailed__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.WalletCreationFailed;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "WalletCreationFailed");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): WalletCreationFailed_ {
-      return new WalletCreationFailed_(inner);
-    }
-
-    static instanceOf(obj: any): obj is WalletCreationFailed_ {
-      return obj.tag === BdkError_Tags.WalletCreationFailed;
-    }
-    static hasInner(obj: any): obj is WalletCreationFailed_ {
-      return WalletCreationFailed_.instanceOf(obj);
-    }
-
-    static getInner(obj: WalletCreationFailed_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type WalletLoadFailed__interface = {
-    tag: BdkError_Tags.WalletLoadFailed;
-    inner: Readonly<{ message: string }>;
-  };
-  class WalletLoadFailed_
-    extends UniffiError
-    implements WalletLoadFailed__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.WalletLoadFailed;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "WalletLoadFailed");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): WalletLoadFailed_ {
-      return new WalletLoadFailed_(inner);
-    }
-
-    static instanceOf(obj: any): obj is WalletLoadFailed_ {
-      return obj.tag === BdkError_Tags.WalletLoadFailed;
-    }
-    static hasInner(obj: any): obj is WalletLoadFailed_ {
-      return WalletLoadFailed_.instanceOf(obj);
-    }
-
-    static getInner(obj: WalletLoadFailed_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type WalletLoadMismatch__interface = {
-    tag: BdkError_Tags.WalletLoadMismatch;
-    inner: Readonly<{ message: string }>;
-  };
-  class WalletLoadMismatch_
-    extends UniffiError
-    implements WalletLoadMismatch__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.WalletLoadMismatch;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "WalletLoadMismatch");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): WalletLoadMismatch_ {
-      return new WalletLoadMismatch_(inner);
-    }
-
-    static instanceOf(obj: any): obj is WalletLoadMismatch_ {
-      return obj.tag === BdkError_Tags.WalletLoadMismatch;
-    }
-    static hasInner(obj: any): obj is WalletLoadMismatch_ {
-      return WalletLoadMismatch_.instanceOf(obj);
-    }
-
-    static getInner(obj: WalletLoadMismatch_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type PersistError__interface = {
-    tag: BdkError_Tags.PersistError;
-    inner: Readonly<{ message: string }>;
-  };
-  class PersistError_ extends UniffiError implements PersistError__interface {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.PersistError;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "PersistError");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): PersistError_ {
-      return new PersistError_(inner);
-    }
-
-    static instanceOf(obj: any): obj is PersistError_ {
-      return obj.tag === BdkError_Tags.PersistError;
-    }
-    static hasInner(obj: any): obj is PersistError_ {
-      return PersistError_.instanceOf(obj);
-    }
-
-    static getInner(obj: PersistError_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type InvalidAddress__interface = {
-    tag: BdkError_Tags.InvalidAddress;
-    inner: Readonly<{ message: string }>;
-  };
-  class InvalidAddress_
-    extends UniffiError
-    implements InvalidAddress__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.InvalidAddress;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "InvalidAddress");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): InvalidAddress_ {
-      return new InvalidAddress_(inner);
-    }
-
-    static instanceOf(obj: any): obj is InvalidAddress_ {
-      return obj.tag === BdkError_Tags.InvalidAddress;
-    }
-    static hasInner(obj: any): obj is InvalidAddress_ {
-      return InvalidAddress_.instanceOf(obj);
-    }
-
-    static getInner(obj: InvalidAddress_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type InvalidScript__interface = {
-    tag: BdkError_Tags.InvalidScript;
-    inner: Readonly<{ message: string }>;
-  };
-  class InvalidScript_ extends UniffiError implements InvalidScript__interface {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.InvalidScript;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "InvalidScript");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): InvalidScript_ {
-      return new InvalidScript_(inner);
-    }
-
-    static instanceOf(obj: any): obj is InvalidScript_ {
-      return obj.tag === BdkError_Tags.InvalidScript;
-    }
-    static hasInner(obj: any): obj is InvalidScript_ {
-      return InvalidScript_.instanceOf(obj);
-    }
-
-    static getInner(obj: InvalidScript_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type TransactionBuildFailed__interface = {
-    tag: BdkError_Tags.TransactionBuildFailed;
-    inner: Readonly<{ message: string }>;
-  };
-  class TransactionBuildFailed_
-    extends UniffiError
-    implements TransactionBuildFailed__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.TransactionBuildFailed;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "TransactionBuildFailed");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): TransactionBuildFailed_ {
-      return new TransactionBuildFailed_(inner);
-    }
-
-    static instanceOf(obj: any): obj is TransactionBuildFailed_ {
-      return obj.tag === BdkError_Tags.TransactionBuildFailed;
-    }
-    static hasInner(obj: any): obj is TransactionBuildFailed_ {
-      return TransactionBuildFailed_.instanceOf(obj);
-    }
-
-    static getInner(
-      obj: TransactionBuildFailed_
-    ): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type NoRecipients__interface = {
-    tag: BdkError_Tags.NoRecipients;
-    inner: Readonly<{ message: string }>;
-  };
-  class NoRecipients_ extends UniffiError implements NoRecipients__interface {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.NoRecipients;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "NoRecipients");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): NoRecipients_ {
-      return new NoRecipients_(inner);
-    }
-
-    static instanceOf(obj: any): obj is NoRecipients_ {
-      return obj.tag === BdkError_Tags.NoRecipients;
-    }
-    static hasInner(obj: any): obj is NoRecipients_ {
-      return NoRecipients_.instanceOf(obj);
-    }
-
-    static getInner(obj: NoRecipients_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type NoUtxosSelected__interface = {
-    tag: BdkError_Tags.NoUtxosSelected;
-    inner: Readonly<{ message: string }>;
-  };
-  class NoUtxosSelected_
-    extends UniffiError
-    implements NoUtxosSelected__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.NoUtxosSelected;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "NoUtxosSelected");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): NoUtxosSelected_ {
-      return new NoUtxosSelected_(inner);
-    }
-
-    static instanceOf(obj: any): obj is NoUtxosSelected_ {
-      return obj.tag === BdkError_Tags.NoUtxosSelected;
-    }
-    static hasInner(obj: any): obj is NoUtxosSelected_ {
-      return NoUtxosSelected_.instanceOf(obj);
-    }
-
-    static getInner(obj: NoUtxosSelected_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type OutputBelowDustLimit__interface = {
-    tag: BdkError_Tags.OutputBelowDustLimit;
-    inner: Readonly<{ message: string }>;
-  };
-  class OutputBelowDustLimit_
-    extends UniffiError
-    implements OutputBelowDustLimit__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.OutputBelowDustLimit;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "OutputBelowDustLimit");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): OutputBelowDustLimit_ {
-      return new OutputBelowDustLimit_(inner);
-    }
-
-    static instanceOf(obj: any): obj is OutputBelowDustLimit_ {
-      return obj.tag === BdkError_Tags.OutputBelowDustLimit;
-    }
-    static hasInner(obj: any): obj is OutputBelowDustLimit_ {
-      return OutputBelowDustLimit_.instanceOf(obj);
-    }
-
-    static getInner(obj: OutputBelowDustLimit_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type InsufficientFunds__interface = {
-    tag: BdkError_Tags.InsufficientFunds;
-    inner: Readonly<{ message: string }>;
-  };
-  class InsufficientFunds_
-    extends UniffiError
-    implements InsufficientFunds__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.InsufficientFunds;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "InsufficientFunds");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): InsufficientFunds_ {
-      return new InsufficientFunds_(inner);
-    }
-
-    static instanceOf(obj: any): obj is InsufficientFunds_ {
-      return obj.tag === BdkError_Tags.InsufficientFunds;
-    }
-    static hasInner(obj: any): obj is InsufficientFunds_ {
-      return InsufficientFunds_.instanceOf(obj);
-    }
-
-    static getInner(obj: InsufficientFunds_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type FeeRateTooLow__interface = {
-    tag: BdkError_Tags.FeeRateTooLow;
-    inner: Readonly<{ message: string }>;
-  };
-  class FeeRateTooLow_ extends UniffiError implements FeeRateTooLow__interface {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.FeeRateTooLow;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "FeeRateTooLow");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): FeeRateTooLow_ {
-      return new FeeRateTooLow_(inner);
-    }
-
-    static instanceOf(obj: any): obj is FeeRateTooLow_ {
-      return obj.tag === BdkError_Tags.FeeRateTooLow;
-    }
-    static hasInner(obj: any): obj is FeeRateTooLow_ {
-      return FeeRateTooLow_.instanceOf(obj);
-    }
-
-    static getInner(obj: FeeRateTooLow_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type FeeTooLow__interface = {
-    tag: BdkError_Tags.FeeTooLow;
-    inner: Readonly<{ message: string }>;
-  };
-  class FeeTooLow_ extends UniffiError implements FeeTooLow__interface {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.FeeTooLow;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "FeeTooLow");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): FeeTooLow_ {
-      return new FeeTooLow_(inner);
-    }
-
-    static instanceOf(obj: any): obj is FeeTooLow_ {
-      return obj.tag === BdkError_Tags.FeeTooLow;
-    }
-    static hasInner(obj: any): obj is FeeTooLow_ {
-      return FeeTooLow_.instanceOf(obj);
-    }
-
-    static getInner(obj: FeeTooLow_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type LockTimeConflict__interface = {
-    tag: BdkError_Tags.LockTimeConflict;
-    inner: Readonly<{ message: string }>;
-  };
-  class LockTimeConflict_
-    extends UniffiError
-    implements LockTimeConflict__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.LockTimeConflict;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "LockTimeConflict");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): LockTimeConflict_ {
-      return new LockTimeConflict_(inner);
-    }
-
-    static instanceOf(obj: any): obj is LockTimeConflict_ {
-      return obj.tag === BdkError_Tags.LockTimeConflict;
-    }
-    static hasInner(obj: any): obj is LockTimeConflict_ {
-      return LockTimeConflict_.instanceOf(obj);
-    }
-
-    static getInner(obj: LockTimeConflict_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type RbfSequenceConflict__interface = {
-    tag: BdkError_Tags.RbfSequenceConflict;
-    inner: Readonly<{ message: string }>;
-  };
-  class RbfSequenceConflict_
-    extends UniffiError
-    implements RbfSequenceConflict__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.RbfSequenceConflict;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "RbfSequenceConflict");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): RbfSequenceConflict_ {
-      return new RbfSequenceConflict_(inner);
-    }
-
-    static instanceOf(obj: any): obj is RbfSequenceConflict_ {
-      return obj.tag === BdkError_Tags.RbfSequenceConflict;
-    }
-    static hasInner(obj: any): obj is RbfSequenceConflict_ {
-      return RbfSequenceConflict_.instanceOf(obj);
-    }
-
-    static getInner(obj: RbfSequenceConflict_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type VersionZero__interface = {
-    tag: BdkError_Tags.VersionZero;
-    inner: Readonly<{ message: string }>;
-  };
-  class VersionZero_ extends UniffiError implements VersionZero__interface {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.VersionZero;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "VersionZero");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): VersionZero_ {
-      return new VersionZero_(inner);
-    }
-
-    static instanceOf(obj: any): obj is VersionZero_ {
-      return obj.tag === BdkError_Tags.VersionZero;
-    }
-    static hasInner(obj: any): obj is VersionZero_ {
-      return VersionZero_.instanceOf(obj);
-    }
-
-    static getInner(obj: VersionZero_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type VersionOneCsv__interface = {
-    tag: BdkError_Tags.VersionOneCsv;
-    inner: Readonly<{ message: string }>;
-  };
-  class VersionOneCsv_ extends UniffiError implements VersionOneCsv__interface {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.VersionOneCsv;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "VersionOneCsv");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): VersionOneCsv_ {
-      return new VersionOneCsv_(inner);
-    }
-
-    static instanceOf(obj: any): obj is VersionOneCsv_ {
-      return obj.tag === BdkError_Tags.VersionOneCsv;
-    }
-    static hasInner(obj: any): obj is VersionOneCsv_ {
-      return VersionOneCsv_.instanceOf(obj);
-    }
-
-    static getInner(obj: VersionOneCsv_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type SpendingPolicyRequired__interface = {
-    tag: BdkError_Tags.SpendingPolicyRequired;
-    inner: Readonly<{ message: string }>;
-  };
-  class SpendingPolicyRequired_
-    extends UniffiError
-    implements SpendingPolicyRequired__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.SpendingPolicyRequired;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "SpendingPolicyRequired");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): SpendingPolicyRequired_ {
-      return new SpendingPolicyRequired_(inner);
-    }
-
-    static instanceOf(obj: any): obj is SpendingPolicyRequired_ {
-      return obj.tag === BdkError_Tags.SpendingPolicyRequired;
-    }
-    static hasInner(obj: any): obj is SpendingPolicyRequired_ {
-      return SpendingPolicyRequired_.instanceOf(obj);
-    }
-
-    static getInner(
-      obj: SpendingPolicyRequired_
-    ): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type MissingKeyOrigin__interface = {
-    tag: BdkError_Tags.MissingKeyOrigin;
-    inner: Readonly<{ message: string }>;
-  };
-  class MissingKeyOrigin_
-    extends UniffiError
-    implements MissingKeyOrigin__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.MissingKeyOrigin;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "MissingKeyOrigin");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): MissingKeyOrigin_ {
-      return new MissingKeyOrigin_(inner);
-    }
-
-    static instanceOf(obj: any): obj is MissingKeyOrigin_ {
-      return obj.tag === BdkError_Tags.MissingKeyOrigin;
-    }
-    static hasInner(obj: any): obj is MissingKeyOrigin_ {
-      return MissingKeyOrigin_.instanceOf(obj);
-    }
-
-    static getInner(obj: MissingKeyOrigin_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type MissingNonWitnessUtxo__interface = {
-    tag: BdkError_Tags.MissingNonWitnessUtxo;
-    inner: Readonly<{ message: string }>;
-  };
-  class MissingNonWitnessUtxo_
-    extends UniffiError
-    implements MissingNonWitnessUtxo__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.MissingNonWitnessUtxo;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "MissingNonWitnessUtxo");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): MissingNonWitnessUtxo_ {
-      return new MissingNonWitnessUtxo_(inner);
-    }
-
-    static instanceOf(obj: any): obj is MissingNonWitnessUtxo_ {
-      return obj.tag === BdkError_Tags.MissingNonWitnessUtxo;
-    }
-    static hasInner(obj: any): obj is MissingNonWitnessUtxo_ {
-      return MissingNonWitnessUtxo_.instanceOf(obj);
-    }
-
-    static getInner(
-      obj: MissingNonWitnessUtxo_
-    ): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type OutpointNotFound__interface = {
-    tag: BdkError_Tags.OutpointNotFound;
-    inner: Readonly<{ message: string }>;
-  };
-  class OutpointNotFound_
-    extends UniffiError
-    implements OutpointNotFound__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.OutpointNotFound;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "OutpointNotFound");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): OutpointNotFound_ {
-      return new OutpointNotFound_(inner);
-    }
-
-    static instanceOf(obj: any): obj is OutpointNotFound_ {
-      return obj.tag === BdkError_Tags.OutpointNotFound;
-    }
-    static hasInner(obj: any): obj is OutpointNotFound_ {
-      return OutpointNotFound_.instanceOf(obj);
-    }
-
-    static getInner(obj: OutpointNotFound_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type FeeBumpTargetNotFound__interface = {
-    tag: BdkError_Tags.FeeBumpTargetNotFound;
-    inner: Readonly<{ message: string }>;
-  };
-  class FeeBumpTargetNotFound_
-    extends UniffiError
-    implements FeeBumpTargetNotFound__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.FeeBumpTargetNotFound;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "FeeBumpTargetNotFound");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): FeeBumpTargetNotFound_ {
-      return new FeeBumpTargetNotFound_(inner);
-    }
-
-    static instanceOf(obj: any): obj is FeeBumpTargetNotFound_ {
-      return obj.tag === BdkError_Tags.FeeBumpTargetNotFound;
-    }
-    static hasInner(obj: any): obj is FeeBumpTargetNotFound_ {
-      return FeeBumpTargetNotFound_.instanceOf(obj);
-    }
-
-    static getInner(
-      obj: FeeBumpTargetNotFound_
-    ): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type FeeBumpAlreadyConfirmed__interface = {
-    tag: BdkError_Tags.FeeBumpAlreadyConfirmed;
-    inner: Readonly<{ message: string }>;
-  };
-  class FeeBumpAlreadyConfirmed_
-    extends UniffiError
-    implements FeeBumpAlreadyConfirmed__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.FeeBumpAlreadyConfirmed;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "FeeBumpAlreadyConfirmed");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): FeeBumpAlreadyConfirmed_ {
-      return new FeeBumpAlreadyConfirmed_(inner);
-    }
-
-    static instanceOf(obj: any): obj is FeeBumpAlreadyConfirmed_ {
-      return obj.tag === BdkError_Tags.FeeBumpAlreadyConfirmed;
-    }
-    static hasInner(obj: any): obj is FeeBumpAlreadyConfirmed_ {
-      return FeeBumpAlreadyConfirmed_.instanceOf(obj);
-    }
-
-    static getInner(
-      obj: FeeBumpAlreadyConfirmed_
-    ): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type FeeBumpIrreplaceable__interface = {
-    tag: BdkError_Tags.FeeBumpIrreplaceable;
-    inner: Readonly<{ message: string }>;
-  };
-  class FeeBumpIrreplaceable_
-    extends UniffiError
-    implements FeeBumpIrreplaceable__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.FeeBumpIrreplaceable;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "FeeBumpIrreplaceable");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): FeeBumpIrreplaceable_ {
-      return new FeeBumpIrreplaceable_(inner);
-    }
-
-    static instanceOf(obj: any): obj is FeeBumpIrreplaceable_ {
-      return obj.tag === BdkError_Tags.FeeBumpIrreplaceable;
-    }
-    static hasInner(obj: any): obj is FeeBumpIrreplaceable_ {
-      return FeeBumpIrreplaceable_.instanceOf(obj);
-    }
-
-    static getInner(obj: FeeBumpIrreplaceable_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type FeeBumpFeeRateUnavailable__interface = {
-    tag: BdkError_Tags.FeeBumpFeeRateUnavailable;
-    inner: Readonly<{ message: string }>;
-  };
-  class FeeBumpFeeRateUnavailable_
-    extends UniffiError
-    implements FeeBumpFeeRateUnavailable__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.FeeBumpFeeRateUnavailable;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "FeeBumpFeeRateUnavailable");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): FeeBumpFeeRateUnavailable_ {
-      return new FeeBumpFeeRateUnavailable_(inner);
-    }
-
-    static instanceOf(obj: any): obj is FeeBumpFeeRateUnavailable_ {
-      return obj.tag === BdkError_Tags.FeeBumpFeeRateUnavailable;
-    }
-    static hasInner(obj: any): obj is FeeBumpFeeRateUnavailable_ {
-      return FeeBumpFeeRateUnavailable_.instanceOf(obj);
-    }
-
-    static getInner(
-      obj: FeeBumpFeeRateUnavailable_
-    ): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type FeeBumpInvalidOutputIndex__interface = {
-    tag: BdkError_Tags.FeeBumpInvalidOutputIndex;
-    inner: Readonly<{ message: string }>;
-  };
-  class FeeBumpInvalidOutputIndex_
-    extends UniffiError
-    implements FeeBumpInvalidOutputIndex__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.FeeBumpInvalidOutputIndex;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "FeeBumpInvalidOutputIndex");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): FeeBumpInvalidOutputIndex_ {
-      return new FeeBumpInvalidOutputIndex_(inner);
-    }
-
-    static instanceOf(obj: any): obj is FeeBumpInvalidOutputIndex_ {
-      return obj.tag === BdkError_Tags.FeeBumpInvalidOutputIndex;
-    }
-    static hasInner(obj: any): obj is FeeBumpInvalidOutputIndex_ {
-      return FeeBumpInvalidOutputIndex_.instanceOf(obj);
-    }
-
-    static getInner(
-      obj: FeeBumpInvalidOutputIndex_
-    ): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type InvalidPsbt__interface = {
-    tag: BdkError_Tags.InvalidPsbt;
-    inner: Readonly<{ message: string }>;
-  };
-  class InvalidPsbt_ extends UniffiError implements InvalidPsbt__interface {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.InvalidPsbt;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "InvalidPsbt");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): InvalidPsbt_ {
-      return new InvalidPsbt_(inner);
-    }
-
-    static instanceOf(obj: any): obj is InvalidPsbt_ {
-      return obj.tag === BdkError_Tags.InvalidPsbt;
-    }
-    static hasInner(obj: any): obj is InvalidPsbt_ {
-      return InvalidPsbt_.instanceOf(obj);
-    }
-
-    static getInner(obj: InvalidPsbt_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type SignFailed__interface = {
-    tag: BdkError_Tags.SignFailed;
-    inner: Readonly<{ message: string }>;
-  };
-  class SignFailed_ extends UniffiError implements SignFailed__interface {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.SignFailed;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "SignFailed");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): SignFailed_ {
-      return new SignFailed_(inner);
-    }
-
-    static instanceOf(obj: any): obj is SignFailed_ {
-      return obj.tag === BdkError_Tags.SignFailed;
-    }
-    static hasInner(obj: any): obj is SignFailed_ {
-      return SignFailed_.instanceOf(obj);
-    }
-
-    static getInner(obj: SignFailed_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type SignerMissingKey__interface = {
-    tag: BdkError_Tags.SignerMissingKey;
-    inner: Readonly<{ message: string }>;
-  };
-  class SignerMissingKey_
-    extends UniffiError
-    implements SignerMissingKey__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.SignerMissingKey;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "SignerMissingKey");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): SignerMissingKey_ {
-      return new SignerMissingKey_(inner);
-    }
-
-    static instanceOf(obj: any): obj is SignerMissingKey_ {
-      return obj.tag === BdkError_Tags.SignerMissingKey;
-    }
-    static hasInner(obj: any): obj is SignerMissingKey_ {
-      return SignerMissingKey_.instanceOf(obj);
-    }
-
-    static getInner(obj: SignerMissingKey_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type SignerInvalidKey__interface = {
-    tag: BdkError_Tags.SignerInvalidKey;
-    inner: Readonly<{ message: string }>;
-  };
-  class SignerInvalidKey_
-    extends UniffiError
-    implements SignerInvalidKey__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.SignerInvalidKey;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "SignerInvalidKey");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): SignerInvalidKey_ {
-      return new SignerInvalidKey_(inner);
-    }
-
-    static instanceOf(obj: any): obj is SignerInvalidKey_ {
-      return obj.tag === BdkError_Tags.SignerInvalidKey;
-    }
-    static hasInner(obj: any): obj is SignerInvalidKey_ {
-      return SignerInvalidKey_.instanceOf(obj);
-    }
-
-    static getInner(obj: SignerInvalidKey_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type SignerUserCanceled__interface = {
-    tag: BdkError_Tags.SignerUserCanceled;
-    inner: Readonly<{ message: string }>;
-  };
-  class SignerUserCanceled_
-    extends UniffiError
-    implements SignerUserCanceled__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.SignerUserCanceled;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "SignerUserCanceled");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): SignerUserCanceled_ {
-      return new SignerUserCanceled_(inner);
-    }
-
-    static instanceOf(obj: any): obj is SignerUserCanceled_ {
-      return obj.tag === BdkError_Tags.SignerUserCanceled;
-    }
-    static hasInner(obj: any): obj is SignerUserCanceled_ {
-      return SignerUserCanceled_.instanceOf(obj);
-    }
-
-    static getInner(obj: SignerUserCanceled_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type SignerInputIndexOutOfRange__interface = {
-    tag: BdkError_Tags.SignerInputIndexOutOfRange;
-    inner: Readonly<{ message: string }>;
-  };
-  class SignerInputIndexOutOfRange_
-    extends UniffiError
-    implements SignerInputIndexOutOfRange__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.SignerInputIndexOutOfRange;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "SignerInputIndexOutOfRange");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): SignerInputIndexOutOfRange_ {
-      return new SignerInputIndexOutOfRange_(inner);
-    }
-
-    static instanceOf(obj: any): obj is SignerInputIndexOutOfRange_ {
-      return obj.tag === BdkError_Tags.SignerInputIndexOutOfRange;
-    }
-    static hasInner(obj: any): obj is SignerInputIndexOutOfRange_ {
-      return SignerInputIndexOutOfRange_.instanceOf(obj);
-    }
-
-    static getInner(
-      obj: SignerInputIndexOutOfRange_
-    ): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type SignerMissingNonWitnessUtxo__interface = {
-    tag: BdkError_Tags.SignerMissingNonWitnessUtxo;
-    inner: Readonly<{ message: string }>;
-  };
-  class SignerMissingNonWitnessUtxo_
-    extends UniffiError
-    implements SignerMissingNonWitnessUtxo__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.SignerMissingNonWitnessUtxo;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "SignerMissingNonWitnessUtxo");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): SignerMissingNonWitnessUtxo_ {
-      return new SignerMissingNonWitnessUtxo_(inner);
-    }
-
-    static instanceOf(obj: any): obj is SignerMissingNonWitnessUtxo_ {
-      return obj.tag === BdkError_Tags.SignerMissingNonWitnessUtxo;
-    }
-    static hasInner(obj: any): obj is SignerMissingNonWitnessUtxo_ {
-      return SignerMissingNonWitnessUtxo_.instanceOf(obj);
-    }
-
-    static getInner(
-      obj: SignerMissingNonWitnessUtxo_
-    ): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type SignerMissingWitnessUtxo__interface = {
-    tag: BdkError_Tags.SignerMissingWitnessUtxo;
-    inner: Readonly<{ message: string }>;
-  };
-  class SignerMissingWitnessUtxo_
-    extends UniffiError
-    implements SignerMissingWitnessUtxo__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.SignerMissingWitnessUtxo;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "SignerMissingWitnessUtxo");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): SignerMissingWitnessUtxo_ {
-      return new SignerMissingWitnessUtxo_(inner);
-    }
-
-    static instanceOf(obj: any): obj is SignerMissingWitnessUtxo_ {
-      return obj.tag === BdkError_Tags.SignerMissingWitnessUtxo;
-    }
-    static hasInner(obj: any): obj is SignerMissingWitnessUtxo_ {
-      return SignerMissingWitnessUtxo_.instanceOf(obj);
-    }
-
-    static getInner(
-      obj: SignerMissingWitnessUtxo_
-    ): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type SignerMissingWitnessScript__interface = {
-    tag: BdkError_Tags.SignerMissingWitnessScript;
-    inner: Readonly<{ message: string }>;
-  };
-  class SignerMissingWitnessScript_
-    extends UniffiError
-    implements SignerMissingWitnessScript__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.SignerMissingWitnessScript;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "SignerMissingWitnessScript");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): SignerMissingWitnessScript_ {
-      return new SignerMissingWitnessScript_(inner);
-    }
-
-    static instanceOf(obj: any): obj is SignerMissingWitnessScript_ {
-      return obj.tag === BdkError_Tags.SignerMissingWitnessScript;
-    }
-    static hasInner(obj: any): obj is SignerMissingWitnessScript_ {
-      return SignerMissingWitnessScript_.instanceOf(obj);
-    }
-
-    static getInner(
-      obj: SignerMissingWitnessScript_
-    ): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type SignerNonStandardSighash__interface = {
-    tag: BdkError_Tags.SignerNonStandardSighash;
-    inner: Readonly<{ message: string }>;
-  };
-  class SignerNonStandardSighash_
-    extends UniffiError
-    implements SignerNonStandardSighash__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.SignerNonStandardSighash;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "SignerNonStandardSighash");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): SignerNonStandardSighash_ {
-      return new SignerNonStandardSighash_(inner);
-    }
-
-    static instanceOf(obj: any): obj is SignerNonStandardSighash_ {
-      return obj.tag === BdkError_Tags.SignerNonStandardSighash;
-    }
-    static hasInner(obj: any): obj is SignerNonStandardSighash_ {
-      return SignerNonStandardSighash_.instanceOf(obj);
-    }
-
-    static getInner(
-      obj: SignerNonStandardSighash_
-    ): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type SignerInvalidSighash__interface = {
-    tag: BdkError_Tags.SignerInvalidSighash;
-    inner: Readonly<{ message: string }>;
-  };
-  class SignerInvalidSighash_
-    extends UniffiError
-    implements SignerInvalidSighash__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.SignerInvalidSighash;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "SignerInvalidSighash");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): SignerInvalidSighash_ {
-      return new SignerInvalidSighash_(inner);
-    }
-
-    static instanceOf(obj: any): obj is SignerInvalidSighash_ {
-      return obj.tag === BdkError_Tags.SignerInvalidSighash;
-    }
-    static hasInner(obj: any): obj is SignerInvalidSighash_ {
-      return SignerInvalidSighash_.instanceOf(obj);
-    }
-
-    static getInner(obj: SignerInvalidSighash_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type SyncFailed__interface = {
-    tag: BdkError_Tags.SyncFailed;
-    inner: Readonly<{ message: string }>;
-  };
-  class SyncFailed_ extends UniffiError implements SyncFailed__interface {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.SyncFailed;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "SyncFailed");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): SyncFailed_ {
-      return new SyncFailed_(inner);
-    }
-
-    static instanceOf(obj: any): obj is SyncFailed_ {
-      return obj.tag === BdkError_Tags.SyncFailed;
-    }
-    static hasInner(obj: any): obj is SyncFailed_ {
-      return SyncFailed_.instanceOf(obj);
-    }
-
-    static getInner(obj: SyncFailed_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type BroadcastFailed__interface = {
-    tag: BdkError_Tags.BroadcastFailed;
-    inner: Readonly<{ message: string }>;
-  };
-  class BroadcastFailed_
-    extends UniffiError
-    implements BroadcastFailed__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.BroadcastFailed;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "BroadcastFailed");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): BroadcastFailed_ {
-      return new BroadcastFailed_(inner);
-    }
-
-    static instanceOf(obj: any): obj is BroadcastFailed_ {
-      return obj.tag === BdkError_Tags.BroadcastFailed;
-    }
-    static hasInner(obj: any): obj is BroadcastFailed_ {
-      return BroadcastFailed_.instanceOf(obj);
-    }
-
-    static getInner(obj: BroadcastFailed_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type InvalidTransaction__interface = {
-    tag: BdkError_Tags.InvalidTransaction;
-    inner: Readonly<{ message: string }>;
-  };
-  class InvalidTransaction_
-    extends UniffiError
-    implements InvalidTransaction__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.InvalidTransaction;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "InvalidTransaction");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): InvalidTransaction_ {
-      return new InvalidTransaction_(inner);
-    }
 
-    static instanceOf(obj: any): obj is InvalidTransaction_ {
-      return obj.tag === BdkError_Tags.InvalidTransaction;
-    }
-    static hasInner(obj: any): obj is InvalidTransaction_ {
-      return InvalidTransaction_.instanceOf(obj);
-    }
-
-    static getInner(obj: InvalidTransaction_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type TransactionNotFound__interface = {
-    tag: BdkError_Tags.TransactionNotFound;
-    inner: Readonly<{ message: string }>;
-  };
-  class TransactionNotFound_
-    extends UniffiError
-    implements TransactionNotFound__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.TransactionNotFound;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "TransactionNotFound");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): TransactionNotFound_ {
-      return new TransactionNotFound_(inner);
-    }
-
-    static instanceOf(obj: any): obj is TransactionNotFound_ {
-      return obj.tag === BdkError_Tags.TransactionNotFound;
-    }
-    static hasInner(obj: any): obj is TransactionNotFound_ {
-      return TransactionNotFound_.instanceOf(obj);
-    }
-
-    static getInner(obj: TransactionNotFound_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type CannotConnect__interface = {
-    tag: BdkError_Tags.CannotConnect;
-    inner: Readonly<{ message: string }>;
-  };
-  class CannotConnect_ extends UniffiError implements CannotConnect__interface {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.CannotConnect;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "CannotConnect");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): CannotConnect_ {
-      return new CannotConnect_(inner);
-    }
-
-    static instanceOf(obj: any): obj is CannotConnect_ {
-      return obj.tag === BdkError_Tags.CannotConnect;
-    }
-    static hasInner(obj: any): obj is CannotConnect_ {
-      return CannotConnect_.instanceOf(obj);
-    }
-
-    static getInner(obj: CannotConnect_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type CalculateFeeError__interface = {
-    tag: BdkError_Tags.CalculateFeeError;
-    inner: Readonly<{ message: string }>;
-  };
-  class CalculateFeeError_
-    extends UniffiError
-    implements CalculateFeeError__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.CalculateFeeError;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "CalculateFeeError");
+    type InvalidDescriptor__interface = {
+        tag: BdkError_Tags.InvalidDescriptor;
+        inner: 
+Readonly<{message: string}>
+    };
+    class InvalidDescriptor_ extends UniffiError implements InvalidDescriptor__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.InvalidDescriptor;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "InvalidDescriptor");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): InvalidDescriptor_ {
+            return new InvalidDescriptor_(inner);
+        }
+
+        static instanceOf(obj: any): obj is InvalidDescriptor_ {
+            return obj.tag === BdkError_Tags.InvalidDescriptor;
+        }
+        static hasInner(obj: any): obj is InvalidDescriptor_ {
+            return InvalidDescriptor_.instanceOf(obj);
+        }
+
+        static getInner(obj: InvalidDescriptor_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type WalletCreationFailed__interface = {
+        tag: BdkError_Tags.WalletCreationFailed;
+        inner: 
+Readonly<{message: string}>
+    };
+    class WalletCreationFailed_ extends UniffiError implements WalletCreationFailed__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.WalletCreationFailed;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "WalletCreationFailed");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): WalletCreationFailed_ {
+            return new WalletCreationFailed_(inner);
+        }
+
+        static instanceOf(obj: any): obj is WalletCreationFailed_ {
+            return obj.tag === BdkError_Tags.WalletCreationFailed;
+        }
+        static hasInner(obj: any): obj is WalletCreationFailed_ {
+            return WalletCreationFailed_.instanceOf(obj);
+        }
+
+        static getInner(obj: WalletCreationFailed_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type WalletLoadFailed__interface = {
+        tag: BdkError_Tags.WalletLoadFailed;
+        inner: 
+Readonly<{message: string}>
+    };
+    class WalletLoadFailed_ extends UniffiError implements WalletLoadFailed__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.WalletLoadFailed;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "WalletLoadFailed");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): WalletLoadFailed_ {
+            return new WalletLoadFailed_(inner);
+        }
+
+        static instanceOf(obj: any): obj is WalletLoadFailed_ {
+            return obj.tag === BdkError_Tags.WalletLoadFailed;
+        }
+        static hasInner(obj: any): obj is WalletLoadFailed_ {
+            return WalletLoadFailed_.instanceOf(obj);
+        }
+
+        static getInner(obj: WalletLoadFailed_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type WalletLoadMismatch__interface = {
+        tag: BdkError_Tags.WalletLoadMismatch;
+        inner: 
+Readonly<{message: string}>
+    };
+    class WalletLoadMismatch_ extends UniffiError implements WalletLoadMismatch__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.WalletLoadMismatch;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "WalletLoadMismatch");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): WalletLoadMismatch_ {
+            return new WalletLoadMismatch_(inner);
+        }
+
+        static instanceOf(obj: any): obj is WalletLoadMismatch_ {
+            return obj.tag === BdkError_Tags.WalletLoadMismatch;
+        }
+        static hasInner(obj: any): obj is WalletLoadMismatch_ {
+            return WalletLoadMismatch_.instanceOf(obj);
+        }
+
+        static getInner(obj: WalletLoadMismatch_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type PersistError__interface = {
+        tag: BdkError_Tags.PersistError;
+        inner: 
+Readonly<{message: string}>
+    };
+    class PersistError_ extends UniffiError implements PersistError__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.PersistError;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "PersistError");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): PersistError_ {
+            return new PersistError_(inner);
+        }
+
+        static instanceOf(obj: any): obj is PersistError_ {
+            return obj.tag === BdkError_Tags.PersistError;
+        }
+        static hasInner(obj: any): obj is PersistError_ {
+            return PersistError_.instanceOf(obj);
+        }
+
+        static getInner(obj: PersistError_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type InvalidAddress__interface = {
+        tag: BdkError_Tags.InvalidAddress;
+        inner: 
+Readonly<{message: string}>
+    };
+    class InvalidAddress_ extends UniffiError implements InvalidAddress__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.InvalidAddress;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "InvalidAddress");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): InvalidAddress_ {
+            return new InvalidAddress_(inner);
+        }
+
+        static instanceOf(obj: any): obj is InvalidAddress_ {
+            return obj.tag === BdkError_Tags.InvalidAddress;
+        }
+        static hasInner(obj: any): obj is InvalidAddress_ {
+            return InvalidAddress_.instanceOf(obj);
+        }
+
+        static getInner(obj: InvalidAddress_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type InvalidScript__interface = {
+        tag: BdkError_Tags.InvalidScript;
+        inner: 
+Readonly<{message: string}>
+    };
+    class InvalidScript_ extends UniffiError implements InvalidScript__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.InvalidScript;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "InvalidScript");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): InvalidScript_ {
+            return new InvalidScript_(inner);
+        }
+
+        static instanceOf(obj: any): obj is InvalidScript_ {
+            return obj.tag === BdkError_Tags.InvalidScript;
+        }
+        static hasInner(obj: any): obj is InvalidScript_ {
+            return InvalidScript_.instanceOf(obj);
+        }
+
+        static getInner(obj: InvalidScript_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type TransactionBuildFailed__interface = {
+        tag: BdkError_Tags.TransactionBuildFailed;
+        inner: 
+Readonly<{message: string}>
+    };
+    class TransactionBuildFailed_ extends UniffiError implements TransactionBuildFailed__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.TransactionBuildFailed;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "TransactionBuildFailed");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): TransactionBuildFailed_ {
+            return new TransactionBuildFailed_(inner);
+        }
+
+        static instanceOf(obj: any): obj is TransactionBuildFailed_ {
+            return obj.tag === BdkError_Tags.TransactionBuildFailed;
+        }
+        static hasInner(obj: any): obj is TransactionBuildFailed_ {
+            return TransactionBuildFailed_.instanceOf(obj);
+        }
+
+        static getInner(obj: TransactionBuildFailed_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type NoRecipients__interface = {
+        tag: BdkError_Tags.NoRecipients;
+        inner: 
+Readonly<{message: string}>
+    };
+    class NoRecipients_ extends UniffiError implements NoRecipients__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.NoRecipients;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "NoRecipients");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): NoRecipients_ {
+            return new NoRecipients_(inner);
+        }
+
+        static instanceOf(obj: any): obj is NoRecipients_ {
+            return obj.tag === BdkError_Tags.NoRecipients;
+        }
+        static hasInner(obj: any): obj is NoRecipients_ {
+            return NoRecipients_.instanceOf(obj);
+        }
+
+        static getInner(obj: NoRecipients_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type NoUtxosSelected__interface = {
+        tag: BdkError_Tags.NoUtxosSelected;
+        inner: 
+Readonly<{message: string}>
+    };
+    class NoUtxosSelected_ extends UniffiError implements NoUtxosSelected__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.NoUtxosSelected;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "NoUtxosSelected");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): NoUtxosSelected_ {
+            return new NoUtxosSelected_(inner);
+        }
+
+        static instanceOf(obj: any): obj is NoUtxosSelected_ {
+            return obj.tag === BdkError_Tags.NoUtxosSelected;
+        }
+        static hasInner(obj: any): obj is NoUtxosSelected_ {
+            return NoUtxosSelected_.instanceOf(obj);
+        }
+
+        static getInner(obj: NoUtxosSelected_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type OutputBelowDustLimit__interface = {
+        tag: BdkError_Tags.OutputBelowDustLimit;
+        inner: 
+Readonly<{message: string}>
+    };
+    class OutputBelowDustLimit_ extends UniffiError implements OutputBelowDustLimit__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.OutputBelowDustLimit;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "OutputBelowDustLimit");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): OutputBelowDustLimit_ {
+            return new OutputBelowDustLimit_(inner);
+        }
+
+        static instanceOf(obj: any): obj is OutputBelowDustLimit_ {
+            return obj.tag === BdkError_Tags.OutputBelowDustLimit;
+        }
+        static hasInner(obj: any): obj is OutputBelowDustLimit_ {
+            return OutputBelowDustLimit_.instanceOf(obj);
+        }
+
+        static getInner(obj: OutputBelowDustLimit_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type InsufficientFunds__interface = {
+        tag: BdkError_Tags.InsufficientFunds;
+        inner: 
+Readonly<{message: string}>
+    };
+    class InsufficientFunds_ extends UniffiError implements InsufficientFunds__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.InsufficientFunds;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "InsufficientFunds");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): InsufficientFunds_ {
+            return new InsufficientFunds_(inner);
+        }
+
+        static instanceOf(obj: any): obj is InsufficientFunds_ {
+            return obj.tag === BdkError_Tags.InsufficientFunds;
+        }
+        static hasInner(obj: any): obj is InsufficientFunds_ {
+            return InsufficientFunds_.instanceOf(obj);
+        }
+
+        static getInner(obj: InsufficientFunds_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type FeeRateTooLow__interface = {
+        tag: BdkError_Tags.FeeRateTooLow;
+        inner: 
+Readonly<{message: string}>
+    };
+    class FeeRateTooLow_ extends UniffiError implements FeeRateTooLow__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.FeeRateTooLow;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "FeeRateTooLow");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): FeeRateTooLow_ {
+            return new FeeRateTooLow_(inner);
+        }
+
+        static instanceOf(obj: any): obj is FeeRateTooLow_ {
+            return obj.tag === BdkError_Tags.FeeRateTooLow;
+        }
+        static hasInner(obj: any): obj is FeeRateTooLow_ {
+            return FeeRateTooLow_.instanceOf(obj);
+        }
+
+        static getInner(obj: FeeRateTooLow_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type FeeTooLow__interface = {
+        tag: BdkError_Tags.FeeTooLow;
+        inner: 
+Readonly<{message: string}>
+    };
+    class FeeTooLow_ extends UniffiError implements FeeTooLow__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.FeeTooLow;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "FeeTooLow");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): FeeTooLow_ {
+            return new FeeTooLow_(inner);
+        }
+
+        static instanceOf(obj: any): obj is FeeTooLow_ {
+            return obj.tag === BdkError_Tags.FeeTooLow;
+        }
+        static hasInner(obj: any): obj is FeeTooLow_ {
+            return FeeTooLow_.instanceOf(obj);
+        }
+
+        static getInner(obj: FeeTooLow_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type LockTimeConflict__interface = {
+        tag: BdkError_Tags.LockTimeConflict;
+        inner: 
+Readonly<{message: string}>
+    };
+    class LockTimeConflict_ extends UniffiError implements LockTimeConflict__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.LockTimeConflict;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "LockTimeConflict");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): LockTimeConflict_ {
+            return new LockTimeConflict_(inner);
+        }
+
+        static instanceOf(obj: any): obj is LockTimeConflict_ {
+            return obj.tag === BdkError_Tags.LockTimeConflict;
+        }
+        static hasInner(obj: any): obj is LockTimeConflict_ {
+            return LockTimeConflict_.instanceOf(obj);
+        }
+
+        static getInner(obj: LockTimeConflict_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type RbfSequenceConflict__interface = {
+        tag: BdkError_Tags.RbfSequenceConflict;
+        inner: 
+Readonly<{message: string}>
+    };
+    class RbfSequenceConflict_ extends UniffiError implements RbfSequenceConflict__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.RbfSequenceConflict;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "RbfSequenceConflict");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): RbfSequenceConflict_ {
+            return new RbfSequenceConflict_(inner);
+        }
+
+        static instanceOf(obj: any): obj is RbfSequenceConflict_ {
+            return obj.tag === BdkError_Tags.RbfSequenceConflict;
+        }
+        static hasInner(obj: any): obj is RbfSequenceConflict_ {
+            return RbfSequenceConflict_.instanceOf(obj);
+        }
+
+        static getInner(obj: RbfSequenceConflict_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type VersionZero__interface = {
+        tag: BdkError_Tags.VersionZero;
+        inner: 
+Readonly<{message: string}>
+    };
+    class VersionZero_ extends UniffiError implements VersionZero__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.VersionZero;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "VersionZero");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): VersionZero_ {
+            return new VersionZero_(inner);
+        }
+
+        static instanceOf(obj: any): obj is VersionZero_ {
+            return obj.tag === BdkError_Tags.VersionZero;
+        }
+        static hasInner(obj: any): obj is VersionZero_ {
+            return VersionZero_.instanceOf(obj);
+        }
+
+        static getInner(obj: VersionZero_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type VersionOneCsv__interface = {
+        tag: BdkError_Tags.VersionOneCsv;
+        inner: 
+Readonly<{message: string}>
+    };
+    class VersionOneCsv_ extends UniffiError implements VersionOneCsv__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.VersionOneCsv;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "VersionOneCsv");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): VersionOneCsv_ {
+            return new VersionOneCsv_(inner);
+        }
+
+        static instanceOf(obj: any): obj is VersionOneCsv_ {
+            return obj.tag === BdkError_Tags.VersionOneCsv;
+        }
+        static hasInner(obj: any): obj is VersionOneCsv_ {
+            return VersionOneCsv_.instanceOf(obj);
+        }
+
+        static getInner(obj: VersionOneCsv_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type SpendingPolicyRequired__interface = {
+        tag: BdkError_Tags.SpendingPolicyRequired;
+        inner: 
+Readonly<{message: string}>
+    };
+    class SpendingPolicyRequired_ extends UniffiError implements SpendingPolicyRequired__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.SpendingPolicyRequired;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "SpendingPolicyRequired");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): SpendingPolicyRequired_ {
+            return new SpendingPolicyRequired_(inner);
+        }
+
+        static instanceOf(obj: any): obj is SpendingPolicyRequired_ {
+            return obj.tag === BdkError_Tags.SpendingPolicyRequired;
+        }
+        static hasInner(obj: any): obj is SpendingPolicyRequired_ {
+            return SpendingPolicyRequired_.instanceOf(obj);
+        }
+
+        static getInner(obj: SpendingPolicyRequired_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type MissingKeyOrigin__interface = {
+        tag: BdkError_Tags.MissingKeyOrigin;
+        inner: 
+Readonly<{message: string}>
+    };
+    class MissingKeyOrigin_ extends UniffiError implements MissingKeyOrigin__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.MissingKeyOrigin;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "MissingKeyOrigin");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): MissingKeyOrigin_ {
+            return new MissingKeyOrigin_(inner);
+        }
+
+        static instanceOf(obj: any): obj is MissingKeyOrigin_ {
+            return obj.tag === BdkError_Tags.MissingKeyOrigin;
+        }
+        static hasInner(obj: any): obj is MissingKeyOrigin_ {
+            return MissingKeyOrigin_.instanceOf(obj);
+        }
+
+        static getInner(obj: MissingKeyOrigin_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type MissingNonWitnessUtxo__interface = {
+        tag: BdkError_Tags.MissingNonWitnessUtxo;
+        inner: 
+Readonly<{message: string}>
+    };
+    class MissingNonWitnessUtxo_ extends UniffiError implements MissingNonWitnessUtxo__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.MissingNonWitnessUtxo;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "MissingNonWitnessUtxo");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): MissingNonWitnessUtxo_ {
+            return new MissingNonWitnessUtxo_(inner);
+        }
+
+        static instanceOf(obj: any): obj is MissingNonWitnessUtxo_ {
+            return obj.tag === BdkError_Tags.MissingNonWitnessUtxo;
+        }
+        static hasInner(obj: any): obj is MissingNonWitnessUtxo_ {
+            return MissingNonWitnessUtxo_.instanceOf(obj);
+        }
+
+        static getInner(obj: MissingNonWitnessUtxo_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type OutpointNotFound__interface = {
+        tag: BdkError_Tags.OutpointNotFound;
+        inner: 
+Readonly<{message: string}>
+    };
+    class OutpointNotFound_ extends UniffiError implements OutpointNotFound__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.OutpointNotFound;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "OutpointNotFound");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): OutpointNotFound_ {
+            return new OutpointNotFound_(inner);
+        }
+
+        static instanceOf(obj: any): obj is OutpointNotFound_ {
+            return obj.tag === BdkError_Tags.OutpointNotFound;
+        }
+        static hasInner(obj: any): obj is OutpointNotFound_ {
+            return OutpointNotFound_.instanceOf(obj);
+        }
+
+        static getInner(obj: OutpointNotFound_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type FeeBumpTargetNotFound__interface = {
+        tag: BdkError_Tags.FeeBumpTargetNotFound;
+        inner: 
+Readonly<{message: string}>
+    };
+    class FeeBumpTargetNotFound_ extends UniffiError implements FeeBumpTargetNotFound__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.FeeBumpTargetNotFound;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "FeeBumpTargetNotFound");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): FeeBumpTargetNotFound_ {
+            return new FeeBumpTargetNotFound_(inner);
+        }
+
+        static instanceOf(obj: any): obj is FeeBumpTargetNotFound_ {
+            return obj.tag === BdkError_Tags.FeeBumpTargetNotFound;
+        }
+        static hasInner(obj: any): obj is FeeBumpTargetNotFound_ {
+            return FeeBumpTargetNotFound_.instanceOf(obj);
+        }
+
+        static getInner(obj: FeeBumpTargetNotFound_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type FeeBumpAlreadyConfirmed__interface = {
+        tag: BdkError_Tags.FeeBumpAlreadyConfirmed;
+        inner: 
+Readonly<{message: string}>
+    };
+    class FeeBumpAlreadyConfirmed_ extends UniffiError implements FeeBumpAlreadyConfirmed__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.FeeBumpAlreadyConfirmed;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "FeeBumpAlreadyConfirmed");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): FeeBumpAlreadyConfirmed_ {
+            return new FeeBumpAlreadyConfirmed_(inner);
+        }
+
+        static instanceOf(obj: any): obj is FeeBumpAlreadyConfirmed_ {
+            return obj.tag === BdkError_Tags.FeeBumpAlreadyConfirmed;
+        }
+        static hasInner(obj: any): obj is FeeBumpAlreadyConfirmed_ {
+            return FeeBumpAlreadyConfirmed_.instanceOf(obj);
+        }
+
+        static getInner(obj: FeeBumpAlreadyConfirmed_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type FeeBumpIrreplaceable__interface = {
+        tag: BdkError_Tags.FeeBumpIrreplaceable;
+        inner: 
+Readonly<{message: string}>
+    };
+    class FeeBumpIrreplaceable_ extends UniffiError implements FeeBumpIrreplaceable__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.FeeBumpIrreplaceable;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "FeeBumpIrreplaceable");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): FeeBumpIrreplaceable_ {
+            return new FeeBumpIrreplaceable_(inner);
+        }
+
+        static instanceOf(obj: any): obj is FeeBumpIrreplaceable_ {
+            return obj.tag === BdkError_Tags.FeeBumpIrreplaceable;
+        }
+        static hasInner(obj: any): obj is FeeBumpIrreplaceable_ {
+            return FeeBumpIrreplaceable_.instanceOf(obj);
+        }
+
+        static getInner(obj: FeeBumpIrreplaceable_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type FeeBumpFeeRateUnavailable__interface = {
+        tag: BdkError_Tags.FeeBumpFeeRateUnavailable;
+        inner: 
+Readonly<{message: string}>
+    };
+    class FeeBumpFeeRateUnavailable_ extends UniffiError implements FeeBumpFeeRateUnavailable__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.FeeBumpFeeRateUnavailable;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "FeeBumpFeeRateUnavailable");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): FeeBumpFeeRateUnavailable_ {
+            return new FeeBumpFeeRateUnavailable_(inner);
+        }
+
+        static instanceOf(obj: any): obj is FeeBumpFeeRateUnavailable_ {
+            return obj.tag === BdkError_Tags.FeeBumpFeeRateUnavailable;
+        }
+        static hasInner(obj: any): obj is FeeBumpFeeRateUnavailable_ {
+            return FeeBumpFeeRateUnavailable_.instanceOf(obj);
+        }
+
+        static getInner(obj: FeeBumpFeeRateUnavailable_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type FeeBumpInvalidOutputIndex__interface = {
+        tag: BdkError_Tags.FeeBumpInvalidOutputIndex;
+        inner: 
+Readonly<{message: string}>
+    };
+    class FeeBumpInvalidOutputIndex_ extends UniffiError implements FeeBumpInvalidOutputIndex__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.FeeBumpInvalidOutputIndex;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "FeeBumpInvalidOutputIndex");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): FeeBumpInvalidOutputIndex_ {
+            return new FeeBumpInvalidOutputIndex_(inner);
+        }
+
+        static instanceOf(obj: any): obj is FeeBumpInvalidOutputIndex_ {
+            return obj.tag === BdkError_Tags.FeeBumpInvalidOutputIndex;
+        }
+        static hasInner(obj: any): obj is FeeBumpInvalidOutputIndex_ {
+            return FeeBumpInvalidOutputIndex_.instanceOf(obj);
+        }
+
+        static getInner(obj: FeeBumpInvalidOutputIndex_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type InvalidPsbt__interface = {
+        tag: BdkError_Tags.InvalidPsbt;
+        inner: 
+Readonly<{message: string}>
+    };
+    class InvalidPsbt_ extends UniffiError implements InvalidPsbt__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.InvalidPsbt;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "InvalidPsbt");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): InvalidPsbt_ {
+            return new InvalidPsbt_(inner);
+        }
+
+        static instanceOf(obj: any): obj is InvalidPsbt_ {
+            return obj.tag === BdkError_Tags.InvalidPsbt;
+        }
+        static hasInner(obj: any): obj is InvalidPsbt_ {
+            return InvalidPsbt_.instanceOf(obj);
+        }
+
+        static getInner(obj: InvalidPsbt_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type SignFailed__interface = {
+        tag: BdkError_Tags.SignFailed;
+        inner: 
+Readonly<{message: string}>
+    };
+    class SignFailed_ extends UniffiError implements SignFailed__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.SignFailed;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "SignFailed");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): SignFailed_ {
+            return new SignFailed_(inner);
+        }
+
+        static instanceOf(obj: any): obj is SignFailed_ {
+            return obj.tag === BdkError_Tags.SignFailed;
+        }
+        static hasInner(obj: any): obj is SignFailed_ {
+            return SignFailed_.instanceOf(obj);
+        }
+
+        static getInner(obj: SignFailed_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type SignerMissingKey__interface = {
+        tag: BdkError_Tags.SignerMissingKey;
+        inner: 
+Readonly<{message: string}>
+    };
+    class SignerMissingKey_ extends UniffiError implements SignerMissingKey__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.SignerMissingKey;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "SignerMissingKey");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): SignerMissingKey_ {
+            return new SignerMissingKey_(inner);
+        }
+
+        static instanceOf(obj: any): obj is SignerMissingKey_ {
+            return obj.tag === BdkError_Tags.SignerMissingKey;
+        }
+        static hasInner(obj: any): obj is SignerMissingKey_ {
+            return SignerMissingKey_.instanceOf(obj);
+        }
+
+        static getInner(obj: SignerMissingKey_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type SignerInvalidKey__interface = {
+        tag: BdkError_Tags.SignerInvalidKey;
+        inner: 
+Readonly<{message: string}>
+    };
+    class SignerInvalidKey_ extends UniffiError implements SignerInvalidKey__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.SignerInvalidKey;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "SignerInvalidKey");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): SignerInvalidKey_ {
+            return new SignerInvalidKey_(inner);
+        }
+
+        static instanceOf(obj: any): obj is SignerInvalidKey_ {
+            return obj.tag === BdkError_Tags.SignerInvalidKey;
+        }
+        static hasInner(obj: any): obj is SignerInvalidKey_ {
+            return SignerInvalidKey_.instanceOf(obj);
+        }
+
+        static getInner(obj: SignerInvalidKey_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type SignerUserCanceled__interface = {
+        tag: BdkError_Tags.SignerUserCanceled;
+        inner: 
+Readonly<{message: string}>
+    };
+    class SignerUserCanceled_ extends UniffiError implements SignerUserCanceled__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.SignerUserCanceled;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "SignerUserCanceled");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): SignerUserCanceled_ {
+            return new SignerUserCanceled_(inner);
+        }
+
+        static instanceOf(obj: any): obj is SignerUserCanceled_ {
+            return obj.tag === BdkError_Tags.SignerUserCanceled;
+        }
+        static hasInner(obj: any): obj is SignerUserCanceled_ {
+            return SignerUserCanceled_.instanceOf(obj);
+        }
+
+        static getInner(obj: SignerUserCanceled_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type SignerInputIndexOutOfRange__interface = {
+        tag: BdkError_Tags.SignerInputIndexOutOfRange;
+        inner: 
+Readonly<{message: string}>
+    };
+    class SignerInputIndexOutOfRange_ extends UniffiError implements SignerInputIndexOutOfRange__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.SignerInputIndexOutOfRange;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "SignerInputIndexOutOfRange");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): SignerInputIndexOutOfRange_ {
+            return new SignerInputIndexOutOfRange_(inner);
+        }
+
+        static instanceOf(obj: any): obj is SignerInputIndexOutOfRange_ {
+            return obj.tag === BdkError_Tags.SignerInputIndexOutOfRange;
+        }
+        static hasInner(obj: any): obj is SignerInputIndexOutOfRange_ {
+            return SignerInputIndexOutOfRange_.instanceOf(obj);
+        }
+
+        static getInner(obj: SignerInputIndexOutOfRange_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type SignerMissingNonWitnessUtxo__interface = {
+        tag: BdkError_Tags.SignerMissingNonWitnessUtxo;
+        inner: 
+Readonly<{message: string}>
+    };
+    class SignerMissingNonWitnessUtxo_ extends UniffiError implements SignerMissingNonWitnessUtxo__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.SignerMissingNonWitnessUtxo;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "SignerMissingNonWitnessUtxo");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): SignerMissingNonWitnessUtxo_ {
+            return new SignerMissingNonWitnessUtxo_(inner);
+        }
+
+        static instanceOf(obj: any): obj is SignerMissingNonWitnessUtxo_ {
+            return obj.tag === BdkError_Tags.SignerMissingNonWitnessUtxo;
+        }
+        static hasInner(obj: any): obj is SignerMissingNonWitnessUtxo_ {
+            return SignerMissingNonWitnessUtxo_.instanceOf(obj);
+        }
+
+        static getInner(obj: SignerMissingNonWitnessUtxo_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type SignerMissingWitnessUtxo__interface = {
+        tag: BdkError_Tags.SignerMissingWitnessUtxo;
+        inner: 
+Readonly<{message: string}>
+    };
+    class SignerMissingWitnessUtxo_ extends UniffiError implements SignerMissingWitnessUtxo__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.SignerMissingWitnessUtxo;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "SignerMissingWitnessUtxo");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): SignerMissingWitnessUtxo_ {
+            return new SignerMissingWitnessUtxo_(inner);
+        }
+
+        static instanceOf(obj: any): obj is SignerMissingWitnessUtxo_ {
+            return obj.tag === BdkError_Tags.SignerMissingWitnessUtxo;
+        }
+        static hasInner(obj: any): obj is SignerMissingWitnessUtxo_ {
+            return SignerMissingWitnessUtxo_.instanceOf(obj);
+        }
+
+        static getInner(obj: SignerMissingWitnessUtxo_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type SignerMissingWitnessScript__interface = {
+        tag: BdkError_Tags.SignerMissingWitnessScript;
+        inner: 
+Readonly<{message: string}>
+    };
+    class SignerMissingWitnessScript_ extends UniffiError implements SignerMissingWitnessScript__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.SignerMissingWitnessScript;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "SignerMissingWitnessScript");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): SignerMissingWitnessScript_ {
+            return new SignerMissingWitnessScript_(inner);
+        }
+
+        static instanceOf(obj: any): obj is SignerMissingWitnessScript_ {
+            return obj.tag === BdkError_Tags.SignerMissingWitnessScript;
+        }
+        static hasInner(obj: any): obj is SignerMissingWitnessScript_ {
+            return SignerMissingWitnessScript_.instanceOf(obj);
+        }
+
+        static getInner(obj: SignerMissingWitnessScript_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type SignerNonStandardSighash__interface = {
+        tag: BdkError_Tags.SignerNonStandardSighash;
+        inner: 
+Readonly<{message: string}>
+    };
+    class SignerNonStandardSighash_ extends UniffiError implements SignerNonStandardSighash__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.SignerNonStandardSighash;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "SignerNonStandardSighash");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): SignerNonStandardSighash_ {
+            return new SignerNonStandardSighash_(inner);
+        }
+
+        static instanceOf(obj: any): obj is SignerNonStandardSighash_ {
+            return obj.tag === BdkError_Tags.SignerNonStandardSighash;
+        }
+        static hasInner(obj: any): obj is SignerNonStandardSighash_ {
+            return SignerNonStandardSighash_.instanceOf(obj);
+        }
+
+        static getInner(obj: SignerNonStandardSighash_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type SignerInvalidSighash__interface = {
+        tag: BdkError_Tags.SignerInvalidSighash;
+        inner: 
+Readonly<{message: string}>
+    };
+    class SignerInvalidSighash_ extends UniffiError implements SignerInvalidSighash__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.SignerInvalidSighash;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "SignerInvalidSighash");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): SignerInvalidSighash_ {
+            return new SignerInvalidSighash_(inner);
+        }
+
+        static instanceOf(obj: any): obj is SignerInvalidSighash_ {
+            return obj.tag === BdkError_Tags.SignerInvalidSighash;
+        }
+        static hasInner(obj: any): obj is SignerInvalidSighash_ {
+            return SignerInvalidSighash_.instanceOf(obj);
+        }
+
+        static getInner(obj: SignerInvalidSighash_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type SyncFailed__interface = {
+        tag: BdkError_Tags.SyncFailed;
+        inner: 
+Readonly<{message: string}>
+    };
+    class SyncFailed_ extends UniffiError implements SyncFailed__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.SyncFailed;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "SyncFailed");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): SyncFailed_ {
+            return new SyncFailed_(inner);
+        }
+
+        static instanceOf(obj: any): obj is SyncFailed_ {
+            return obj.tag === BdkError_Tags.SyncFailed;
+        }
+        static hasInner(obj: any): obj is SyncFailed_ {
+            return SyncFailed_.instanceOf(obj);
+        }
+
+        static getInner(obj: SyncFailed_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type BroadcastFailed__interface = {
+        tag: BdkError_Tags.BroadcastFailed;
+        inner: 
+Readonly<{message: string}>
+    };
+    class BroadcastFailed_ extends UniffiError implements BroadcastFailed__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.BroadcastFailed;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "BroadcastFailed");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): BroadcastFailed_ {
+            return new BroadcastFailed_(inner);
+        }
+
+        static instanceOf(obj: any): obj is BroadcastFailed_ {
+            return obj.tag === BdkError_Tags.BroadcastFailed;
+        }
+        static hasInner(obj: any): obj is BroadcastFailed_ {
+            return BroadcastFailed_.instanceOf(obj);
+        }
+
+        static getInner(obj: BroadcastFailed_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type InvalidTransaction__interface = {
+        tag: BdkError_Tags.InvalidTransaction;
+        inner: 
+Readonly<{message: string}>
+    };
+    class InvalidTransaction_ extends UniffiError implements InvalidTransaction__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.InvalidTransaction;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "InvalidTransaction");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): InvalidTransaction_ {
+            return new InvalidTransaction_(inner);
+        }
+
+        static instanceOf(obj: any): obj is InvalidTransaction_ {
+            return obj.tag === BdkError_Tags.InvalidTransaction;
+        }
+        static hasInner(obj: any): obj is InvalidTransaction_ {
+            return InvalidTransaction_.instanceOf(obj);
+        }
+
+        static getInner(obj: InvalidTransaction_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type TransactionNotFound__interface = {
+        tag: BdkError_Tags.TransactionNotFound;
+        inner: 
+Readonly<{message: string}>
+    };
+    class TransactionNotFound_ extends UniffiError implements TransactionNotFound__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.TransactionNotFound;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "TransactionNotFound");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): TransactionNotFound_ {
+            return new TransactionNotFound_(inner);
+        }
+
+        static instanceOf(obj: any): obj is TransactionNotFound_ {
+            return obj.tag === BdkError_Tags.TransactionNotFound;
+        }
+        static hasInner(obj: any): obj is TransactionNotFound_ {
+            return TransactionNotFound_.instanceOf(obj);
+        }
+
+        static getInner(obj: TransactionNotFound_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type CannotConnect__interface = {
+        tag: BdkError_Tags.CannotConnect;
+        inner: 
+Readonly<{message: string}>
+    };
+    class CannotConnect_ extends UniffiError implements CannotConnect__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.CannotConnect;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "CannotConnect");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): CannotConnect_ {
+            return new CannotConnect_(inner);
+        }
+
+        static instanceOf(obj: any): obj is CannotConnect_ {
+            return obj.tag === BdkError_Tags.CannotConnect;
+        }
+        static hasInner(obj: any): obj is CannotConnect_ {
+            return CannotConnect_.instanceOf(obj);
+        }
+
+        static getInner(obj: CannotConnect_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type CalculateFeeError__interface = {
+        tag: BdkError_Tags.CalculateFeeError;
+        inner: 
+Readonly<{message: string}>
+    };
+    class CalculateFeeError_ extends UniffiError implements CalculateFeeError__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.CalculateFeeError;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "CalculateFeeError");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): CalculateFeeError_ {
+            return new CalculateFeeError_(inner);
+        }
+
+        static instanceOf(obj: any): obj is CalculateFeeError_ {
+            return obj.tag === BdkError_Tags.CalculateFeeError;
+        }
+        static hasInner(obj: any): obj is CalculateFeeError_ {
+            return CalculateFeeError_.instanceOf(obj);
+        }
+
+        static getInner(obj: CalculateFeeError_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type InvalidMnemonic__interface = {
+        tag: BdkError_Tags.InvalidMnemonic;
+        inner: 
+Readonly<{message: string}>
+    };
+    class InvalidMnemonic_ extends UniffiError implements InvalidMnemonic__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.InvalidMnemonic;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "InvalidMnemonic");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): InvalidMnemonic_ {
+            return new InvalidMnemonic_(inner);
+        }
+
+        static instanceOf(obj: any): obj is InvalidMnemonic_ {
+            return obj.tag === BdkError_Tags.InvalidMnemonic;
+        }
+        static hasInner(obj: any): obj is InvalidMnemonic_ {
+            return InvalidMnemonic_.instanceOf(obj);
+        }
+
+        static getInner(obj: InvalidMnemonic_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type InvalidEntropy__interface = {
+        tag: BdkError_Tags.InvalidEntropy;
+        inner: 
+Readonly<{message: string}>
+    };
+    class InvalidEntropy_ extends UniffiError implements InvalidEntropy__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.InvalidEntropy;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "InvalidEntropy");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): InvalidEntropy_ {
+            return new InvalidEntropy_(inner);
+        }
+
+        static instanceOf(obj: any): obj is InvalidEntropy_ {
+            return obj.tag === BdkError_Tags.InvalidEntropy;
+        }
+        static hasInner(obj: any): obj is InvalidEntropy_ {
+            return InvalidEntropy_.instanceOf(obj);
+        }
+
+        static getInner(obj: InvalidEntropy_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type KeyError__interface = {
+        tag: BdkError_Tags.KeyError;
+        inner: 
+Readonly<{message: string}>
+    };
+    class KeyError_ extends UniffiError implements KeyError__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.KeyError;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "KeyError");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): KeyError_ {
+            return new KeyError_(inner);
+        }
+
+        static instanceOf(obj: any): obj is KeyError_ {
+            return obj.tag === BdkError_Tags.KeyError;
+        }
+        static hasInner(obj: any): obj is KeyError_ {
+            return KeyError_.instanceOf(obj);
+        }
+
+        static getInner(obj: KeyError_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    type Generic__interface = {
+        tag: BdkError_Tags.Generic;
+        inner: 
+Readonly<{message: string}>
+    };
+    class Generic_ extends UniffiError implements Generic__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "BdkError";
+        readonly tag = BdkError_Tags.Generic;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("BdkError", "Generic");
+
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): Generic_ {
+            return new Generic_(inner);
+        }
+
+        static instanceOf(obj: any): obj is Generic_ {
+            return obj.tag === BdkError_Tags.Generic;
+        }
+        static hasInner(obj: any): obj is Generic_ {
+            return Generic_.instanceOf(obj);
+        }
+
+        static getInner(obj: Generic_): 
+Readonly<{message: string}> {
+            return obj.inner;
+        }
+
+    }
+
+    function instanceOf(obj: any): obj is BdkError {
+        return obj[uniffiTypeNameSymbol] === "BdkError";
+    }
+
+    return Object.freeze({
+        instanceOf,
+  InvalidDescriptor: InvalidDescriptor_, 
+  WalletCreationFailed: WalletCreationFailed_, 
+  WalletLoadFailed: WalletLoadFailed_, 
+  WalletLoadMismatch: WalletLoadMismatch_, 
+  PersistError: PersistError_, 
+  InvalidAddress: InvalidAddress_, 
+  InvalidScript: InvalidScript_, 
+  TransactionBuildFailed: TransactionBuildFailed_, 
+  NoRecipients: NoRecipients_, 
+  NoUtxosSelected: NoUtxosSelected_, 
+  OutputBelowDustLimit: OutputBelowDustLimit_, 
+  InsufficientFunds: InsufficientFunds_, 
+  FeeRateTooLow: FeeRateTooLow_, 
+  FeeTooLow: FeeTooLow_, 
+  LockTimeConflict: LockTimeConflict_, 
+  RbfSequenceConflict: RbfSequenceConflict_, 
+  VersionZero: VersionZero_, 
+  VersionOneCsv: VersionOneCsv_, 
+  SpendingPolicyRequired: SpendingPolicyRequired_, 
+  MissingKeyOrigin: MissingKeyOrigin_, 
+  MissingNonWitnessUtxo: MissingNonWitnessUtxo_, 
+  OutpointNotFound: OutpointNotFound_, 
+  FeeBumpTargetNotFound: FeeBumpTargetNotFound_, 
+  FeeBumpAlreadyConfirmed: FeeBumpAlreadyConfirmed_, 
+  FeeBumpIrreplaceable: FeeBumpIrreplaceable_, 
+  FeeBumpFeeRateUnavailable: FeeBumpFeeRateUnavailable_, 
+  FeeBumpInvalidOutputIndex: FeeBumpInvalidOutputIndex_, 
+  InvalidPsbt: InvalidPsbt_, 
+  SignFailed: SignFailed_, 
+  SignerMissingKey: SignerMissingKey_, 
+  SignerInvalidKey: SignerInvalidKey_, 
+  SignerUserCanceled: SignerUserCanceled_, 
+  SignerInputIndexOutOfRange: SignerInputIndexOutOfRange_, 
+  SignerMissingNonWitnessUtxo: SignerMissingNonWitnessUtxo_, 
+  SignerMissingWitnessUtxo: SignerMissingWitnessUtxo_, 
+  SignerMissingWitnessScript: SignerMissingWitnessScript_, 
+  SignerNonStandardSighash: SignerNonStandardSighash_, 
+  SignerInvalidSighash: SignerInvalidSighash_, 
+  SyncFailed: SyncFailed_, 
+  BroadcastFailed: BroadcastFailed_, 
+  InvalidTransaction: InvalidTransaction_, 
+  TransactionNotFound: TransactionNotFound_, 
+  CannotConnect: CannotConnect_, 
+  CalculateFeeError: CalculateFeeError_, 
+  InvalidMnemonic: InvalidMnemonic_, 
+  InvalidEntropy: InvalidEntropy_, 
+  KeyError: KeyError_, 
+  Generic: Generic_
+    });
 
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): CalculateFeeError_ {
-      return new CalculateFeeError_(inner);
-    }
-
-    static instanceOf(obj: any): obj is CalculateFeeError_ {
-      return obj.tag === BdkError_Tags.CalculateFeeError;
-    }
-    static hasInner(obj: any): obj is CalculateFeeError_ {
-      return CalculateFeeError_.instanceOf(obj);
-    }
-
-    static getInner(obj: CalculateFeeError_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type InvalidMnemonic__interface = {
-    tag: BdkError_Tags.InvalidMnemonic;
-    inner: Readonly<{ message: string }>;
-  };
-  class InvalidMnemonic_
-    extends UniffiError
-    implements InvalidMnemonic__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.InvalidMnemonic;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "InvalidMnemonic");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): InvalidMnemonic_ {
-      return new InvalidMnemonic_(inner);
-    }
-
-    static instanceOf(obj: any): obj is InvalidMnemonic_ {
-      return obj.tag === BdkError_Tags.InvalidMnemonic;
-    }
-    static hasInner(obj: any): obj is InvalidMnemonic_ {
-      return InvalidMnemonic_.instanceOf(obj);
-    }
-
-    static getInner(obj: InvalidMnemonic_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type InvalidEntropy__interface = {
-    tag: BdkError_Tags.InvalidEntropy;
-    inner: Readonly<{ message: string }>;
-  };
-  class InvalidEntropy_
-    extends UniffiError
-    implements InvalidEntropy__interface
-  {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.InvalidEntropy;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "InvalidEntropy");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): InvalidEntropy_ {
-      return new InvalidEntropy_(inner);
-    }
-
-    static instanceOf(obj: any): obj is InvalidEntropy_ {
-      return obj.tag === BdkError_Tags.InvalidEntropy;
-    }
-    static hasInner(obj: any): obj is InvalidEntropy_ {
-      return InvalidEntropy_.instanceOf(obj);
-    }
-
-    static getInner(obj: InvalidEntropy_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type KeyError__interface = {
-    tag: BdkError_Tags.KeyError;
-    inner: Readonly<{ message: string }>;
-  };
-  class KeyError_ extends UniffiError implements KeyError__interface {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.KeyError;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "KeyError");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): KeyError_ {
-      return new KeyError_(inner);
-    }
-
-    static instanceOf(obj: any): obj is KeyError_ {
-      return obj.tag === BdkError_Tags.KeyError;
-    }
-    static hasInner(obj: any): obj is KeyError_ {
-      return KeyError_.instanceOf(obj);
-    }
-
-    static getInner(obj: KeyError_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  type Generic__interface = {
-    tag: BdkError_Tags.Generic;
-    inner: Readonly<{ message: string }>;
-  };
-  class Generic_ extends UniffiError implements Generic__interface {
-    /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
-     */
-    readonly [uniffiTypeNameSymbol] = "BdkError";
-    readonly tag = BdkError_Tags.Generic;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("BdkError", "Generic");
-
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: { message: string }): Generic_ {
-      return new Generic_(inner);
-    }
-
-    static instanceOf(obj: any): obj is Generic_ {
-      return obj.tag === BdkError_Tags.Generic;
-    }
-    static hasInner(obj: any): obj is Generic_ {
-      return Generic_.instanceOf(obj);
-    }
-
-    static getInner(obj: Generic_): Readonly<{ message: string }> {
-      return obj.inner;
-    }
-  }
-
-  function instanceOf(obj: any): obj is BdkError {
-    return obj[uniffiTypeNameSymbol] === "BdkError";
-  }
-
-  return Object.freeze({
-    instanceOf,
-    InvalidDescriptor: InvalidDescriptor_,
-    WalletCreationFailed: WalletCreationFailed_,
-    WalletLoadFailed: WalletLoadFailed_,
-    WalletLoadMismatch: WalletLoadMismatch_,
-    PersistError: PersistError_,
-    InvalidAddress: InvalidAddress_,
-    InvalidScript: InvalidScript_,
-    TransactionBuildFailed: TransactionBuildFailed_,
-    NoRecipients: NoRecipients_,
-    NoUtxosSelected: NoUtxosSelected_,
-    OutputBelowDustLimit: OutputBelowDustLimit_,
-    InsufficientFunds: InsufficientFunds_,
-    FeeRateTooLow: FeeRateTooLow_,
-    FeeTooLow: FeeTooLow_,
-    LockTimeConflict: LockTimeConflict_,
-    RbfSequenceConflict: RbfSequenceConflict_,
-    VersionZero: VersionZero_,
-    VersionOneCsv: VersionOneCsv_,
-    SpendingPolicyRequired: SpendingPolicyRequired_,
-    MissingKeyOrigin: MissingKeyOrigin_,
-    MissingNonWitnessUtxo: MissingNonWitnessUtxo_,
-    OutpointNotFound: OutpointNotFound_,
-    FeeBumpTargetNotFound: FeeBumpTargetNotFound_,
-    FeeBumpAlreadyConfirmed: FeeBumpAlreadyConfirmed_,
-    FeeBumpIrreplaceable: FeeBumpIrreplaceable_,
-    FeeBumpFeeRateUnavailable: FeeBumpFeeRateUnavailable_,
-    FeeBumpInvalidOutputIndex: FeeBumpInvalidOutputIndex_,
-    InvalidPsbt: InvalidPsbt_,
-    SignFailed: SignFailed_,
-    SignerMissingKey: SignerMissingKey_,
-    SignerInvalidKey: SignerInvalidKey_,
-    SignerUserCanceled: SignerUserCanceled_,
-    SignerInputIndexOutOfRange: SignerInputIndexOutOfRange_,
-    SignerMissingNonWitnessUtxo: SignerMissingNonWitnessUtxo_,
-    SignerMissingWitnessUtxo: SignerMissingWitnessUtxo_,
-    SignerMissingWitnessScript: SignerMissingWitnessScript_,
-    SignerNonStandardSighash: SignerNonStandardSighash_,
-    SignerInvalidSighash: SignerInvalidSighash_,
-    SyncFailed: SyncFailed_,
-    BroadcastFailed: BroadcastFailed_,
-    InvalidTransaction: InvalidTransaction_,
-    TransactionNotFound: TransactionNotFound_,
-    CannotConnect: CannotConnect_,
-    CalculateFeeError: CalculateFeeError_,
-    InvalidMnemonic: InvalidMnemonic_,
-    InvalidEntropy: InvalidEntropy_,
-    KeyError: KeyError_,
-    Generic: Generic_,
-  });
 })();
 export type BdkError = InstanceType<
-  (typeof BdkError)[
-    | "InvalidDescriptor"
-    | "WalletCreationFailed"
-    | "WalletLoadFailed"
-    | "WalletLoadMismatch"
-    | "PersistError"
-    | "InvalidAddress"
-    | "InvalidScript"
-    | "TransactionBuildFailed"
-    | "NoRecipients"
-    | "NoUtxosSelected"
-    | "OutputBelowDustLimit"
-    | "InsufficientFunds"
-    | "FeeRateTooLow"
-    | "FeeTooLow"
-    | "LockTimeConflict"
-    | "RbfSequenceConflict"
-    | "VersionZero"
-    | "VersionOneCsv"
-    | "SpendingPolicyRequired"
-    | "MissingKeyOrigin"
-    | "MissingNonWitnessUtxo"
-    | "OutpointNotFound"
-    | "FeeBumpTargetNotFound"
-    | "FeeBumpAlreadyConfirmed"
-    | "FeeBumpIrreplaceable"
-    | "FeeBumpFeeRateUnavailable"
-    | "FeeBumpInvalidOutputIndex"
-    | "InvalidPsbt"
-    | "SignFailed"
-    | "SignerMissingKey"
-    | "SignerInvalidKey"
-    | "SignerUserCanceled"
-    | "SignerInputIndexOutOfRange"
-    | "SignerMissingNonWitnessUtxo"
-    | "SignerMissingWitnessUtxo"
-    | "SignerMissingWitnessScript"
-    | "SignerNonStandardSighash"
-    | "SignerInvalidSighash"
-    | "SyncFailed"
-    | "BroadcastFailed"
-    | "InvalidTransaction"
-    | "TransactionNotFound"
-    | "CannotConnect"
-    | "CalculateFeeError"
-    | "InvalidMnemonic"
-    | "InvalidEntropy"
-    | "KeyError"
-    | "Generic"]
+    typeof BdkError['InvalidDescriptor' | 'WalletCreationFailed' | 'WalletLoadFailed' | 'WalletLoadMismatch' | 'PersistError' | 'InvalidAddress' | 'InvalidScript' | 'TransactionBuildFailed' | 'NoRecipients' | 'NoUtxosSelected' | 'OutputBelowDustLimit' | 'InsufficientFunds' | 'FeeRateTooLow' | 'FeeTooLow' | 'LockTimeConflict' | 'RbfSequenceConflict' | 'VersionZero' | 'VersionOneCsv' | 'SpendingPolicyRequired' | 'MissingKeyOrigin' | 'MissingNonWitnessUtxo' | 'OutpointNotFound' | 'FeeBumpTargetNotFound' | 'FeeBumpAlreadyConfirmed' | 'FeeBumpIrreplaceable' | 'FeeBumpFeeRateUnavailable' | 'FeeBumpInvalidOutputIndex' | 'InvalidPsbt' | 'SignFailed' | 'SignerMissingKey' | 'SignerInvalidKey' | 'SignerUserCanceled' | 'SignerInputIndexOutOfRange' | 'SignerMissingNonWitnessUtxo' | 'SignerMissingWitnessUtxo' | 'SignerMissingWitnessScript' | 'SignerNonStandardSighash' | 'SignerInvalidSighash' | 'SyncFailed' | 'BroadcastFailed' | 'InvalidTransaction' | 'TransactionNotFound' | 'CannotConnect' | 'CalculateFeeError' | 'InvalidMnemonic' | 'InvalidEntropy' | 'KeyError' | 'Generic']
 >;
 
 // FfiConverter for enum BdkError
 const FfiConverterTypeBdkError = (() => {
-  type TypeName = BdkError;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      switch (c.readI32()) {
-        case 1:
-          return new BdkError.InvalidDescriptor({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 2:
-          return new BdkError.WalletCreationFailed({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 3:
-          return new BdkError.WalletLoadFailed({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 4:
-          return new BdkError.WalletLoadMismatch({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 5:
-          return new BdkError.PersistError({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 6:
-          return new BdkError.InvalidAddress({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 7:
-          return new BdkError.InvalidScript({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 8:
-          return new BdkError.TransactionBuildFailed({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 9:
-          return new BdkError.NoRecipients({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 10:
-          return new BdkError.NoUtxosSelected({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 11:
-          return new BdkError.OutputBelowDustLimit({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 12:
-          return new BdkError.InsufficientFunds({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 13:
-          return new BdkError.FeeRateTooLow({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 14:
-          return new BdkError.FeeTooLow({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 15:
-          return new BdkError.LockTimeConflict({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 16:
-          return new BdkError.RbfSequenceConflict({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 17:
-          return new BdkError.VersionZero({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 18:
-          return new BdkError.VersionOneCsv({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 19:
-          return new BdkError.SpendingPolicyRequired({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 20:
-          return new BdkError.MissingKeyOrigin({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 21:
-          return new BdkError.MissingNonWitnessUtxo({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 22:
-          return new BdkError.OutpointNotFound({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 23:
-          return new BdkError.FeeBumpTargetNotFound({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 24:
-          return new BdkError.FeeBumpAlreadyConfirmed({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 25:
-          return new BdkError.FeeBumpIrreplaceable({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 26:
-          return new BdkError.FeeBumpFeeRateUnavailable({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 27:
-          return new BdkError.FeeBumpInvalidOutputIndex({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 28:
-          return new BdkError.InvalidPsbt({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 29:
-          return new BdkError.SignFailed({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 30:
-          return new BdkError.SignerMissingKey({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 31:
-          return new BdkError.SignerInvalidKey({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 32:
-          return new BdkError.SignerUserCanceled({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 33:
-          return new BdkError.SignerInputIndexOutOfRange({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 34:
-          return new BdkError.SignerMissingNonWitnessUtxo({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 35:
-          return new BdkError.SignerMissingWitnessUtxo({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 36:
-          return new BdkError.SignerMissingWitnessScript({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 37:
-          return new BdkError.SignerNonStandardSighash({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 38:
-          return new BdkError.SignerInvalidSighash({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 39:
-          return new BdkError.SyncFailed({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 40:
-          return new BdkError.BroadcastFailed({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 41:
-          return new BdkError.InvalidTransaction({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 42:
-          return new BdkError.TransactionNotFound({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 43:
-          return new BdkError.CannotConnect({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 44:
-          return new BdkError.CalculateFeeError({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 45:
-          return new BdkError.InvalidMnemonic({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 46:
-          return new BdkError.InvalidEntropy({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 47:
-          return new BdkError.KeyError({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        case 48:
-          return new BdkError.Generic({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        default:
-          throw new UniffiInternalError.UnexpectedEnumCase();
-      }
+    type TypeName = BdkError;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            switch (c.readI32()) {
+                case 1: return new BdkError.InvalidDescriptor({message: FfiConverterString.readFromCursor(c) });
+                case 2: return new BdkError.WalletCreationFailed({message: FfiConverterString.readFromCursor(c) });
+                case 3: return new BdkError.WalletLoadFailed({message: FfiConverterString.readFromCursor(c) });
+                case 4: return new BdkError.WalletLoadMismatch({message: FfiConverterString.readFromCursor(c) });
+                case 5: return new BdkError.PersistError({message: FfiConverterString.readFromCursor(c) });
+                case 6: return new BdkError.InvalidAddress({message: FfiConverterString.readFromCursor(c) });
+                case 7: return new BdkError.InvalidScript({message: FfiConverterString.readFromCursor(c) });
+                case 8: return new BdkError.TransactionBuildFailed({message: FfiConverterString.readFromCursor(c) });
+                case 9: return new BdkError.NoRecipients({message: FfiConverterString.readFromCursor(c) });
+                case 10: return new BdkError.NoUtxosSelected({message: FfiConverterString.readFromCursor(c) });
+                case 11: return new BdkError.OutputBelowDustLimit({message: FfiConverterString.readFromCursor(c) });
+                case 12: return new BdkError.InsufficientFunds({message: FfiConverterString.readFromCursor(c) });
+                case 13: return new BdkError.FeeRateTooLow({message: FfiConverterString.readFromCursor(c) });
+                case 14: return new BdkError.FeeTooLow({message: FfiConverterString.readFromCursor(c) });
+                case 15: return new BdkError.LockTimeConflict({message: FfiConverterString.readFromCursor(c) });
+                case 16: return new BdkError.RbfSequenceConflict({message: FfiConverterString.readFromCursor(c) });
+                case 17: return new BdkError.VersionZero({message: FfiConverterString.readFromCursor(c) });
+                case 18: return new BdkError.VersionOneCsv({message: FfiConverterString.readFromCursor(c) });
+                case 19: return new BdkError.SpendingPolicyRequired({message: FfiConverterString.readFromCursor(c) });
+                case 20: return new BdkError.MissingKeyOrigin({message: FfiConverterString.readFromCursor(c) });
+                case 21: return new BdkError.MissingNonWitnessUtxo({message: FfiConverterString.readFromCursor(c) });
+                case 22: return new BdkError.OutpointNotFound({message: FfiConverterString.readFromCursor(c) });
+                case 23: return new BdkError.FeeBumpTargetNotFound({message: FfiConverterString.readFromCursor(c) });
+                case 24: return new BdkError.FeeBumpAlreadyConfirmed({message: FfiConverterString.readFromCursor(c) });
+                case 25: return new BdkError.FeeBumpIrreplaceable({message: FfiConverterString.readFromCursor(c) });
+                case 26: return new BdkError.FeeBumpFeeRateUnavailable({message: FfiConverterString.readFromCursor(c) });
+                case 27: return new BdkError.FeeBumpInvalidOutputIndex({message: FfiConverterString.readFromCursor(c) });
+                case 28: return new BdkError.InvalidPsbt({message: FfiConverterString.readFromCursor(c) });
+                case 29: return new BdkError.SignFailed({message: FfiConverterString.readFromCursor(c) });
+                case 30: return new BdkError.SignerMissingKey({message: FfiConverterString.readFromCursor(c) });
+                case 31: return new BdkError.SignerInvalidKey({message: FfiConverterString.readFromCursor(c) });
+                case 32: return new BdkError.SignerUserCanceled({message: FfiConverterString.readFromCursor(c) });
+                case 33: return new BdkError.SignerInputIndexOutOfRange({message: FfiConverterString.readFromCursor(c) });
+                case 34: return new BdkError.SignerMissingNonWitnessUtxo({message: FfiConverterString.readFromCursor(c) });
+                case 35: return new BdkError.SignerMissingWitnessUtxo({message: FfiConverterString.readFromCursor(c) });
+                case 36: return new BdkError.SignerMissingWitnessScript({message: FfiConverterString.readFromCursor(c) });
+                case 37: return new BdkError.SignerNonStandardSighash({message: FfiConverterString.readFromCursor(c) });
+                case 38: return new BdkError.SignerInvalidSighash({message: FfiConverterString.readFromCursor(c) });
+                case 39: return new BdkError.SyncFailed({message: FfiConverterString.readFromCursor(c) });
+                case 40: return new BdkError.BroadcastFailed({message: FfiConverterString.readFromCursor(c) });
+                case 41: return new BdkError.InvalidTransaction({message: FfiConverterString.readFromCursor(c) });
+                case 42: return new BdkError.TransactionNotFound({message: FfiConverterString.readFromCursor(c) });
+                case 43: return new BdkError.CannotConnect({message: FfiConverterString.readFromCursor(c) });
+                case 44: return new BdkError.CalculateFeeError({message: FfiConverterString.readFromCursor(c) });
+                case 45: return new BdkError.InvalidMnemonic({message: FfiConverterString.readFromCursor(c) });
+                case 46: return new BdkError.InvalidEntropy({message: FfiConverterString.readFromCursor(c) });
+                case 47: return new BdkError.KeyError({message: FfiConverterString.readFromCursor(c) });
+                case 48: return new BdkError.Generic({message: FfiConverterString.readFromCursor(c) });
+                default: throw new UniffiInternalError.UnexpectedEnumCase();
+            }
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            switch (value.tag) {
+                case BdkError_Tags.InvalidDescriptor: {
+                    c.writeI32(1);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.WalletCreationFailed: {
+                    c.writeI32(2);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.WalletLoadFailed: {
+                    c.writeI32(3);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.WalletLoadMismatch: {
+                    c.writeI32(4);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.PersistError: {
+                    c.writeI32(5);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.InvalidAddress: {
+                    c.writeI32(6);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.InvalidScript: {
+                    c.writeI32(7);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.TransactionBuildFailed: {
+                    c.writeI32(8);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.NoRecipients: {
+                    c.writeI32(9);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.NoUtxosSelected: {
+                    c.writeI32(10);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.OutputBelowDustLimit: {
+                    c.writeI32(11);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.InsufficientFunds: {
+                    c.writeI32(12);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.FeeRateTooLow: {
+                    c.writeI32(13);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.FeeTooLow: {
+                    c.writeI32(14);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.LockTimeConflict: {
+                    c.writeI32(15);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.RbfSequenceConflict: {
+                    c.writeI32(16);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.VersionZero: {
+                    c.writeI32(17);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.VersionOneCsv: {
+                    c.writeI32(18);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.SpendingPolicyRequired: {
+                    c.writeI32(19);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.MissingKeyOrigin: {
+                    c.writeI32(20);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.MissingNonWitnessUtxo: {
+                    c.writeI32(21);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.OutpointNotFound: {
+                    c.writeI32(22);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.FeeBumpTargetNotFound: {
+                    c.writeI32(23);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.FeeBumpAlreadyConfirmed: {
+                    c.writeI32(24);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.FeeBumpIrreplaceable: {
+                    c.writeI32(25);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.FeeBumpFeeRateUnavailable: {
+                    c.writeI32(26);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.FeeBumpInvalidOutputIndex: {
+                    c.writeI32(27);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.InvalidPsbt: {
+                    c.writeI32(28);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.SignFailed: {
+                    c.writeI32(29);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.SignerMissingKey: {
+                    c.writeI32(30);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.SignerInvalidKey: {
+                    c.writeI32(31);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.SignerUserCanceled: {
+                    c.writeI32(32);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.SignerInputIndexOutOfRange: {
+                    c.writeI32(33);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.SignerMissingNonWitnessUtxo: {
+                    c.writeI32(34);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.SignerMissingWitnessUtxo: {
+                    c.writeI32(35);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.SignerMissingWitnessScript: {
+                    c.writeI32(36);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.SignerNonStandardSighash: {
+                    c.writeI32(37);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.SignerInvalidSighash: {
+                    c.writeI32(38);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.SyncFailed: {
+                    c.writeI32(39);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.BroadcastFailed: {
+                    c.writeI32(40);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.InvalidTransaction: {
+                    c.writeI32(41);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.TransactionNotFound: {
+                    c.writeI32(42);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.CannotConnect: {
+                    c.writeI32(43);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.CalculateFeeError: {
+                    c.writeI32(44);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.InvalidMnemonic: {
+                    c.writeI32(45);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.InvalidEntropy: {
+                    c.writeI32(46);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.KeyError: {
+                    c.writeI32(47);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                case BdkError_Tags.Generic: {
+                    c.writeI32(48);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                default:
+                    // Throwing from here means that BdkError_Tags hasn't matched an ordinal.
+                    throw new UniffiInternalError.UnexpectedEnumCase();
+            }
+        }
+        allocationSize(value: TypeName): number {
+            switch (value.tag) {
+                case BdkError_Tags.InvalidDescriptor: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.WalletCreationFailed: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.WalletLoadFailed: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.WalletLoadMismatch: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.PersistError: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.InvalidAddress: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.InvalidScript: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.TransactionBuildFailed: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.NoRecipients: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.NoUtxosSelected: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.OutputBelowDustLimit: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.InsufficientFunds: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.FeeRateTooLow: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.FeeTooLow: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.LockTimeConflict: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.RbfSequenceConflict: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.VersionZero: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.VersionOneCsv: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.SpendingPolicyRequired: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.MissingKeyOrigin: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.MissingNonWitnessUtxo: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.OutpointNotFound: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.FeeBumpTargetNotFound: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.FeeBumpAlreadyConfirmed: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.FeeBumpIrreplaceable: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.FeeBumpFeeRateUnavailable: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.FeeBumpInvalidOutputIndex: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.InvalidPsbt: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.SignFailed: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.SignerMissingKey: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.SignerInvalidKey: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.SignerUserCanceled: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.SignerInputIndexOutOfRange: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.SignerMissingNonWitnessUtxo: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.SignerMissingWitnessUtxo: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.SignerMissingWitnessScript: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.SignerNonStandardSighash: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.SignerInvalidSighash: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.SyncFailed: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.BroadcastFailed: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.InvalidTransaction: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.TransactionNotFound: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.CannotConnect: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.CalculateFeeError: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.InvalidMnemonic: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.InvalidEntropy: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.KeyError: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                case BdkError_Tags.Generic: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                default: throw new UniffiInternalError.UnexpectedEnumCase();
+            }
+        }
     }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      switch (value.tag) {
-        case BdkError_Tags.InvalidDescriptor: {
-          c.writeI32(1);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.WalletCreationFailed: {
-          c.writeI32(2);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.WalletLoadFailed: {
-          c.writeI32(3);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.WalletLoadMismatch: {
-          c.writeI32(4);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.PersistError: {
-          c.writeI32(5);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.InvalidAddress: {
-          c.writeI32(6);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.InvalidScript: {
-          c.writeI32(7);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.TransactionBuildFailed: {
-          c.writeI32(8);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.NoRecipients: {
-          c.writeI32(9);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.NoUtxosSelected: {
-          c.writeI32(10);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.OutputBelowDustLimit: {
-          c.writeI32(11);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.InsufficientFunds: {
-          c.writeI32(12);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.FeeRateTooLow: {
-          c.writeI32(13);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.FeeTooLow: {
-          c.writeI32(14);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.LockTimeConflict: {
-          c.writeI32(15);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.RbfSequenceConflict: {
-          c.writeI32(16);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.VersionZero: {
-          c.writeI32(17);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.VersionOneCsv: {
-          c.writeI32(18);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.SpendingPolicyRequired: {
-          c.writeI32(19);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.MissingKeyOrigin: {
-          c.writeI32(20);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.MissingNonWitnessUtxo: {
-          c.writeI32(21);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.OutpointNotFound: {
-          c.writeI32(22);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.FeeBumpTargetNotFound: {
-          c.writeI32(23);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.FeeBumpAlreadyConfirmed: {
-          c.writeI32(24);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.FeeBumpIrreplaceable: {
-          c.writeI32(25);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.FeeBumpFeeRateUnavailable: {
-          c.writeI32(26);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.FeeBumpInvalidOutputIndex: {
-          c.writeI32(27);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.InvalidPsbt: {
-          c.writeI32(28);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.SignFailed: {
-          c.writeI32(29);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.SignerMissingKey: {
-          c.writeI32(30);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.SignerInvalidKey: {
-          c.writeI32(31);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.SignerUserCanceled: {
-          c.writeI32(32);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.SignerInputIndexOutOfRange: {
-          c.writeI32(33);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.SignerMissingNonWitnessUtxo: {
-          c.writeI32(34);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.SignerMissingWitnessUtxo: {
-          c.writeI32(35);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.SignerMissingWitnessScript: {
-          c.writeI32(36);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.SignerNonStandardSighash: {
-          c.writeI32(37);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.SignerInvalidSighash: {
-          c.writeI32(38);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.SyncFailed: {
-          c.writeI32(39);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.BroadcastFailed: {
-          c.writeI32(40);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.InvalidTransaction: {
-          c.writeI32(41);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.TransactionNotFound: {
-          c.writeI32(42);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.CannotConnect: {
-          c.writeI32(43);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.CalculateFeeError: {
-          c.writeI32(44);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.InvalidMnemonic: {
-          c.writeI32(45);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.InvalidEntropy: {
-          c.writeI32(46);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.KeyError: {
-          c.writeI32(47);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        case BdkError_Tags.Generic: {
-          c.writeI32(48);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        default:
-          // Throwing from here means that BdkError_Tags hasn't matched an ordinal.
-          throw new UniffiInternalError.UnexpectedEnumCase();
-      }
-    }
-    allocationSize(value: TypeName): number {
-      switch (value.tag) {
-        case BdkError_Tags.InvalidDescriptor: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.WalletCreationFailed: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.WalletLoadFailed: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.WalletLoadMismatch: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.PersistError: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.InvalidAddress: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.InvalidScript: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.TransactionBuildFailed: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.NoRecipients: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.NoUtxosSelected: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.OutputBelowDustLimit: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.InsufficientFunds: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.FeeRateTooLow: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.FeeTooLow: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.LockTimeConflict: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.RbfSequenceConflict: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.VersionZero: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.VersionOneCsv: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.SpendingPolicyRequired: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.MissingKeyOrigin: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.MissingNonWitnessUtxo: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.OutpointNotFound: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.FeeBumpTargetNotFound: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.FeeBumpAlreadyConfirmed: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.FeeBumpIrreplaceable: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.FeeBumpFeeRateUnavailable: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.FeeBumpInvalidOutputIndex: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.InvalidPsbt: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.SignFailed: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.SignerMissingKey: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.SignerInvalidKey: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.SignerUserCanceled: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.SignerInputIndexOutOfRange: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.SignerMissingNonWitnessUtxo: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.SignerMissingWitnessUtxo: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.SignerMissingWitnessScript: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.SignerNonStandardSighash: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.SignerInvalidSighash: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.SyncFailed: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.BroadcastFailed: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.InvalidTransaction: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.TransactionNotFound: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.CannotConnect: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.CalculateFeeError: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.InvalidMnemonic: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.InvalidEntropy: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.KeyError: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        case BdkError_Tags.Generic: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        default:
-          throw new UniffiInternalError.UnexpectedEnumCase();
-      }
-    }
-  }
-  return new FFIConverter();
+    return new FFIConverter();
 })();
 
 export type TxOut = {
-  value: bigint;
-  scriptPubkeyHex: string;
-};
+    value: bigint,
+    scriptPubkeyHex: string
+}
 
 /**
  * Generated factory for {@link TxOut} record objects.
  */
 export const TxOut = (() => {
-  const defaults = () => ({});
-  const create = (() => {
-    return uniffiCreateRecord<TxOut, ReturnType<typeof defaults>>(defaults);
-  })();
-  return Object.freeze({
-    create,
-    new: create,
-    defaults: () => Object.freeze(defaults()) as Partial<TxOut>,
-  });
+    const defaults = () => ({
+    });
+    const create = (() => {
+        return uniffiCreateRecord<TxOut, ReturnType<typeof defaults>>(defaults);
+    })();
+    return Object.freeze({
+        create,
+        new: create,
+        defaults: () => Object.freeze(defaults()) as Partial<TxOut>,
+    });
 })();
 
 const FfiConverterTypeTxOut = (() => {
-  type TypeName = TxOut;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      return {
-        value: FfiConverterUInt64.readFromCursor(c),
-        scriptPubkeyHex: FfiConverterString.readFromCursor(c),
-      };
-    }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      FfiConverterUInt64.writeIntoCursor(value.value, c);
-      FfiConverterString.writeIntoCursor(value.scriptPubkeyHex, c);
-    }
-    allocationSize(value: TypeName): number {
-      return (
-        FfiConverterUInt64.allocationSize(value.value) +
-        FfiConverterString.allocationSize(value.scriptPubkeyHex)
-      );
-    }
-  }
-  return new FFIConverter();
+    type TypeName = TxOut;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            return {
+                value: FfiConverterUInt64.readFromCursor(c), 
+                scriptPubkeyHex: FfiConverterString.readFromCursor(c)
+            };
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            FfiConverterUInt64.writeIntoCursor(value.value, c);
+            FfiConverterString.writeIntoCursor(value.scriptPubkeyHex, c);
+        }
+        allocationSize(value: TypeName): number {
+            return FfiConverterUInt64.allocationSize(value.value) +
+             FfiConverterString.allocationSize(value.scriptPubkeyHex);
+            
+        }
+    };
+    return new FFIConverter();
 })();
 
 export interface PsbtLike {
-  /**
-   * Extract the fully-signed transaction as raw hex.
-   */
-  extractTxHex() /*throws*/ : string;
-  /**
-   * Total fee in satoshis. None if any input UTXO value is unknown.
-   */
-  feeAmount(): bigint | undefined;
-  /**
-   * Fee rate in sat/vbyte. None if any input UTXO value is unknown.
-   */
-  feeRate(): number | undefined;
-  /**
-   * Retrieve the UTXO for a given input index. Returns None if unavailable.
-   */
-  getUtxoFor(inputIndex: bigint): TxOut | undefined;
-  /**
-   * Serialize to a base64-encoded string.
-   */
-  toBase64(): string;
-  /**
-   * The unsigned txid.
-   */
-  txid() /*throws*/ : string;
+    
+/**
+ * Extract the fully-signed transaction as raw hex.
+ */
+    extractTxHex() /*throws*/: string;
+/**
+ * Total fee in satoshis. None if any input UTXO value is unknown.
+ */
+    feeAmount(): bigint | undefined;
+/**
+ * Fee rate in sat/vbyte. None if any input UTXO value is unknown.
+ */
+    feeRate(): number | undefined;
+/**
+ * Retrieve the UTXO for a given input index. Returns None if unavailable.
+ */
+    getUtxoFor(inputIndex: bigint): TxOut | undefined;
+/**
+ * Serialize to a base64-encoded string.
+ */
+    toBase64(): string;
+/**
+ * The unsigned txid.
+ */
+    txid() /*throws*/: string;
 }
 /**
  * @deprecated Use `PsbtLike` instead.
  */
 export type PsbtInterface = PsbtLike;
 
+
 export class Psbt extends UniffiAbstractObject implements PsbtLike {
-  readonly [uniffiTypeNameSymbol] = "Psbt";
-  readonly [destructorGuardSymbol]: UniffiGcObject;
-  readonly [pointerLiteralSymbol]: UniffiHandle;
-  /**
-   * Deserialize from a base64-encoded string.
-   */
-  constructor(psbtBase64: string) /*throws*/ {
-    super();
-    const pointer = uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_psbt_new(
-          FfiConverterString.lower(psbtBase64, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-    this[pointerLiteralSymbol] = pointer;
-    this[destructorGuardSymbol] = uniffiTypePsbtObjectFactory.bless(pointer);
-  }
 
-  /**
-   * Extract the fully-signed transaction as raw hex.
-   */
-  extractTxHex(): string /*throws*/ {
+    readonly [uniffiTypeNameSymbol] = "Psbt";
+    readonly [destructorGuardSymbol]: UniffiGcObject;
+    readonly [pointerLiteralSymbol]: UniffiHandle;
+/**
+ * Deserialize from a base64-encoded string.
+ */
+    constructor(psbtBase64: string) /*throws*/ {
+        super();
+        const pointer =
+            uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_psbt_new(
+        FfiConverterString.lower(psbtBase64, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+        this[pointerLiteralSymbol] = pointer;
+        this[destructorGuardSymbol] = uniffiTypePsbtObjectFactory.bless(pointer);
+    }
+
+    
+
+    
+/**
+ * Extract the fully-signed transaction as raw hex.
+ */
+    extractTxHex(): string /*throws*/ {
     const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbt_extract_tx_hex(
-          uniffiTypePsbtObjectFactory.clonePointer(this),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbt_extract_tx_hex(
+                uniffiTypePsbtObjectFactory.clonePointer(this),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterString.lift(__rb);
+        return FfiConverterString.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  /**
-   * Total fee in satoshis. None if any input UTXO value is unknown.
-   */
-  feeAmount(): bigint | undefined {
+    }
+    
+/**
+ * Total fee in satoshis. None if any input UTXO value is unknown.
+ */
+    feeAmount(): bigint | undefined {
     const __rb: Uint8Array = uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbt_fee_amount(
-          uniffiTypePsbtObjectFactory.clonePointer(this),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbt_fee_amount(
+                uniffiTypePsbtObjectFactory.clonePointer(this),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterOptionalUInt64.lift(__rb);
+        return FfiConverterOptionalUInt64.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  /**
-   * Fee rate in sat/vbyte. None if any input UTXO value is unknown.
-   */
-  feeRate(): number | undefined {
+    }
+    
+/**
+ * Fee rate in sat/vbyte. None if any input UTXO value is unknown.
+ */
+    feeRate(): number | undefined {
     const __rb: Uint8Array = uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbt_fee_rate(
-          uniffiTypePsbtObjectFactory.clonePointer(this),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbt_fee_rate(
+                uniffiTypePsbtObjectFactory.clonePointer(this),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterOptionalFloat64.lift(__rb);
+        return FfiConverterOptionalFloat64.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  /**
-   * Retrieve the UTXO for a given input index. Returns None if unavailable.
-   */
-  getUtxoFor(inputIndex: bigint): TxOut | undefined {
+    }
+    
+/**
+ * Retrieve the UTXO for a given input index. Returns None if unavailable.
+ */
+    getUtxoFor(inputIndex: bigint): TxOut | undefined {
     const __rb: Uint8Array = uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbt_get_utxo_for(
-          uniffiTypePsbtObjectFactory.clonePointer(this),
-          FfiConverterUInt64.lower(inputIndex, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbt_get_utxo_for(
+                uniffiTypePsbtObjectFactory.clonePointer(this),
+        FfiConverterUInt64.lower(inputIndex, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterOptionalTypeTxOut.lift(__rb);
+        return FfiConverterOptionalTypeTxOut.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  /**
-   * Serialize to a base64-encoded string.
-   */
-  toBase64(): string {
+    }
+    
+/**
+ * Serialize to a base64-encoded string.
+ */
+    toBase64(): string {
     const __rb: Uint8Array = uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbt_to_base64(
-          uniffiTypePsbtObjectFactory.clonePointer(this),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbt_to_base64(
+                uniffiTypePsbtObjectFactory.clonePointer(this),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterString.lift(__rb);
+        return FfiConverterString.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  /**
-   * The unsigned txid.
-   */
-  txid(): string /*throws*/ {
+    }
+    
+/**
+ * The unsigned txid.
+ */
+    txid(): string /*throws*/ {
     const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbt_txid(
-          uniffiTypePsbtObjectFactory.clonePointer(this),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbt_txid(
+                uniffiTypePsbtObjectFactory.clonePointer(this),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterString.lift(__rb);
+        return FfiConverterString.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  uniffiDestroy(): void {
-    const ptr = (this as any)[destructorGuardSymbol];
-    if (ptr !== undefined) {
-      const pointer = uniffiTypePsbtObjectFactory.pointer(this);
-      uniffiTypePsbtObjectFactory.freePointer(pointer);
-      uniffiTypePsbtObjectFactory.unbless(ptr);
-      delete (this as any)[destructorGuardSymbol];
     }
-  }
+    
 
-  static instanceOf(obj_: any): obj_ is Psbt {
-    return uniffiTypePsbtObjectFactory.isConcreteType(obj_);
-  }
+    uniffiDestroy(): void {
+        const ptr = (this as any)[destructorGuardSymbol];
+        if (ptr !== undefined) {
+            const pointer = uniffiTypePsbtObjectFactory.pointer(this);
+            uniffiTypePsbtObjectFactory.freePointer(pointer);
+            uniffiTypePsbtObjectFactory.unbless(ptr);
+            delete (this as any)[destructorGuardSymbol];
+        }
+    }
+
+    static instanceOf(obj_: any): obj_ is Psbt {
+        return uniffiTypePsbtObjectFactory.isConcreteType(obj_);
+    }
+
+    
 }
 
 const uniffiTypePsbtObjectFactory: UniffiObjectFactory<PsbtLike> = (() => {
-  return {
+    
+    return {
     create(pointer: UniffiHandle): PsbtLike {
-      const instance = Object.create(Psbt.prototype);
-      instance[pointerLiteralSymbol] = pointer;
-      instance[destructorGuardSymbol] = this.bless(pointer);
-      instance[uniffiTypeNameSymbol] = "Psbt";
-      return instance;
+        const instance = Object.create(Psbt.prototype);
+        instance[pointerLiteralSymbol] = pointer;
+        instance[destructorGuardSymbol] = this.bless(pointer);
+        instance[uniffiTypeNameSymbol] = "Psbt";
+        return instance;
     },
 
+    
     bless(p: UniffiHandle): UniffiGcObject {
-      return uniffiCaller.rustCall(
-        /*caller:*/ (status) =>
-          nativeModule().ubrn_uniffi_internal_fn_method_psbt_ffi__bless_pointer(
-            p,
-            status
-          ),
-        /*liftString:*/ FfiConverterString.lift
-      );
+        return uniffiCaller.rustCall(
+            /*caller:*/ (status) =>
+                nativeModule().ubrn_uniffi_internal_fn_method_psbt_ffi__bless_pointer(p, status),
+            /*liftString:*/ FfiConverterString.lift
+        );
     },
 
     unbless(ptr_: UniffiGcObject) {
-      ptr_.markDestroyed();
+        ptr_.markDestroyed();
     },
 
     pointer(obj_: PsbtLike): UniffiHandle {
-      if ((obj_ as any)[destructorGuardSymbol] === undefined) {
-        throw new UniffiInternalError.UnexpectedNullPointer();
-      }
-      return (obj_ as any)[pointerLiteralSymbol];
+        if ((obj_ as any)[destructorGuardSymbol] === undefined) {
+            throw new UniffiInternalError.UnexpectedNullPointer();
+        }
+        return (obj_ as any)[pointerLiteralSymbol];
     },
 
     clonePointer(obj_: PsbtLike): UniffiHandle {
-      const pointer = this.pointer(obj_);
-      return uniffiCaller.rustCall(
-        /*caller:*/ (callStatus) =>
-          nativeModule().ubrn_uniffi_bdk_ffi_fn_clone_psbt(pointer, callStatus),
-        /*liftString:*/ FfiConverterString.lift
-      );
+        const pointer = this.pointer(obj_);
+        return uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => nativeModule().ubrn_uniffi_bdk_ffi_fn_clone_psbt(pointer, callStatus),
+            /*liftString:*/ FfiConverterString.lift
+        );
     },
 
     freePointer(pointer: UniffiHandle): void {
-      uniffiCaller.rustCall(
-        /*caller:*/ (callStatus) =>
-          nativeModule().ubrn_uniffi_bdk_ffi_fn_free_psbt(pointer, callStatus),
-        /*liftString:*/ FfiConverterString.lift
-      );
+        uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => nativeModule().ubrn_uniffi_bdk_ffi_fn_free_psbt(pointer, callStatus),
+            /*liftString:*/ FfiConverterString.lift
+        );
     },
 
     isConcreteType(obj_: any): obj_ is PsbtLike {
-      return (
-        obj_[destructorGuardSymbol] && obj_[uniffiTypeNameSymbol] === "Psbt"
-      );
+        return obj_[destructorGuardSymbol] && obj_[uniffiTypeNameSymbol] === "Psbt";
     },
-  };
-})();
-const FfiConverterTypePsbt = new FfiConverterObject(
-  uniffiTypePsbtObjectFactory
-);
+}})();
+const FfiConverterTypePsbt = new FfiConverterObject(uniffiTypePsbtObjectFactory);
+
 
 // Enum: FinalizeInputOutcome
 export enum FinalizeInputOutcome_Tags {
-  AlreadyFinalized = "AlreadyFinalized",
-  Finalized = "Finalized",
-  MissingDescriptor = "MissingDescriptor",
-  CouldNotSatisfy = "CouldNotSatisfy",
+    AlreadyFinalized = "AlreadyFinalized",
+    Finalized = "Finalized",
+    MissingDescriptor = "MissingDescriptor",
+    CouldNotSatisfy = "CouldNotSatisfy"
 }
 /**
  * Finalization status of a single PSBT input.
  */
 export const FinalizeInputOutcome = (() => {
-  type AlreadyFinalized__interface = {
-    tag: FinalizeInputOutcome_Tags.AlreadyFinalized;
-  };
-  /**
-   * The input was already finalized before this call.
-   */
-  class AlreadyFinalized_
-    extends UniffiEnum
-    implements AlreadyFinalized__interface
-  {
+
+    type AlreadyFinalized__interface = {
+        tag: FinalizeInputOutcome_Tags.AlreadyFinalized
+    };
     /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
+     * The input was already finalized before this call.
      */
-    readonly [uniffiTypeNameSymbol] = "FinalizeInputOutcome";
-    readonly tag = FinalizeInputOutcome_Tags.AlreadyFinalized;
-    constructor() {
-      super("FinalizeInputOutcome", "AlreadyFinalized");
+    class AlreadyFinalized_ extends UniffiEnum implements AlreadyFinalized__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "FinalizeInputOutcome";
+        readonly tag = FinalizeInputOutcome_Tags.AlreadyFinalized;
+        constructor() {
+            super("FinalizeInputOutcome", "AlreadyFinalized");
+        }
+
+        static new(): AlreadyFinalized_ {
+            return new AlreadyFinalized_();
+        }
+
+        static instanceOf(obj: any): obj is AlreadyFinalized_ {
+            return obj.tag === FinalizeInputOutcome_Tags.AlreadyFinalized;
+        }
+
     }
 
-    static new(): AlreadyFinalized_ {
-      return new AlreadyFinalized_();
-    }
-
-    static instanceOf(obj: any): obj is AlreadyFinalized_ {
-      return obj.tag === FinalizeInputOutcome_Tags.AlreadyFinalized;
-    }
-  }
-
-  type Finalized__interface = {
-    tag: FinalizeInputOutcome_Tags.Finalized;
-  };
-  /**
-   * The input was finalized during this call.
-   */
-  class Finalized_ extends UniffiEnum implements Finalized__interface {
+    type Finalized__interface = {
+        tag: FinalizeInputOutcome_Tags.Finalized
+    };
     /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
+     * The input was finalized during this call.
      */
-    readonly [uniffiTypeNameSymbol] = "FinalizeInputOutcome";
-    readonly tag = FinalizeInputOutcome_Tags.Finalized;
-    constructor() {
-      super("FinalizeInputOutcome", "Finalized");
+    class Finalized_ extends UniffiEnum implements Finalized__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "FinalizeInputOutcome";
+        readonly tag = FinalizeInputOutcome_Tags.Finalized;
+        constructor() {
+            super("FinalizeInputOutcome", "Finalized");
+        }
+
+        static new(): Finalized_ {
+            return new Finalized_();
+        }
+
+        static instanceOf(obj: any): obj is Finalized_ {
+            return obj.tag === FinalizeInputOutcome_Tags.Finalized;
+        }
+
     }
 
-    static new(): Finalized_ {
-      return new Finalized_();
-    }
-
-    static instanceOf(obj: any): obj is Finalized_ {
-      return obj.tag === FinalizeInputOutcome_Tags.Finalized;
-    }
-  }
-
-  type MissingDescriptor__interface = {
-    tag: FinalizeInputOutcome_Tags.MissingDescriptor;
-  };
-  /**
-   * No descriptor (or spending plan) is known for the input, e.g. a foreign input.
-   */
-  class MissingDescriptor_
-    extends UniffiEnum
-    implements MissingDescriptor__interface
-  {
+    type MissingDescriptor__interface = {
+        tag: FinalizeInputOutcome_Tags.MissingDescriptor
+    };
     /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
+     * No descriptor (or spending plan) is known for the input, e.g. a foreign input.
      */
-    readonly [uniffiTypeNameSymbol] = "FinalizeInputOutcome";
-    readonly tag = FinalizeInputOutcome_Tags.MissingDescriptor;
-    constructor() {
-      super("FinalizeInputOutcome", "MissingDescriptor");
+    class MissingDescriptor_ extends UniffiEnum implements MissingDescriptor__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "FinalizeInputOutcome";
+        readonly tag = FinalizeInputOutcome_Tags.MissingDescriptor;
+        constructor() {
+            super("FinalizeInputOutcome", "MissingDescriptor");
+        }
+
+        static new(): MissingDescriptor_ {
+            return new MissingDescriptor_();
+        }
+
+        static instanceOf(obj: any): obj is MissingDescriptor_ {
+            return obj.tag === FinalizeInputOutcome_Tags.MissingDescriptor;
+        }
+
     }
 
-    static new(): MissingDescriptor_ {
-      return new MissingDescriptor_();
-    }
-
-    static instanceOf(obj: any): obj is MissingDescriptor_ {
-      return obj.tag === FinalizeInputOutcome_Tags.MissingDescriptor;
-    }
-  }
-
-  type CouldNotSatisfy__interface = {
-    tag: FinalizeInputOutcome_Tags.CouldNotSatisfy;
-    inner: Readonly<{ message: string }>;
-  };
-  /**
-   * The descriptor is known but the input could not be satisfied (missing
-   * signatures, unmet timelocks, …).
-   */
-  class CouldNotSatisfy_
-    extends UniffiEnum
-    implements CouldNotSatisfy__interface
-  {
+    type CouldNotSatisfy__interface = {
+        tag: FinalizeInputOutcome_Tags.CouldNotSatisfy;
+        inner: 
+Readonly<{message: string}>
+    };
     /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
+     * The descriptor is known but the input could not be satisfied (missing
+     * signatures, unmet timelocks, …).
      */
-    readonly [uniffiTypeNameSymbol] = "FinalizeInputOutcome";
-    readonly tag = FinalizeInputOutcome_Tags.CouldNotSatisfy;
-    readonly inner: Readonly<{ message: string }>;
-    constructor(inner: { message: string }) {
-      super("FinalizeInputOutcome", "CouldNotSatisfy");
+    class CouldNotSatisfy_ extends UniffiEnum implements CouldNotSatisfy__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "FinalizeInputOutcome";
+        readonly tag = FinalizeInputOutcome_Tags.CouldNotSatisfy;
+        readonly inner: 
+Readonly<{message: string}>;
+        constructor(
+inner: {message: string }) {
+            super("FinalizeInputOutcome", "CouldNotSatisfy");
 
-      this.inner = Object.freeze(inner);
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {message: string }): CouldNotSatisfy_ {
+            return new CouldNotSatisfy_(inner);
+        }
+
+        static instanceOf(obj: any): obj is CouldNotSatisfy_ {
+            return obj.tag === FinalizeInputOutcome_Tags.CouldNotSatisfy;
+        }
+
     }
-    static new(inner: { message: string }): CouldNotSatisfy_ {
-      return new CouldNotSatisfy_(inner);
+
+    function instanceOf(obj: any): obj is FinalizeInputOutcome {
+        return obj[uniffiTypeNameSymbol] === "FinalizeInputOutcome";
     }
 
-    static instanceOf(obj: any): obj is CouldNotSatisfy_ {
-      return obj.tag === FinalizeInputOutcome_Tags.CouldNotSatisfy;
-    }
-  }
+    return Object.freeze({
+        instanceOf,
+  AlreadyFinalized: AlreadyFinalized_, 
+  Finalized: Finalized_, 
+  MissingDescriptor: MissingDescriptor_, 
+  CouldNotSatisfy: CouldNotSatisfy_
+    });
 
-  function instanceOf(obj: any): obj is FinalizeInputOutcome {
-    return obj[uniffiTypeNameSymbol] === "FinalizeInputOutcome";
-  }
-
-  return Object.freeze({
-    instanceOf,
-    AlreadyFinalized: AlreadyFinalized_,
-    Finalized: Finalized_,
-    MissingDescriptor: MissingDescriptor_,
-    CouldNotSatisfy: CouldNotSatisfy_,
-  });
 })();
 /**
  * Finalization status of a single PSBT input.
  */
 export type FinalizeInputOutcome = InstanceType<
-  (typeof FinalizeInputOutcome)[
-    "AlreadyFinalized" | "Finalized" | "MissingDescriptor" | "CouldNotSatisfy"]
+    typeof FinalizeInputOutcome['AlreadyFinalized' | 'Finalized' | 'MissingDescriptor' | 'CouldNotSatisfy']
 >;
 
 // FfiConverter for enum FinalizeInputOutcome
 const FfiConverterTypeFinalizeInputOutcome = (() => {
-  type TypeName = FinalizeInputOutcome;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      switch (c.readI32()) {
-        case 1:
-          return new FinalizeInputOutcome.AlreadyFinalized();
-        case 2:
-          return new FinalizeInputOutcome.Finalized();
-        case 3:
-          return new FinalizeInputOutcome.MissingDescriptor();
-        case 4:
-          return new FinalizeInputOutcome.CouldNotSatisfy({
-            message: FfiConverterString.readFromCursor(c),
-          });
-        default:
-          throw new UniffiInternalError.UnexpectedEnumCase();
-      }
+    type TypeName = FinalizeInputOutcome;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            switch (c.readI32()) {
+                case 1: return new FinalizeInputOutcome.AlreadyFinalized();
+                case 2: return new FinalizeInputOutcome.Finalized();
+                case 3: return new FinalizeInputOutcome.MissingDescriptor();
+                case 4: return new FinalizeInputOutcome.CouldNotSatisfy({message: FfiConverterString.readFromCursor(c) });
+                default: throw new UniffiInternalError.UnexpectedEnumCase();
+            }
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            switch (value.tag) {
+                case FinalizeInputOutcome_Tags.AlreadyFinalized: {
+                    c.writeI32(1);
+                    return;
+                }
+                case FinalizeInputOutcome_Tags.Finalized: {
+                    c.writeI32(2);
+                    return;
+                }
+                case FinalizeInputOutcome_Tags.MissingDescriptor: {
+                    c.writeI32(3);
+                    return;
+                }
+                case FinalizeInputOutcome_Tags.CouldNotSatisfy: {
+                    c.writeI32(4);
+                    const inner = value.inner;
+                    FfiConverterString.writeIntoCursor(inner.message, c);
+                    return;
+                }
+                default:
+                    // Throwing from here means that FinalizeInputOutcome_Tags hasn't matched an ordinal.
+                    throw new UniffiInternalError.UnexpectedEnumCase();
+            }
+        }
+        allocationSize(value: TypeName): number {
+            switch (value.tag) {
+                case FinalizeInputOutcome_Tags.AlreadyFinalized: {
+                    return 4;
+                }
+                case FinalizeInputOutcome_Tags.Finalized: {
+                    return 4;
+                }
+                case FinalizeInputOutcome_Tags.MissingDescriptor: {
+                    return 4;
+                }
+                case FinalizeInputOutcome_Tags.CouldNotSatisfy: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterString.allocationSize(inner.message);
+                    return size;
+                }
+                default: throw new UniffiInternalError.UnexpectedEnumCase();
+            }
+        }
     }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      switch (value.tag) {
-        case FinalizeInputOutcome_Tags.AlreadyFinalized: {
-          c.writeI32(1);
-          return;
-        }
-        case FinalizeInputOutcome_Tags.Finalized: {
-          c.writeI32(2);
-          return;
-        }
-        case FinalizeInputOutcome_Tags.MissingDescriptor: {
-          c.writeI32(3);
-          return;
-        }
-        case FinalizeInputOutcome_Tags.CouldNotSatisfy: {
-          c.writeI32(4);
-          const inner = value.inner;
-          FfiConverterString.writeIntoCursor(inner.message, c);
-          return;
-        }
-        default:
-          // Throwing from here means that FinalizeInputOutcome_Tags hasn't matched an ordinal.
-          throw new UniffiInternalError.UnexpectedEnumCase();
-      }
-    }
-    allocationSize(value: TypeName): number {
-      switch (value.tag) {
-        case FinalizeInputOutcome_Tags.AlreadyFinalized: {
-          return 4;
-        }
-        case FinalizeInputOutcome_Tags.Finalized: {
-          return 4;
-        }
-        case FinalizeInputOutcome_Tags.MissingDescriptor: {
-          return 4;
-        }
-        case FinalizeInputOutcome_Tags.CouldNotSatisfy: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterString.allocationSize(inner.message);
-          return size;
-        }
-        default:
-          throw new UniffiInternalError.UnexpectedEnumCase();
-      }
-    }
-  }
-  return new FFIConverter();
+    return new FFIConverter();
 })();
 
 export type FinalizeInputResult = {
-  inputIndex: number;
-  outcome: FinalizeInputOutcome;
-};
+    inputIndex: number,
+    outcome: FinalizeInputOutcome
+}
 
 /**
  * Generated factory for {@link FinalizeInputResult} record objects.
  */
 export const FinalizeInputResult = (() => {
-  const defaults = () => ({});
-  const create = (() => {
-    return uniffiCreateRecord<FinalizeInputResult, ReturnType<typeof defaults>>(
-      defaults
-    );
-  })();
-  return Object.freeze({
-    create,
-    new: create,
-    defaults: () => Object.freeze(defaults()) as Partial<FinalizeInputResult>,
-  });
+    const defaults = () => ({
+    });
+    const create = (() => {
+        return uniffiCreateRecord<FinalizeInputResult, ReturnType<typeof defaults>>(defaults);
+    })();
+    return Object.freeze({
+        create,
+        new: create,
+        defaults: () => Object.freeze(defaults()) as Partial<FinalizeInputResult>,
+    });
 })();
 
 const FfiConverterTypeFinalizeInputResult = (() => {
-  type TypeName = FinalizeInputResult;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      return {
-        inputIndex: FfiConverterUInt32.readFromCursor(c),
-        outcome: FfiConverterTypeFinalizeInputOutcome.readFromCursor(c),
-      };
-    }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      FfiConverterUInt32.writeIntoCursor(value.inputIndex, c);
-      FfiConverterTypeFinalizeInputOutcome.writeIntoCursor(value.outcome, c);
-    }
-    allocationSize(value: TypeName): number {
-      return (
-        FfiConverterUInt32.allocationSize(value.inputIndex) +
-        FfiConverterTypeFinalizeInputOutcome.allocationSize(value.outcome)
-      );
-    }
-  }
-  return new FFIConverter();
+    type TypeName = FinalizeInputResult;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            return {
+                inputIndex: FfiConverterUInt32.readFromCursor(c), 
+                outcome: FfiConverterTypeFinalizeInputOutcome.readFromCursor(c)
+            };
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            FfiConverterUInt32.writeIntoCursor(value.inputIndex, c);
+            FfiConverterTypeFinalizeInputOutcome.writeIntoCursor(value.outcome, c);
+        }
+        allocationSize(value: TypeName): number {
+            return FfiConverterUInt32.allocationSize(value.inputIndex) +
+             FfiConverterTypeFinalizeInputOutcome.allocationSize(value.outcome);
+            
+        }
+    };
+    return new FFIConverter();
 })();
 
 /**
  * Per-input result of a PSBT finalization attempt.
  */
 export type FinalizePsbtOutcome = {
-  /**
-   * Whether every input is finalized after the call.
-   */
-  isFinalized: boolean;
-  /**
-   * One entry per PSBT input, ordered by input index.
-   */
-  inputs: Array<FinalizeInputResult>;
-};
+    /**
+     * Whether every input is finalized after the call.
+     */
+    isFinalized: boolean,
+    /**
+     * One entry per PSBT input, ordered by input index.
+     */
+    inputs: Array<FinalizeInputResult>
+}
 
 /**
  * Generated factory for {@link FinalizePsbtOutcome} record objects.
  */
 export const FinalizePsbtOutcome = (() => {
-  const defaults = () => ({});
-  const create = (() => {
-    return uniffiCreateRecord<FinalizePsbtOutcome, ReturnType<typeof defaults>>(
-      defaults
-    );
-  })();
-  return Object.freeze({
-    create,
-    new: create,
-    defaults: () => Object.freeze(defaults()) as Partial<FinalizePsbtOutcome>,
-  });
+    const defaults = () => ({
+    });
+    const create = (() => {
+        return uniffiCreateRecord<FinalizePsbtOutcome, ReturnType<typeof defaults>>(defaults);
+    })();
+    return Object.freeze({
+        create,
+        new: create,
+        defaults: () => Object.freeze(defaults()) as Partial<FinalizePsbtOutcome>,
+    });
 })();
 
 const FfiConverterTypeFinalizePsbtOutcome = (() => {
-  type TypeName = FinalizePsbtOutcome;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      return {
-        isFinalized: FfiConverterBool.readFromCursor(c),
-        inputs: FfiConverterSequenceTypeFinalizeInputResult.readFromCursor(c),
-      };
-    }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      FfiConverterBool.writeIntoCursor(value.isFinalized, c);
-      FfiConverterSequenceTypeFinalizeInputResult.writeIntoCursor(
-        value.inputs,
-        c
-      );
-    }
-    allocationSize(value: TypeName): number {
-      return (
-        FfiConverterBool.allocationSize(value.isFinalized) +
-        FfiConverterSequenceTypeFinalizeInputResult.allocationSize(value.inputs)
-      );
-    }
-  }
-  return new FFIConverter();
+    type TypeName = FinalizePsbtOutcome;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            return {
+                isFinalized: FfiConverterBool.readFromCursor(c), 
+                inputs: FfiConverterSequenceTypeFinalizeInputResult.readFromCursor(c)
+            };
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            FfiConverterBool.writeIntoCursor(value.isFinalized, c);
+            FfiConverterSequenceTypeFinalizeInputResult.writeIntoCursor(value.inputs, c);
+        }
+        allocationSize(value: TypeName): number {
+            return FfiConverterBool.allocationSize(value.isFinalized) +
+             FfiConverterSequenceTypeFinalizeInputResult.allocationSize(value.inputs);
+            
+        }
+    };
+    return new FFIConverter();
 })();
 
 /**
@@ -4121,17 +3883,19 @@ const FfiConverterTypeFinalizePsbtOutcome = (() => {
  * the spending plans computed while building it. Call after signing.
  */
 export interface FinalizerLike {
-  /**
-   * Finalize every signed input. Inputs that are already final are left
-   * untouched; inputs without a plan (foreign inputs) are reported as
-   * `MissingDescriptor`.
-   */
-  finalize(psbt: PsbtLike): FinalizePsbtOutcome;
+    
+/**
+ * Finalize every signed input. Inputs that are already final are left
+ * untouched; inputs without a plan (foreign inputs) are reported as
+ * `MissingDescriptor`.
+ */
+    finalize(psbt: PsbtLike): FinalizePsbtOutcome;
 }
 /**
  * @deprecated Use `FinalizerLike` instead.
  */
 export type FinalizerInterface = FinalizerLike;
+
 
 /**
  * **Experimental.** Finalizes a PSBT returned by
@@ -4139,588 +3903,553 @@ export type FinalizerInterface = FinalizerLike;
  * the spending plans computed while building it. Call after signing.
  */
 export class Finalizer extends UniffiAbstractObject implements FinalizerLike {
-  readonly [uniffiTypeNameSymbol] = "Finalizer";
-  readonly [destructorGuardSymbol]: UniffiGcObject;
-  readonly [pointerLiteralSymbol]: UniffiHandle;
-  // No primary constructor declared for this class.
-  private constructor(pointer: UniffiHandle) {
+
+    readonly [uniffiTypeNameSymbol] = "Finalizer";
+    readonly [destructorGuardSymbol]: UniffiGcObject;
+    readonly [pointerLiteralSymbol]: UniffiHandle;
+    // No primary constructor declared for this class.
+private constructor(pointer: UniffiHandle) {
     super();
     this[pointerLiteralSymbol] = pointer;
-    this[destructorGuardSymbol] =
-      uniffiTypeFinalizerObjectFactory.bless(pointer);
-  }
-
-  /**
-   * Finalize every signed input. Inputs that are already final are left
-   * untouched; inputs without a plan (foreign inputs) are reported as
-   * `MissingDescriptor`.
-   */
-  finalize(psbt: PsbtLike): FinalizePsbtOutcome {
-    const __rb: Uint8Array = uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_finalizer_finalize(
-          uniffiTypeFinalizerObjectFactory.clonePointer(this),
-          FfiConverterTypePsbt.lower(psbt, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-    try {
-      return FfiConverterTypeFinalizePsbtOutcome.lift(__rb);
-    } finally {
-      nativeModule().rustbuffer_free(__rb);
-    }
-  }
-
-  uniffiDestroy(): void {
-    const ptr = (this as any)[destructorGuardSymbol];
-    if (ptr !== undefined) {
-      const pointer = uniffiTypeFinalizerObjectFactory.pointer(this);
-      uniffiTypeFinalizerObjectFactory.freePointer(pointer);
-      uniffiTypeFinalizerObjectFactory.unbless(ptr);
-      delete (this as any)[destructorGuardSymbol];
-    }
-  }
-
-  static instanceOf(obj_: any): obj_ is Finalizer {
-    return uniffiTypeFinalizerObjectFactory.isConcreteType(obj_);
-  }
+    this[destructorGuardSymbol] = uniffiTypeFinalizerObjectFactory.bless(pointer);
 }
 
-const uniffiTypeFinalizerObjectFactory: UniffiObjectFactory<FinalizerLike> =
-  (() => {
+    
+
+    
+/**
+ * Finalize every signed input. Inputs that are already final are left
+ * untouched; inputs without a plan (foreign inputs) are reported as
+ * `MissingDescriptor`.
+ */
+    finalize(psbt: PsbtLike): FinalizePsbtOutcome {
+    const __rb: Uint8Array = uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_finalizer_finalize(
+                uniffiTypeFinalizerObjectFactory.clonePointer(this),
+        FfiConverterTypePsbt.lower(psbt, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    try {
+        return FfiConverterTypeFinalizePsbtOutcome.lift(__rb);
+    } finally {
+        nativeModule().rustbuffer_free(__rb);
+    }
+    }
+    
+
+    uniffiDestroy(): void {
+        const ptr = (this as any)[destructorGuardSymbol];
+        if (ptr !== undefined) {
+            const pointer = uniffiTypeFinalizerObjectFactory.pointer(this);
+            uniffiTypeFinalizerObjectFactory.freePointer(pointer);
+            uniffiTypeFinalizerObjectFactory.unbless(ptr);
+            delete (this as any)[destructorGuardSymbol];
+        }
+    }
+
+    static instanceOf(obj_: any): obj_ is Finalizer {
+        return uniffiTypeFinalizerObjectFactory.isConcreteType(obj_);
+    }
+
+    
+}
+
+const uniffiTypeFinalizerObjectFactory: UniffiObjectFactory<FinalizerLike> = (() => {
+    
     return {
-      create(pointer: UniffiHandle): FinalizerLike {
+    create(pointer: UniffiHandle): FinalizerLike {
         const instance = Object.create(Finalizer.prototype);
         instance[pointerLiteralSymbol] = pointer;
         instance[destructorGuardSymbol] = this.bless(pointer);
         instance[uniffiTypeNameSymbol] = "Finalizer";
         return instance;
-      },
+    },
 
-      bless(p: UniffiHandle): UniffiGcObject {
+    
+    bless(p: UniffiHandle): UniffiGcObject {
         return uniffiCaller.rustCall(
-          /*caller:*/ (status) =>
-            nativeModule().ubrn_uniffi_internal_fn_method_finalizer_ffi__bless_pointer(
-              p,
-              status
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (status) =>
+                nativeModule().ubrn_uniffi_internal_fn_method_finalizer_ffi__bless_pointer(p, status),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      unbless(ptr_: UniffiGcObject) {
+    unbless(ptr_: UniffiGcObject) {
         ptr_.markDestroyed();
-      },
+    },
 
-      pointer(obj_: FinalizerLike): UniffiHandle {
+    pointer(obj_: FinalizerLike): UniffiHandle {
         if ((obj_ as any)[destructorGuardSymbol] === undefined) {
-          throw new UniffiInternalError.UnexpectedNullPointer();
+            throw new UniffiInternalError.UnexpectedNullPointer();
         }
         return (obj_ as any)[pointerLiteralSymbol];
-      },
+    },
 
-      clonePointer(obj_: FinalizerLike): UniffiHandle {
+    clonePointer(obj_: FinalizerLike): UniffiHandle {
         const pointer = this.pointer(obj_);
         return uniffiCaller.rustCall(
-          /*caller:*/ (callStatus) =>
-            nativeModule().ubrn_uniffi_bdk_ffi_fn_clone_finalizer(
-              pointer,
-              callStatus
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (callStatus) => nativeModule().ubrn_uniffi_bdk_ffi_fn_clone_finalizer(pointer, callStatus),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      freePointer(pointer: UniffiHandle): void {
+    freePointer(pointer: UniffiHandle): void {
         uniffiCaller.rustCall(
-          /*caller:*/ (callStatus) =>
-            nativeModule().ubrn_uniffi_bdk_ffi_fn_free_finalizer(
-              pointer,
-              callStatus
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (callStatus) => nativeModule().ubrn_uniffi_bdk_ffi_fn_free_finalizer(pointer, callStatus),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      isConcreteType(obj_: any): obj_ is FinalizerLike {
-        return (
-          obj_[destructorGuardSymbol] &&
-          obj_[uniffiTypeNameSymbol] === "Finalizer"
-        );
-      },
-    };
-  })();
-const FfiConverterTypeFinalizer = new FfiConverterObject(
-  uniffiTypeFinalizerObjectFactory
-);
+    isConcreteType(obj_: any): obj_ is FinalizerLike {
+        return obj_[destructorGuardSymbol] && obj_[uniffiTypeNameSymbol] === "Finalizer";
+    },
+}})();
+const FfiConverterTypeFinalizer = new FfiConverterObject(uniffiTypeFinalizerObjectFactory);
 
 /**
  * Result of [`crate::Wallet::create_psbt`] / [`crate::Wallet::replace_by_fee`].
  */
 export type CreatePsbtResult = {
-  psbt: PsbtLike;
-  finalizer: FinalizerLike;
-};
+    psbt: PsbtLike,
+    finalizer: FinalizerLike
+}
 
 /**
  * Generated factory for {@link CreatePsbtResult} record objects.
  */
 export const CreatePsbtResult = (() => {
-  const defaults = () => ({});
-  const create = (() => {
-    return uniffiCreateRecord<CreatePsbtResult, ReturnType<typeof defaults>>(
-      defaults
-    );
-  })();
-  return Object.freeze({
-    create,
-    new: create,
-    defaults: () => Object.freeze(defaults()) as Partial<CreatePsbtResult>,
-  });
+    const defaults = () => ({
+    });
+    const create = (() => {
+        return uniffiCreateRecord<CreatePsbtResult, ReturnType<typeof defaults>>(defaults);
+    })();
+    return Object.freeze({
+        create,
+        new: create,
+        defaults: () => Object.freeze(defaults()) as Partial<CreatePsbtResult>,
+    });
 })();
 
 const FfiConverterTypeCreatePsbtResult = (() => {
-  type TypeName = CreatePsbtResult;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      return {
-        psbt: FfiConverterTypePsbt.readFromCursor(c),
-        finalizer: FfiConverterTypeFinalizer.readFromCursor(c),
-      };
-    }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      FfiConverterTypePsbt.writeIntoCursor(value.psbt, c);
-      FfiConverterTypeFinalizer.writeIntoCursor(value.finalizer, c);
-    }
-    allocationSize(value: TypeName): number {
-      return (
-        FfiConverterTypePsbt.allocationSize(value.psbt) +
-        FfiConverterTypeFinalizer.allocationSize(value.finalizer)
-      );
-    }
-  }
-  return new FFIConverter();
+    type TypeName = CreatePsbtResult;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            return {
+                psbt: FfiConverterTypePsbt.readFromCursor(c), 
+                finalizer: FfiConverterTypeFinalizer.readFromCursor(c)
+            };
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            FfiConverterTypePsbt.writeIntoCursor(value.psbt, c);
+            FfiConverterTypeFinalizer.writeIntoCursor(value.finalizer, c);
+        }
+        allocationSize(value: TypeName): number {
+            return FfiConverterTypePsbt.allocationSize(value.psbt) +
+             FfiConverterTypeFinalizer.allocationSize(value.finalizer);
+            
+        }
+    };
+    return new FFIConverter();
 })();
 
 export type DerivationInfo = {
-  keychain: KeychainKind;
-  index: number;
-};
+    keychain: KeychainKind,
+    index: number
+}
 
 /**
  * Generated factory for {@link DerivationInfo} record objects.
  */
 export const DerivationInfo = (() => {
-  const defaults = () => ({});
-  const create = (() => {
-    return uniffiCreateRecord<DerivationInfo, ReturnType<typeof defaults>>(
-      defaults
-    );
-  })();
-  return Object.freeze({
-    create,
-    new: create,
-    defaults: () => Object.freeze(defaults()) as Partial<DerivationInfo>,
-  });
+    const defaults = () => ({
+    });
+    const create = (() => {
+        return uniffiCreateRecord<DerivationInfo, ReturnType<typeof defaults>>(defaults);
+    })();
+    return Object.freeze({
+        create,
+        new: create,
+        defaults: () => Object.freeze(defaults()) as Partial<DerivationInfo>,
+    });
 })();
 
 const FfiConverterTypeDerivationInfo = (() => {
-  type TypeName = DerivationInfo;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      return {
-        keychain: FfiConverterTypeKeychainKind.readFromCursor(c),
-        index: FfiConverterUInt32.readFromCursor(c),
-      };
-    }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      FfiConverterTypeKeychainKind.writeIntoCursor(value.keychain, c);
-      FfiConverterUInt32.writeIntoCursor(value.index, c);
-    }
-    allocationSize(value: TypeName): number {
-      return (
-        FfiConverterTypeKeychainKind.allocationSize(value.keychain) +
-        FfiConverterUInt32.allocationSize(value.index)
-      );
-    }
-  }
-  return new FFIConverter();
+    type TypeName = DerivationInfo;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            return {
+                keychain: FfiConverterTypeKeychainKind.readFromCursor(c), 
+                index: FfiConverterUInt32.readFromCursor(c)
+            };
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            FfiConverterTypeKeychainKind.writeIntoCursor(value.keychain, c);
+            FfiConverterUInt32.writeIntoCursor(value.index, c);
+        }
+        allocationSize(value: TypeName): number {
+            return FfiConverterTypeKeychainKind.allocationSize(value.keychain) +
+             FfiConverterUInt32.allocationSize(value.index);
+            
+        }
+    };
+    return new FFIConverter();
 })();
 
 /**
  * Options for [`ElectrumClient::with_options`].
  */
 export type ElectrumClientOptions = {
-  /**
-   * Scripts sent per batch request in syncs and full scans (at least 1).
-   * Larger batches cut round trips, which matters most on high-latency
-   * links such as Tor. Servers may cap or throttle large batches.
-   */
-  batchSize: bigint;
-  /**
-   * Seconds to connect, or to wait on a single read or write, before the
-   * call fails (at least 1). A failed call is retried once on a new
-   * connection, so a stalled call fails after about twice this. `None`
-   * waits forever, so a stalled server blocks the client, and every later
-   * call that uses it, indefinitely.
-   */
-  timeoutSecs?: bigint;
-};
+    /**
+     * Scripts sent per batch request in syncs and full scans (at least 1).
+     * Larger batches cut round trips, which matters most on high-latency
+     * links such as Tor. Servers may cap or throttle large batches.
+     */
+    batchSize: bigint,
+    /**
+     * Seconds to connect, or to wait on a single read or write, before the
+     * call fails (at least 1). A failed call is retried once on a new
+     * connection, so a stalled call fails after about twice this. `None`
+     * waits forever, so a stalled server blocks the client, and every later
+     * call that uses it, indefinitely.
+     */
+    timeoutSecs?: bigint
+}
 
 /**
  * Generated factory for {@link ElectrumClientOptions} record objects.
  */
 export const ElectrumClientOptions = (() => {
-  const defaults = () => ({
-    batchSize: BigInt("1"),
-    timeoutSecs: undefined,
-  });
-  const create = (() => {
-    return uniffiCreateRecord<
-      ElectrumClientOptions,
-      ReturnType<typeof defaults>
-    >(defaults);
-  })();
-  return Object.freeze({
-    create,
-    new: create,
-    defaults: () => Object.freeze(defaults()) as Partial<ElectrumClientOptions>,
-  });
+    const defaults = () => ({
+        batchSize: BigInt("1"),
+        timeoutSecs: undefined
+    });
+    const create = (() => {
+        return uniffiCreateRecord<ElectrumClientOptions, ReturnType<typeof defaults>>(defaults);
+    })();
+    return Object.freeze({
+        create,
+        new: create,
+        defaults: () => Object.freeze(defaults()) as Partial<ElectrumClientOptions>,
+    });
 })();
 
 const FfiConverterTypeElectrumClientOptions = (() => {
-  type TypeName = ElectrumClientOptions;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      return {
-        batchSize: FfiConverterUInt64.readFromCursor(c),
-        timeoutSecs: FfiConverterOptionalUInt64.readFromCursor(c),
-      };
-    }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      FfiConverterUInt64.writeIntoCursor(value.batchSize, c);
-      FfiConverterOptionalUInt64.writeIntoCursor(value.timeoutSecs, c);
-    }
-    allocationSize(value: TypeName): number {
-      return (
-        FfiConverterUInt64.allocationSize(value.batchSize) +
-        FfiConverterOptionalUInt64.allocationSize(value.timeoutSecs)
-      );
-    }
-  }
-  return new FFIConverter();
+    type TypeName = ElectrumClientOptions;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            return {
+                batchSize: FfiConverterUInt64.readFromCursor(c), 
+                timeoutSecs: FfiConverterOptionalUInt64.readFromCursor(c)
+            };
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            FfiConverterUInt64.writeIntoCursor(value.batchSize, c);
+            FfiConverterOptionalUInt64.writeIntoCursor(value.timeoutSecs, c);
+        }
+        allocationSize(value: TypeName): number {
+            return FfiConverterUInt64.allocationSize(value.batchSize) +
+             FfiConverterOptionalUInt64.allocationSize(value.timeoutSecs);
+            
+        }
+    };
+    return new FFIConverter();
 })();
 
 /**
  * Options for [`EsploraClient::with_options`].
  */
 export type EsploraClientOptions = {
-  /**
-   * HTTP requests run at once in syncs and full scans (at least 1).
-   * Public servers may rate-limit many parallel requests.
-   */
-  parallelRequests: bigint;
-  /**
-   * Seconds a single HTTP request may take before it fails (at least 1).
-   * `None` waits forever.
-   */
-  timeoutSecs?: bigint;
-};
+    /**
+     * HTTP requests run at once in syncs and full scans (at least 1).
+     * Public servers may rate-limit many parallel requests.
+     */
+    parallelRequests: bigint,
+    /**
+     * Seconds a single HTTP request may take before it fails (at least 1).
+     * `None` waits forever.
+     */
+    timeoutSecs?: bigint
+}
 
 /**
  * Generated factory for {@link EsploraClientOptions} record objects.
  */
 export const EsploraClientOptions = (() => {
-  const defaults = () => ({
-    parallelRequests: BigInt("1"),
-    timeoutSecs: undefined,
-  });
-  const create = (() => {
-    return uniffiCreateRecord<
-      EsploraClientOptions,
-      ReturnType<typeof defaults>
-    >(defaults);
-  })();
-  return Object.freeze({
-    create,
-    new: create,
-    defaults: () => Object.freeze(defaults()) as Partial<EsploraClientOptions>,
-  });
+    const defaults = () => ({
+        parallelRequests: BigInt("1"),
+        timeoutSecs: undefined
+    });
+    const create = (() => {
+        return uniffiCreateRecord<EsploraClientOptions, ReturnType<typeof defaults>>(defaults);
+    })();
+    return Object.freeze({
+        create,
+        new: create,
+        defaults: () => Object.freeze(defaults()) as Partial<EsploraClientOptions>,
+    });
 })();
 
 const FfiConverterTypeEsploraClientOptions = (() => {
-  type TypeName = EsploraClientOptions;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      return {
-        parallelRequests: FfiConverterUInt64.readFromCursor(c),
-        timeoutSecs: FfiConverterOptionalUInt64.readFromCursor(c),
-      };
-    }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      FfiConverterUInt64.writeIntoCursor(value.parallelRequests, c);
-      FfiConverterOptionalUInt64.writeIntoCursor(value.timeoutSecs, c);
-    }
-    allocationSize(value: TypeName): number {
-      return (
-        FfiConverterUInt64.allocationSize(value.parallelRequests) +
-        FfiConverterOptionalUInt64.allocationSize(value.timeoutSecs)
-      );
-    }
-  }
-  return new FFIConverter();
+    type TypeName = EsploraClientOptions;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            return {
+                parallelRequests: FfiConverterUInt64.readFromCursor(c), 
+                timeoutSecs: FfiConverterOptionalUInt64.readFromCursor(c)
+            };
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            FfiConverterUInt64.writeIntoCursor(value.parallelRequests, c);
+            FfiConverterOptionalUInt64.writeIntoCursor(value.timeoutSecs, c);
+        }
+        allocationSize(value: TypeName): number {
+            return FfiConverterUInt64.allocationSize(value.parallelRequests) +
+             FfiConverterOptionalUInt64.allocationSize(value.timeoutSecs);
+            
+        }
+    };
+    return new FFIConverter();
 })();
 
 export type KeychainInfo = {
-  keychain: KeychainKind;
-  descriptor: string;
-};
+    keychain: KeychainKind,
+    descriptor: string
+}
 
 /**
  * Generated factory for {@link KeychainInfo} record objects.
  */
 export const KeychainInfo = (() => {
-  const defaults = () => ({});
-  const create = (() => {
-    return uniffiCreateRecord<KeychainInfo, ReturnType<typeof defaults>>(
-      defaults
-    );
-  })();
-  return Object.freeze({
-    create,
-    new: create,
-    defaults: () => Object.freeze(defaults()) as Partial<KeychainInfo>,
-  });
+    const defaults = () => ({
+    });
+    const create = (() => {
+        return uniffiCreateRecord<KeychainInfo, ReturnType<typeof defaults>>(defaults);
+    })();
+    return Object.freeze({
+        create,
+        new: create,
+        defaults: () => Object.freeze(defaults()) as Partial<KeychainInfo>,
+    });
 })();
 
 const FfiConverterTypeKeychainInfo = (() => {
-  type TypeName = KeychainInfo;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      return {
-        keychain: FfiConverterTypeKeychainKind.readFromCursor(c),
-        descriptor: FfiConverterString.readFromCursor(c),
-      };
-    }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      FfiConverterTypeKeychainKind.writeIntoCursor(value.keychain, c);
-      FfiConverterString.writeIntoCursor(value.descriptor, c);
-    }
-    allocationSize(value: TypeName): number {
-      return (
-        FfiConverterTypeKeychainKind.allocationSize(value.keychain) +
-        FfiConverterString.allocationSize(value.descriptor)
-      );
-    }
-  }
-  return new FFIConverter();
+    type TypeName = KeychainInfo;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            return {
+                keychain: FfiConverterTypeKeychainKind.readFromCursor(c), 
+                descriptor: FfiConverterString.readFromCursor(c)
+            };
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            FfiConverterTypeKeychainKind.writeIntoCursor(value.keychain, c);
+            FfiConverterString.writeIntoCursor(value.descriptor, c);
+        }
+        allocationSize(value: TypeName): number {
+            return FfiConverterTypeKeychainKind.allocationSize(value.keychain) +
+             FfiConverterString.allocationSize(value.descriptor);
+            
+        }
+    };
+    return new FFIConverter();
 })();
 
 export type OutPoint = {
-  txid: string;
-  vout: number;
-};
+    txid: string,
+    vout: number
+}
 
 /**
  * Generated factory for {@link OutPoint} record objects.
  */
 export const OutPoint = (() => {
-  const defaults = () => ({});
-  const create = (() => {
-    return uniffiCreateRecord<OutPoint, ReturnType<typeof defaults>>(defaults);
-  })();
-  return Object.freeze({
-    create,
-    new: create,
-    defaults: () => Object.freeze(defaults()) as Partial<OutPoint>,
-  });
+    const defaults = () => ({
+    });
+    const create = (() => {
+        return uniffiCreateRecord<OutPoint, ReturnType<typeof defaults>>(defaults);
+    })();
+    return Object.freeze({
+        create,
+        new: create,
+        defaults: () => Object.freeze(defaults()) as Partial<OutPoint>,
+    });
 })();
 
 const FfiConverterTypeOutPoint = (() => {
-  type TypeName = OutPoint;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      return {
-        txid: FfiConverterString.readFromCursor(c),
-        vout: FfiConverterUInt32.readFromCursor(c),
-      };
-    }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      FfiConverterString.writeIntoCursor(value.txid, c);
-      FfiConverterUInt32.writeIntoCursor(value.vout, c);
-    }
-    allocationSize(value: TypeName): number {
-      return (
-        FfiConverterString.allocationSize(value.txid) +
-        FfiConverterUInt32.allocationSize(value.vout)
-      );
-    }
-  }
-  return new FFIConverter();
+    type TypeName = OutPoint;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            return {
+                txid: FfiConverterString.readFromCursor(c), 
+                vout: FfiConverterUInt32.readFromCursor(c)
+            };
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            FfiConverterString.writeIntoCursor(value.txid, c);
+            FfiConverterUInt32.writeIntoCursor(value.vout, c);
+        }
+        allocationSize(value: TypeName): number {
+            return FfiConverterString.allocationSize(value.txid) +
+             FfiConverterUInt32.allocationSize(value.vout);
+            
+        }
+    };
+    return new FFIConverter();
 })();
 
 export type LocalOutput = {
-  outpoint: OutPoint;
-  txout: TxOut;
-  keychain: KeychainKind;
-  isSpent: boolean;
-  derivationIndex: number;
-  confirmationBlockTime?: ConfirmationBlockTime;
-};
+    outpoint: OutPoint,
+    txout: TxOut,
+    keychain: KeychainKind,
+    isSpent: boolean,
+    derivationIndex: number,
+    confirmationBlockTime?: ConfirmationBlockTime
+}
 
 /**
  * Generated factory for {@link LocalOutput} record objects.
  */
 export const LocalOutput = (() => {
-  const defaults = () => ({});
-  const create = (() => {
-    return uniffiCreateRecord<LocalOutput, ReturnType<typeof defaults>>(
-      defaults
-    );
-  })();
-  return Object.freeze({
-    create,
-    new: create,
-    defaults: () => Object.freeze(defaults()) as Partial<LocalOutput>,
-  });
+    const defaults = () => ({
+    });
+    const create = (() => {
+        return uniffiCreateRecord<LocalOutput, ReturnType<typeof defaults>>(defaults);
+    })();
+    return Object.freeze({
+        create,
+        new: create,
+        defaults: () => Object.freeze(defaults()) as Partial<LocalOutput>,
+    });
 })();
 
 const FfiConverterTypeLocalOutput = (() => {
-  type TypeName = LocalOutput;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      return {
-        outpoint: FfiConverterTypeOutPoint.readFromCursor(c),
-        txout: FfiConverterTypeTxOut.readFromCursor(c),
-        keychain: FfiConverterTypeKeychainKind.readFromCursor(c),
-        isSpent: FfiConverterBool.readFromCursor(c),
-        derivationIndex: FfiConverterUInt32.readFromCursor(c),
-        confirmationBlockTime:
-          FfiConverterOptionalTypeConfirmationBlockTime.readFromCursor(c),
-      };
-    }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      FfiConverterTypeOutPoint.writeIntoCursor(value.outpoint, c);
-      FfiConverterTypeTxOut.writeIntoCursor(value.txout, c);
-      FfiConverterTypeKeychainKind.writeIntoCursor(value.keychain, c);
-      FfiConverterBool.writeIntoCursor(value.isSpent, c);
-      FfiConverterUInt32.writeIntoCursor(value.derivationIndex, c);
-      FfiConverterOptionalTypeConfirmationBlockTime.writeIntoCursor(
-        value.confirmationBlockTime,
-        c
-      );
-    }
-    allocationSize(value: TypeName): number {
-      return (
-        FfiConverterTypeOutPoint.allocationSize(value.outpoint) +
-        FfiConverterTypeTxOut.allocationSize(value.txout) +
-        FfiConverterTypeKeychainKind.allocationSize(value.keychain) +
-        FfiConverterBool.allocationSize(value.isSpent) +
-        FfiConverterUInt32.allocationSize(value.derivationIndex) +
-        FfiConverterOptionalTypeConfirmationBlockTime.allocationSize(
-          value.confirmationBlockTime
-        )
-      );
-    }
-  }
-  return new FFIConverter();
+    type TypeName = LocalOutput;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            return {
+                outpoint: FfiConverterTypeOutPoint.readFromCursor(c), 
+                txout: FfiConverterTypeTxOut.readFromCursor(c), 
+                keychain: FfiConverterTypeKeychainKind.readFromCursor(c), 
+                isSpent: FfiConverterBool.readFromCursor(c), 
+                derivationIndex: FfiConverterUInt32.readFromCursor(c), 
+                confirmationBlockTime: FfiConverterOptionalTypeConfirmationBlockTime.readFromCursor(c)
+            };
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            FfiConverterTypeOutPoint.writeIntoCursor(value.outpoint, c);
+            FfiConverterTypeTxOut.writeIntoCursor(value.txout, c);
+            FfiConverterTypeKeychainKind.writeIntoCursor(value.keychain, c);
+            FfiConverterBool.writeIntoCursor(value.isSpent, c);
+            FfiConverterUInt32.writeIntoCursor(value.derivationIndex, c);
+            FfiConverterOptionalTypeConfirmationBlockTime.writeIntoCursor(value.confirmationBlockTime, c);
+        }
+        allocationSize(value: TypeName): number {
+            return FfiConverterTypeOutPoint.allocationSize(value.outpoint) +
+             FfiConverterTypeTxOut.allocationSize(value.txout) +
+             FfiConverterTypeKeychainKind.allocationSize(value.keychain) +
+             FfiConverterBool.allocationSize(value.isSpent) +
+             FfiConverterUInt32.allocationSize(value.derivationIndex) +
+             FfiConverterOptionalTypeConfirmationBlockTime.allocationSize(value.confirmationBlockTime);
+            
+        }
+    };
+    return new FFIConverter();
 })();
 
 export type Recipient = {
-  address: string;
-  amountSats: bigint;
-};
+    address: string,
+    amountSats: bigint
+}
 
 /**
  * Generated factory for {@link Recipient} record objects.
  */
 export const Recipient = (() => {
-  const defaults = () => ({});
-  const create = (() => {
-    return uniffiCreateRecord<Recipient, ReturnType<typeof defaults>>(defaults);
-  })();
-  return Object.freeze({
-    create,
-    new: create,
-    defaults: () => Object.freeze(defaults()) as Partial<Recipient>,
-  });
+    const defaults = () => ({
+    });
+    const create = (() => {
+        return uniffiCreateRecord<Recipient, ReturnType<typeof defaults>>(defaults);
+    })();
+    return Object.freeze({
+        create,
+        new: create,
+        defaults: () => Object.freeze(defaults()) as Partial<Recipient>,
+    });
 })();
 
 const FfiConverterTypeRecipient = (() => {
-  type TypeName = Recipient;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      return {
-        address: FfiConverterString.readFromCursor(c),
-        amountSats: FfiConverterUInt64.readFromCursor(c),
-      };
-    }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      FfiConverterString.writeIntoCursor(value.address, c);
-      FfiConverterUInt64.writeIntoCursor(value.amountSats, c);
-    }
-    allocationSize(value: TypeName): number {
-      return (
-        FfiConverterString.allocationSize(value.address) +
-        FfiConverterUInt64.allocationSize(value.amountSats)
-      );
-    }
-  }
-  return new FFIConverter();
+    type TypeName = Recipient;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            return {
+                address: FfiConverterString.readFromCursor(c), 
+                amountSats: FfiConverterUInt64.readFromCursor(c)
+            };
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            FfiConverterString.writeIntoCursor(value.address, c);
+            FfiConverterUInt64.writeIntoCursor(value.amountSats, c);
+        }
+        allocationSize(value: TypeName): number {
+            return FfiConverterString.allocationSize(value.address) +
+             FfiConverterUInt64.allocationSize(value.amountSats);
+            
+        }
+    };
+    return new FFIConverter();
 })();
 
 /**
  * A revealed wallet script and whether a transaction has used it.
  */
 export type RevealedScript = {
-  index: number;
-  scriptHex: string;
-  isUsed: boolean;
-};
+    index: number,
+    scriptHex: string,
+    isUsed: boolean
+}
 
 /**
  * Generated factory for {@link RevealedScript} record objects.
  */
 export const RevealedScript = (() => {
-  const defaults = () => ({});
-  const create = (() => {
-    return uniffiCreateRecord<RevealedScript, ReturnType<typeof defaults>>(
-      defaults
-    );
-  })();
-  return Object.freeze({
-    create,
-    new: create,
-    defaults: () => Object.freeze(defaults()) as Partial<RevealedScript>,
-  });
+    const defaults = () => ({
+    });
+    const create = (() => {
+        return uniffiCreateRecord<RevealedScript, ReturnType<typeof defaults>>(defaults);
+    })();
+    return Object.freeze({
+        create,
+        new: create,
+        defaults: () => Object.freeze(defaults()) as Partial<RevealedScript>,
+    });
 })();
 
 const FfiConverterTypeRevealedScript = (() => {
-  type TypeName = RevealedScript;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      return {
-        index: FfiConverterUInt32.readFromCursor(c),
-        scriptHex: FfiConverterString.readFromCursor(c),
-        isUsed: FfiConverterBool.readFromCursor(c),
-      };
-    }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      FfiConverterUInt32.writeIntoCursor(value.index, c);
-      FfiConverterString.writeIntoCursor(value.scriptHex, c);
-      FfiConverterBool.writeIntoCursor(value.isUsed, c);
-    }
-    allocationSize(value: TypeName): number {
-      return (
-        FfiConverterUInt32.allocationSize(value.index) +
-        FfiConverterString.allocationSize(value.scriptHex) +
-        FfiConverterBool.allocationSize(value.isUsed)
-      );
-    }
-  }
-  return new FFIConverter();
+    type TypeName = RevealedScript;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            return {
+                index: FfiConverterUInt32.readFromCursor(c), 
+                scriptHex: FfiConverterString.readFromCursor(c), 
+                isUsed: FfiConverterBool.readFromCursor(c)
+            };
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            FfiConverterUInt32.writeIntoCursor(value.index, c);
+            FfiConverterString.writeIntoCursor(value.scriptHex, c);
+            FfiConverterBool.writeIntoCursor(value.isUsed, c);
+        }
+        allocationSize(value: TypeName): number {
+            return FfiConverterUInt32.allocationSize(value.index) +
+             FfiConverterString.allocationSize(value.scriptHex) +
+             FfiConverterBool.allocationSize(value.isUsed);
+            
+        }
+    };
+    return new FFIConverter();
 })();
 
 /**
@@ -4728,93 +4457,89 @@ const FfiConverterTypeRevealedScript = (() => {
  * scripts so a sync can only ask the server about the wallet's own scripts.
  */
 export type ScriptPosition = {
-  keychain: KeychainKind;
-  index: number;
-};
+    keychain: KeychainKind,
+    index: number
+}
 
 /**
  * Generated factory for {@link ScriptPosition} record objects.
  */
 export const ScriptPosition = (() => {
-  const defaults = () => ({});
-  const create = (() => {
-    return uniffiCreateRecord<ScriptPosition, ReturnType<typeof defaults>>(
-      defaults
-    );
-  })();
-  return Object.freeze({
-    create,
-    new: create,
-    defaults: () => Object.freeze(defaults()) as Partial<ScriptPosition>,
-  });
+    const defaults = () => ({
+    });
+    const create = (() => {
+        return uniffiCreateRecord<ScriptPosition, ReturnType<typeof defaults>>(defaults);
+    })();
+    return Object.freeze({
+        create,
+        new: create,
+        defaults: () => Object.freeze(defaults()) as Partial<ScriptPosition>,
+    });
 })();
 
 const FfiConverterTypeScriptPosition = (() => {
-  type TypeName = ScriptPosition;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      return {
-        keychain: FfiConverterTypeKeychainKind.readFromCursor(c),
-        index: FfiConverterUInt32.readFromCursor(c),
-      };
-    }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      FfiConverterTypeKeychainKind.writeIntoCursor(value.keychain, c);
-      FfiConverterUInt32.writeIntoCursor(value.index, c);
-    }
-    allocationSize(value: TypeName): number {
-      return (
-        FfiConverterTypeKeychainKind.allocationSize(value.keychain) +
-        FfiConverterUInt32.allocationSize(value.index)
-      );
-    }
-  }
-  return new FFIConverter();
+    type TypeName = ScriptPosition;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            return {
+                keychain: FfiConverterTypeKeychainKind.readFromCursor(c), 
+                index: FfiConverterUInt32.readFromCursor(c)
+            };
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            FfiConverterTypeKeychainKind.writeIntoCursor(value.keychain, c);
+            FfiConverterUInt32.writeIntoCursor(value.index, c);
+        }
+        allocationSize(value: TypeName): number {
+            return FfiConverterTypeKeychainKind.allocationSize(value.keychain) +
+             FfiConverterUInt32.allocationSize(value.index);
+            
+        }
+    };
+    return new FFIConverter();
 })();
 
 export type SentAndReceived = {
-  sent: bigint;
-  received: bigint;
-};
+    sent: bigint,
+    received: bigint
+}
 
 /**
  * Generated factory for {@link SentAndReceived} record objects.
  */
 export const SentAndReceived = (() => {
-  const defaults = () => ({});
-  const create = (() => {
-    return uniffiCreateRecord<SentAndReceived, ReturnType<typeof defaults>>(
-      defaults
-    );
-  })();
-  return Object.freeze({
-    create,
-    new: create,
-    defaults: () => Object.freeze(defaults()) as Partial<SentAndReceived>,
-  });
+    const defaults = () => ({
+    });
+    const create = (() => {
+        return uniffiCreateRecord<SentAndReceived, ReturnType<typeof defaults>>(defaults);
+    })();
+    return Object.freeze({
+        create,
+        new: create,
+        defaults: () => Object.freeze(defaults()) as Partial<SentAndReceived>,
+    });
 })();
 
 const FfiConverterTypeSentAndReceived = (() => {
-  type TypeName = SentAndReceived;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      return {
-        sent: FfiConverterUInt64.readFromCursor(c),
-        received: FfiConverterUInt64.readFromCursor(c),
-      };
-    }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      FfiConverterUInt64.writeIntoCursor(value.sent, c);
-      FfiConverterUInt64.writeIntoCursor(value.received, c);
-    }
-    allocationSize(value: TypeName): number {
-      return (
-        FfiConverterUInt64.allocationSize(value.sent) +
-        FfiConverterUInt64.allocationSize(value.received)
-      );
-    }
-  }
-  return new FFIConverter();
+    type TypeName = SentAndReceived;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            return {
+                sent: FfiConverterUInt64.readFromCursor(c), 
+                received: FfiConverterUInt64.readFromCursor(c)
+            };
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            FfiConverterUInt64.writeIntoCursor(value.sent, c);
+            FfiConverterUInt64.writeIntoCursor(value.received, c);
+        }
+        allocationSize(value: TypeName): number {
+            return FfiConverterUInt64.allocationSize(value.sent) +
+             FfiConverterUInt64.allocationSize(value.received);
+            
+        }
+    };
+    return new FFIConverter();
 })();
 
 /**
@@ -4823,62 +4548,60 @@ const FfiConverterTypeSentAndReceived = (() => {
  * descriptors (the bdk-tx equivalent of a policy path).
  */
 export type SpendAssets = {
-  /**
-   * Descriptor public keys that will sign, e.g. `[fingerprint/path]xpub…/0/*`
-   * or a hex public key. Empty means every key in the wallet's descriptors.
-   */
-  keys: Array<string>;
-  /**
-   * Absolute timelock (`after(n)`, consensus nLockTime) the spend may use.
-   */
-  after?: number;
-  /**
-   * Relative timelock (`older(n)`, consensus nSequence) the spend may use.
-   */
-  older?: number;
-};
+    /**
+     * Descriptor public keys that will sign, e.g. `[fingerprint/path]xpub…/0/*`
+     * or a hex public key. Empty means every key in the wallet's descriptors.
+     */
+    keys: Array<string>,
+    /**
+     * Absolute timelock (`after(n)`, consensus nLockTime) the spend may use.
+     */
+    after?: number,
+    /**
+     * Relative timelock (`older(n)`, consensus nSequence) the spend may use.
+     */
+    older?: number
+}
 
 /**
  * Generated factory for {@link SpendAssets} record objects.
  */
 export const SpendAssets = (() => {
-  const defaults = () => ({});
-  const create = (() => {
-    return uniffiCreateRecord<SpendAssets, ReturnType<typeof defaults>>(
-      defaults
-    );
-  })();
-  return Object.freeze({
-    create,
-    new: create,
-    defaults: () => Object.freeze(defaults()) as Partial<SpendAssets>,
-  });
+    const defaults = () => ({
+    });
+    const create = (() => {
+        return uniffiCreateRecord<SpendAssets, ReturnType<typeof defaults>>(defaults);
+    })();
+    return Object.freeze({
+        create,
+        new: create,
+        defaults: () => Object.freeze(defaults()) as Partial<SpendAssets>,
+    });
 })();
 
 const FfiConverterTypeSpendAssets = (() => {
-  type TypeName = SpendAssets;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      return {
-        keys: FfiConverterSequenceString.readFromCursor(c),
-        after: FfiConverterOptionalUInt32.readFromCursor(c),
-        older: FfiConverterOptionalUInt32.readFromCursor(c),
-      };
-    }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      FfiConverterSequenceString.writeIntoCursor(value.keys, c);
-      FfiConverterOptionalUInt32.writeIntoCursor(value.after, c);
-      FfiConverterOptionalUInt32.writeIntoCursor(value.older, c);
-    }
-    allocationSize(value: TypeName): number {
-      return (
-        FfiConverterSequenceString.allocationSize(value.keys) +
-        FfiConverterOptionalUInt32.allocationSize(value.after) +
-        FfiConverterOptionalUInt32.allocationSize(value.older)
-      );
-    }
-  }
-  return new FFIConverter();
+    type TypeName = SpendAssets;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            return {
+                keys: FfiConverterSequenceString.readFromCursor(c), 
+                after: FfiConverterOptionalUInt32.readFromCursor(c), 
+                older: FfiConverterOptionalUInt32.readFromCursor(c)
+            };
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            FfiConverterSequenceString.writeIntoCursor(value.keys, c);
+            FfiConverterOptionalUInt32.writeIntoCursor(value.after, c);
+            FfiConverterOptionalUInt32.writeIntoCursor(value.older, c);
+        }
+        allocationSize(value: TypeName): number {
+            return FfiConverterSequenceString.allocationSize(value.keys) +
+             FfiConverterOptionalUInt32.allocationSize(value.after) +
+             FfiConverterOptionalUInt32.allocationSize(value.older);
+            
+        }
+    };
+    return new FFIConverter();
 })();
 
 /**
@@ -4887,1449 +4610,1309 @@ const FfiConverterTypeSpendAssets = (() => {
  * confirmed or left the mempool).
  */
 export type SyncScriptsRequest = {
-  scripts: Array<ScriptPosition>;
-  outpoints: Array<OutPoint>;
-  txids: Array<string>;
-};
+    scripts: Array<ScriptPosition>,
+    outpoints: Array<OutPoint>,
+    txids: Array<string>
+}
 
 /**
  * Generated factory for {@link SyncScriptsRequest} record objects.
  */
 export const SyncScriptsRequest = (() => {
-  const defaults = () => ({});
-  const create = (() => {
-    return uniffiCreateRecord<SyncScriptsRequest, ReturnType<typeof defaults>>(
-      defaults
-    );
-  })();
-  return Object.freeze({
-    create,
-    new: create,
-    defaults: () => Object.freeze(defaults()) as Partial<SyncScriptsRequest>,
-  });
+    const defaults = () => ({
+    });
+    const create = (() => {
+        return uniffiCreateRecord<SyncScriptsRequest, ReturnType<typeof defaults>>(defaults);
+    })();
+    return Object.freeze({
+        create,
+        new: create,
+        defaults: () => Object.freeze(defaults()) as Partial<SyncScriptsRequest>,
+    });
 })();
 
 const FfiConverterTypeSyncScriptsRequest = (() => {
-  type TypeName = SyncScriptsRequest;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      return {
-        scripts: FfiConverterSequenceTypeScriptPosition.readFromCursor(c),
-        outpoints: FfiConverterSequenceTypeOutPoint.readFromCursor(c),
-        txids: FfiConverterSequenceString.readFromCursor(c),
-      };
-    }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      FfiConverterSequenceTypeScriptPosition.writeIntoCursor(value.scripts, c);
-      FfiConverterSequenceTypeOutPoint.writeIntoCursor(value.outpoints, c);
-      FfiConverterSequenceString.writeIntoCursor(value.txids, c);
-    }
-    allocationSize(value: TypeName): number {
-      return (
-        FfiConverterSequenceTypeScriptPosition.allocationSize(value.scripts) +
-        FfiConverterSequenceTypeOutPoint.allocationSize(value.outpoints) +
-        FfiConverterSequenceString.allocationSize(value.txids)
-      );
-    }
-  }
-  return new FFIConverter();
+    type TypeName = SyncScriptsRequest;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            return {
+                scripts: FfiConverterSequenceTypeScriptPosition.readFromCursor(c), 
+                outpoints: FfiConverterSequenceTypeOutPoint.readFromCursor(c), 
+                txids: FfiConverterSequenceString.readFromCursor(c)
+            };
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            FfiConverterSequenceTypeScriptPosition.writeIntoCursor(value.scripts, c);
+            FfiConverterSequenceTypeOutPoint.writeIntoCursor(value.outpoints, c);
+            FfiConverterSequenceString.writeIntoCursor(value.txids, c);
+        }
+        allocationSize(value: TypeName): number {
+            return FfiConverterSequenceTypeScriptPosition.allocationSize(value.scripts) +
+             FfiConverterSequenceTypeOutPoint.allocationSize(value.outpoints) +
+             FfiConverterSequenceString.allocationSize(value.txids);
+            
+        }
+    };
+    return new FFIConverter();
 })();
 
 export type TxInput = {
-  previousTxid: string;
-  previousVout: number;
-  sequence: number;
-  scriptSigHex: string;
-  witness: Array<string>;
-};
+    previousTxid: string,
+    previousVout: number,
+    sequence: number,
+    scriptSigHex: string,
+    witness: Array<string>
+}
 
 /**
  * Generated factory for {@link TxInput} record objects.
  */
 export const TxInput = (() => {
-  const defaults = () => ({});
-  const create = (() => {
-    return uniffiCreateRecord<TxInput, ReturnType<typeof defaults>>(defaults);
-  })();
-  return Object.freeze({
-    create,
-    new: create,
-    defaults: () => Object.freeze(defaults()) as Partial<TxInput>,
-  });
+    const defaults = () => ({
+    });
+    const create = (() => {
+        return uniffiCreateRecord<TxInput, ReturnType<typeof defaults>>(defaults);
+    })();
+    return Object.freeze({
+        create,
+        new: create,
+        defaults: () => Object.freeze(defaults()) as Partial<TxInput>,
+    });
 })();
 
 const FfiConverterTypeTxInput = (() => {
-  type TypeName = TxInput;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      return {
-        previousTxid: FfiConverterString.readFromCursor(c),
-        previousVout: FfiConverterUInt32.readFromCursor(c),
-        sequence: FfiConverterUInt32.readFromCursor(c),
-        scriptSigHex: FfiConverterString.readFromCursor(c),
-        witness: FfiConverterSequenceString.readFromCursor(c),
-      };
-    }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      FfiConverterString.writeIntoCursor(value.previousTxid, c);
-      FfiConverterUInt32.writeIntoCursor(value.previousVout, c);
-      FfiConverterUInt32.writeIntoCursor(value.sequence, c);
-      FfiConverterString.writeIntoCursor(value.scriptSigHex, c);
-      FfiConverterSequenceString.writeIntoCursor(value.witness, c);
-    }
-    allocationSize(value: TypeName): number {
-      return (
-        FfiConverterString.allocationSize(value.previousTxid) +
-        FfiConverterUInt32.allocationSize(value.previousVout) +
-        FfiConverterUInt32.allocationSize(value.sequence) +
-        FfiConverterString.allocationSize(value.scriptSigHex) +
-        FfiConverterSequenceString.allocationSize(value.witness)
-      );
-    }
-  }
-  return new FFIConverter();
+    type TypeName = TxInput;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            return {
+                previousTxid: FfiConverterString.readFromCursor(c), 
+                previousVout: FfiConverterUInt32.readFromCursor(c), 
+                sequence: FfiConverterUInt32.readFromCursor(c), 
+                scriptSigHex: FfiConverterString.readFromCursor(c), 
+                witness: FfiConverterSequenceString.readFromCursor(c)
+            };
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            FfiConverterString.writeIntoCursor(value.previousTxid, c);
+            FfiConverterUInt32.writeIntoCursor(value.previousVout, c);
+            FfiConverterUInt32.writeIntoCursor(value.sequence, c);
+            FfiConverterString.writeIntoCursor(value.scriptSigHex, c);
+            FfiConverterSequenceString.writeIntoCursor(value.witness, c);
+        }
+        allocationSize(value: TypeName): number {
+            return FfiConverterString.allocationSize(value.previousTxid) +
+             FfiConverterUInt32.allocationSize(value.previousVout) +
+             FfiConverterUInt32.allocationSize(value.sequence) +
+             FfiConverterString.allocationSize(value.scriptSigHex) +
+             FfiConverterSequenceString.allocationSize(value.witness);
+            
+        }
+    };
+    return new FFIConverter();
 })();
 
 export type TxOutput = {
-  value: bigint;
-  scriptPubkeyHex: string;
-  address?: string;
-};
+    value: bigint,
+    scriptPubkeyHex: string,
+    address?: string
+}
 
 /**
  * Generated factory for {@link TxOutput} record objects.
  */
 export const TxOutput = (() => {
-  const defaults = () => ({});
-  const create = (() => {
-    return uniffiCreateRecord<TxOutput, ReturnType<typeof defaults>>(defaults);
-  })();
-  return Object.freeze({
-    create,
-    new: create,
-    defaults: () => Object.freeze(defaults()) as Partial<TxOutput>,
-  });
+    const defaults = () => ({
+    });
+    const create = (() => {
+        return uniffiCreateRecord<TxOutput, ReturnType<typeof defaults>>(defaults);
+    })();
+    return Object.freeze({
+        create,
+        new: create,
+        defaults: () => Object.freeze(defaults()) as Partial<TxOutput>,
+    });
 })();
 
 const FfiConverterTypeTxOutput = (() => {
-  type TypeName = TxOutput;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      return {
-        value: FfiConverterUInt64.readFromCursor(c),
-        scriptPubkeyHex: FfiConverterString.readFromCursor(c),
-        address: FfiConverterOptionalString.readFromCursor(c),
-      };
-    }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      FfiConverterUInt64.writeIntoCursor(value.value, c);
-      FfiConverterString.writeIntoCursor(value.scriptPubkeyHex, c);
-      FfiConverterOptionalString.writeIntoCursor(value.address, c);
-    }
-    allocationSize(value: TypeName): number {
-      return (
-        FfiConverterUInt64.allocationSize(value.value) +
-        FfiConverterString.allocationSize(value.scriptPubkeyHex) +
-        FfiConverterOptionalString.allocationSize(value.address)
-      );
-    }
-  }
-  return new FFIConverter();
+    type TypeName = TxOutput;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            return {
+                value: FfiConverterUInt64.readFromCursor(c), 
+                scriptPubkeyHex: FfiConverterString.readFromCursor(c), 
+                address: FfiConverterOptionalString.readFromCursor(c)
+            };
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            FfiConverterUInt64.writeIntoCursor(value.value, c);
+            FfiConverterString.writeIntoCursor(value.scriptPubkeyHex, c);
+            FfiConverterOptionalString.writeIntoCursor(value.address, c);
+        }
+        allocationSize(value: TypeName): number {
+            return FfiConverterUInt64.allocationSize(value.value) +
+             FfiConverterString.allocationSize(value.scriptPubkeyHex) +
+             FfiConverterOptionalString.allocationSize(value.address);
+            
+        }
+    };
+    return new FFIConverter();
 })();
 
 export type TxDetails = {
-  txid: string;
-  sent: bigint;
-  received: bigint;
-  fee?: bigint;
-  feeRate?: number;
-  balanceDelta: bigint;
-  confirmationBlockTime?: ConfirmationBlockTime;
-  version: number;
-  locktime: number;
-  inputs: Array<TxInput>;
-  outputs: Array<TxOutput>;
-};
+    txid: string,
+    sent: bigint,
+    received: bigint,
+    fee?: bigint,
+    feeRate?: number,
+    balanceDelta: bigint,
+    confirmationBlockTime?: ConfirmationBlockTime,
+    version: number,
+    locktime: number,
+    inputs: Array<TxInput>,
+    outputs: Array<TxOutput>
+}
 
 /**
  * Generated factory for {@link TxDetails} record objects.
  */
 export const TxDetails = (() => {
-  const defaults = () => ({});
-  const create = (() => {
-    return uniffiCreateRecord<TxDetails, ReturnType<typeof defaults>>(defaults);
-  })();
-  return Object.freeze({
-    create,
-    new: create,
-    defaults: () => Object.freeze(defaults()) as Partial<TxDetails>,
-  });
+    const defaults = () => ({
+    });
+    const create = (() => {
+        return uniffiCreateRecord<TxDetails, ReturnType<typeof defaults>>(defaults);
+    })();
+    return Object.freeze({
+        create,
+        new: create,
+        defaults: () => Object.freeze(defaults()) as Partial<TxDetails>,
+    });
 })();
 
 const FfiConverterTypeTxDetails = (() => {
-  type TypeName = TxDetails;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      return {
-        txid: FfiConverterString.readFromCursor(c),
-        sent: FfiConverterUInt64.readFromCursor(c),
-        received: FfiConverterUInt64.readFromCursor(c),
-        fee: FfiConverterOptionalUInt64.readFromCursor(c),
-        feeRate: FfiConverterOptionalFloat64.readFromCursor(c),
-        balanceDelta: FfiConverterInt64.readFromCursor(c),
-        confirmationBlockTime:
-          FfiConverterOptionalTypeConfirmationBlockTime.readFromCursor(c),
-        version: FfiConverterInt32.readFromCursor(c),
-        locktime: FfiConverterUInt32.readFromCursor(c),
-        inputs: FfiConverterSequenceTypeTxInput.readFromCursor(c),
-        outputs: FfiConverterSequenceTypeTxOutput.readFromCursor(c),
-      };
-    }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      FfiConverterString.writeIntoCursor(value.txid, c);
-      FfiConverterUInt64.writeIntoCursor(value.sent, c);
-      FfiConverterUInt64.writeIntoCursor(value.received, c);
-      FfiConverterOptionalUInt64.writeIntoCursor(value.fee, c);
-      FfiConverterOptionalFloat64.writeIntoCursor(value.feeRate, c);
-      FfiConverterInt64.writeIntoCursor(value.balanceDelta, c);
-      FfiConverterOptionalTypeConfirmationBlockTime.writeIntoCursor(
-        value.confirmationBlockTime,
-        c
-      );
-      FfiConverterInt32.writeIntoCursor(value.version, c);
-      FfiConverterUInt32.writeIntoCursor(value.locktime, c);
-      FfiConverterSequenceTypeTxInput.writeIntoCursor(value.inputs, c);
-      FfiConverterSequenceTypeTxOutput.writeIntoCursor(value.outputs, c);
-    }
-    allocationSize(value: TypeName): number {
-      return (
-        FfiConverterString.allocationSize(value.txid) +
-        FfiConverterUInt64.allocationSize(value.sent) +
-        FfiConverterUInt64.allocationSize(value.received) +
-        FfiConverterOptionalUInt64.allocationSize(value.fee) +
-        FfiConverterOptionalFloat64.allocationSize(value.feeRate) +
-        FfiConverterInt64.allocationSize(value.balanceDelta) +
-        FfiConverterOptionalTypeConfirmationBlockTime.allocationSize(
-          value.confirmationBlockTime
-        ) +
-        FfiConverterInt32.allocationSize(value.version) +
-        FfiConverterUInt32.allocationSize(value.locktime) +
-        FfiConverterSequenceTypeTxInput.allocationSize(value.inputs) +
-        FfiConverterSequenceTypeTxOutput.allocationSize(value.outputs)
-      );
-    }
-  }
-  return new FFIConverter();
+    type TypeName = TxDetails;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            return {
+                txid: FfiConverterString.readFromCursor(c), 
+                sent: FfiConverterUInt64.readFromCursor(c), 
+                received: FfiConverterUInt64.readFromCursor(c), 
+                fee: FfiConverterOptionalUInt64.readFromCursor(c), 
+                feeRate: FfiConverterOptionalFloat64.readFromCursor(c), 
+                balanceDelta: FfiConverterInt64.readFromCursor(c), 
+                confirmationBlockTime: FfiConverterOptionalTypeConfirmationBlockTime.readFromCursor(c), 
+                version: FfiConverterInt32.readFromCursor(c), 
+                locktime: FfiConverterUInt32.readFromCursor(c), 
+                inputs: FfiConverterSequenceTypeTxInput.readFromCursor(c), 
+                outputs: FfiConverterSequenceTypeTxOutput.readFromCursor(c)
+            };
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            FfiConverterString.writeIntoCursor(value.txid, c);
+            FfiConverterUInt64.writeIntoCursor(value.sent, c);
+            FfiConverterUInt64.writeIntoCursor(value.received, c);
+            FfiConverterOptionalUInt64.writeIntoCursor(value.fee, c);
+            FfiConverterOptionalFloat64.writeIntoCursor(value.feeRate, c);
+            FfiConverterInt64.writeIntoCursor(value.balanceDelta, c);
+            FfiConverterOptionalTypeConfirmationBlockTime.writeIntoCursor(value.confirmationBlockTime, c);
+            FfiConverterInt32.writeIntoCursor(value.version, c);
+            FfiConverterUInt32.writeIntoCursor(value.locktime, c);
+            FfiConverterSequenceTypeTxInput.writeIntoCursor(value.inputs, c);
+            FfiConverterSequenceTypeTxOutput.writeIntoCursor(value.outputs, c);
+        }
+        allocationSize(value: TypeName): number {
+            return FfiConverterString.allocationSize(value.txid) +
+             FfiConverterUInt64.allocationSize(value.sent) +
+             FfiConverterUInt64.allocationSize(value.received) +
+             FfiConverterOptionalUInt64.allocationSize(value.fee) +
+             FfiConverterOptionalFloat64.allocationSize(value.feeRate) +
+             FfiConverterInt64.allocationSize(value.balanceDelta) +
+             FfiConverterOptionalTypeConfirmationBlockTime.allocationSize(value.confirmationBlockTime) +
+             FfiConverterInt32.allocationSize(value.version) +
+             FfiConverterUInt32.allocationSize(value.locktime) +
+             FfiConverterSequenceTypeTxInput.allocationSize(value.inputs) +
+             FfiConverterSequenceTypeTxOutput.allocationSize(value.outputs);
+            
+        }
+    };
+    return new FFIConverter();
 })();
 
 export enum ChangeSpendPolicy {
-  ChangeAllowed,
-  OnlyChange,
-  ChangeForbidden,
+    ChangeAllowed,
+    OnlyChange,
+    ChangeForbidden
 }
 
 const FfiConverterTypeChangeSpendPolicy = (() => {
-  type TypeName = ChangeSpendPolicy;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      switch (c.readI32()) {
-        case 1:
-          return ChangeSpendPolicy.ChangeAllowed;
-        case 2:
-          return ChangeSpendPolicy.OnlyChange;
-        case 3:
-          return ChangeSpendPolicy.ChangeForbidden;
-        default:
-          throw new UniffiInternalError.UnexpectedEnumCase();
-      }
+    type TypeName = ChangeSpendPolicy;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            switch (c.readI32()) {
+                case 1: return ChangeSpendPolicy.ChangeAllowed;
+                case 2: return ChangeSpendPolicy.OnlyChange;
+                case 3: return ChangeSpendPolicy.ChangeForbidden;
+                default: throw new UniffiInternalError.UnexpectedEnumCase();
+            }
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            switch (value) {
+                case ChangeSpendPolicy.ChangeAllowed: return c.writeI32(1);
+                case ChangeSpendPolicy.OnlyChange: return c.writeI32(2);
+                case ChangeSpendPolicy.ChangeForbidden: return c.writeI32(3);
+            }
+        }
+        allocationSize(value: TypeName): number {
+            return 4;
+        }
     }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      switch (value) {
-        case ChangeSpendPolicy.ChangeAllowed:
-          return c.writeI32(1);
-        case ChangeSpendPolicy.OnlyChange:
-          return c.writeI32(2);
-        case ChangeSpendPolicy.ChangeForbidden:
-          return c.writeI32(3);
-      }
-    }
-    allocationSize(value: TypeName): number {
-      return 4;
-    }
-  }
-  return new FFIConverter();
+    return new FFIConverter();
 })();
 
 export enum DescriptorTemplate {
-  Bip44,
-  Bip49,
-  Bip84,
-  Bip86,
+    Bip44,
+    Bip49,
+    Bip84,
+    Bip86
 }
 
 const FfiConverterTypeDescriptorTemplate = (() => {
-  type TypeName = DescriptorTemplate;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      switch (c.readI32()) {
-        case 1:
-          return DescriptorTemplate.Bip44;
-        case 2:
-          return DescriptorTemplate.Bip49;
-        case 3:
-          return DescriptorTemplate.Bip84;
-        case 4:
-          return DescriptorTemplate.Bip86;
-        default:
-          throw new UniffiInternalError.UnexpectedEnumCase();
-      }
+    type TypeName = DescriptorTemplate;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            switch (c.readI32()) {
+                case 1: return DescriptorTemplate.Bip44;
+                case 2: return DescriptorTemplate.Bip49;
+                case 3: return DescriptorTemplate.Bip84;
+                case 4: return DescriptorTemplate.Bip86;
+                default: throw new UniffiInternalError.UnexpectedEnumCase();
+            }
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            switch (value) {
+                case DescriptorTemplate.Bip44: return c.writeI32(1);
+                case DescriptorTemplate.Bip49: return c.writeI32(2);
+                case DescriptorTemplate.Bip84: return c.writeI32(3);
+                case DescriptorTemplate.Bip86: return c.writeI32(4);
+            }
+        }
+        allocationSize(value: TypeName): number {
+            return 4;
+        }
     }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      switch (value) {
-        case DescriptorTemplate.Bip44:
-          return c.writeI32(1);
-        case DescriptorTemplate.Bip49:
-          return c.writeI32(2);
-        case DescriptorTemplate.Bip84:
-          return c.writeI32(3);
-        case DescriptorTemplate.Bip86:
-          return c.writeI32(4);
-      }
-    }
-    allocationSize(value: TypeName): number {
-      return 4;
-    }
-  }
-  return new FFIConverter();
+    return new FFIConverter();
 })();
+
 
 // Enum: KyotoRecoveryStart
 export enum KyotoRecoveryStart_Tags {
-  Genesis = "Genesis",
-  SegwitActivation = "SegwitActivation",
-  TaprootActivation = "TaprootActivation",
-  FromBlock = "FromBlock",
+    Genesis = "Genesis",
+    SegwitActivation = "SegwitActivation",
+    TaprootActivation = "TaprootActivation",
+    FromBlock = "FromBlock"
 }
 /**
  * Where a Kyoto recovery scan should begin in the chain.
  */
 export const KyotoRecoveryStart = (() => {
-  type Genesis__interface = {
-    tag: KyotoRecoveryStart_Tags.Genesis;
-  };
-  /**
-   * From the network's genesis block. Works on any network but is slow on mainnet.
-   */
-  class Genesis_ extends UniffiEnum implements Genesis__interface {
+
+    type Genesis__interface = {
+        tag: KyotoRecoveryStart_Tags.Genesis
+    };
     /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
+     * From the network's genesis block. Works on any network but is slow on mainnet.
      */
-    readonly [uniffiTypeNameSymbol] = "KyotoRecoveryStart";
-    readonly tag = KyotoRecoveryStart_Tags.Genesis;
-    constructor() {
-      super("KyotoRecoveryStart", "Genesis");
+    class Genesis_ extends UniffiEnum implements Genesis__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "KyotoRecoveryStart";
+        readonly tag = KyotoRecoveryStart_Tags.Genesis;
+        constructor() {
+            super("KyotoRecoveryStart", "Genesis");
+        }
+
+        static new(): Genesis_ {
+            return new Genesis_();
+        }
+
+        static instanceOf(obj: any): obj is Genesis_ {
+            return obj.tag === KyotoRecoveryStart_Tags.Genesis;
+        }
+
     }
 
-    static new(): Genesis_ {
-      return new Genesis_();
-    }
-
-    static instanceOf(obj: any): obj is Genesis_ {
-      return obj.tag === KyotoRecoveryStart_Tags.Genesis;
-    }
-  }
-
-  type SegwitActivation__interface = {
-    tag: KyotoRecoveryStart_Tags.SegwitActivation;
-  };
-  /**
-   * One block before segwit activation (height 481,823). **Mainnet only.**
-   */
-  class SegwitActivation_
-    extends UniffiEnum
-    implements SegwitActivation__interface
-  {
+    type SegwitActivation__interface = {
+        tag: KyotoRecoveryStart_Tags.SegwitActivation
+    };
     /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
+     * One block before segwit activation (height 481,823). **Mainnet only.**
      */
-    readonly [uniffiTypeNameSymbol] = "KyotoRecoveryStart";
-    readonly tag = KyotoRecoveryStart_Tags.SegwitActivation;
-    constructor() {
-      super("KyotoRecoveryStart", "SegwitActivation");
+    class SegwitActivation_ extends UniffiEnum implements SegwitActivation__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "KyotoRecoveryStart";
+        readonly tag = KyotoRecoveryStart_Tags.SegwitActivation;
+        constructor() {
+            super("KyotoRecoveryStart", "SegwitActivation");
+        }
+
+        static new(): SegwitActivation_ {
+            return new SegwitActivation_();
+        }
+
+        static instanceOf(obj: any): obj is SegwitActivation_ {
+            return obj.tag === KyotoRecoveryStart_Tags.SegwitActivation;
+        }
+
     }
 
-    static new(): SegwitActivation_ {
-      return new SegwitActivation_();
-    }
-
-    static instanceOf(obj: any): obj is SegwitActivation_ {
-      return obj.tag === KyotoRecoveryStart_Tags.SegwitActivation;
-    }
-  }
-
-  type TaprootActivation__interface = {
-    tag: KyotoRecoveryStart_Tags.TaprootActivation;
-  };
-  /**
-   * One block before taproot activation (height 709,631). **Mainnet only.**
-   */
-  class TaprootActivation_
-    extends UniffiEnum
-    implements TaprootActivation__interface
-  {
+    type TaprootActivation__interface = {
+        tag: KyotoRecoveryStart_Tags.TaprootActivation
+    };
     /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
+     * One block before taproot activation (height 709,631). **Mainnet only.**
      */
-    readonly [uniffiTypeNameSymbol] = "KyotoRecoveryStart";
-    readonly tag = KyotoRecoveryStart_Tags.TaprootActivation;
-    constructor() {
-      super("KyotoRecoveryStart", "TaprootActivation");
+    class TaprootActivation_ extends UniffiEnum implements TaprootActivation__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "KyotoRecoveryStart";
+        readonly tag = KyotoRecoveryStart_Tags.TaprootActivation;
+        constructor() {
+            super("KyotoRecoveryStart", "TaprootActivation");
+        }
+
+        static new(): TaprootActivation_ {
+            return new TaprootActivation_();
+        }
+
+        static instanceOf(obj: any): obj is TaprootActivation_ {
+            return obj.tag === KyotoRecoveryStart_Tags.TaprootActivation;
+        }
+
     }
 
-    static new(): TaprootActivation_ {
-      return new TaprootActivation_();
-    }
-
-    static instanceOf(obj: any): obj is TaprootActivation_ {
-      return obj.tag === KyotoRecoveryStart_Tags.TaprootActivation;
-    }
-  }
-
-  type FromBlock__interface = {
-    tag: KyotoRecoveryStart_Tags.FromBlock;
-    inner: Readonly<{ height: number; blockHash: string }>;
-  };
-  /**
-   * From an explicit, trusted block height + hash. Works on any network.
-   */
-  class FromBlock_ extends UniffiEnum implements FromBlock__interface {
+    type FromBlock__interface = {
+        tag: KyotoRecoveryStart_Tags.FromBlock;
+        inner: 
+Readonly<{height: number; blockHash: string}>
+    };
     /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
+     * From an explicit, trusted block height + hash. Works on any network.
      */
-    readonly [uniffiTypeNameSymbol] = "KyotoRecoveryStart";
-    readonly tag = KyotoRecoveryStart_Tags.FromBlock;
-    readonly inner: Readonly<{ height: number; blockHash: string }>;
-    constructor(inner: { height: number; blockHash: string }) {
-      super("KyotoRecoveryStart", "FromBlock");
+    class FromBlock_ extends UniffiEnum implements FromBlock__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "KyotoRecoveryStart";
+        readonly tag = KyotoRecoveryStart_Tags.FromBlock;
+        readonly inner: 
+Readonly<{height: number; blockHash: string}>;
+        constructor(
+inner: {height: number; blockHash: string }) {
+            super("KyotoRecoveryStart", "FromBlock");
 
-      this.inner = Object.freeze(inner);
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {height: number; blockHash: string }): FromBlock_ {
+            return new FromBlock_(inner);
+        }
+
+        static instanceOf(obj: any): obj is FromBlock_ {
+            return obj.tag === KyotoRecoveryStart_Tags.FromBlock;
+        }
+
     }
-    static new(inner: { height: number; blockHash: string }): FromBlock_ {
-      return new FromBlock_(inner);
+
+    function instanceOf(obj: any): obj is KyotoRecoveryStart {
+        return obj[uniffiTypeNameSymbol] === "KyotoRecoveryStart";
     }
 
-    static instanceOf(obj: any): obj is FromBlock_ {
-      return obj.tag === KyotoRecoveryStart_Tags.FromBlock;
-    }
-  }
+    return Object.freeze({
+        instanceOf,
+  Genesis: Genesis_, 
+  SegwitActivation: SegwitActivation_, 
+  TaprootActivation: TaprootActivation_, 
+  FromBlock: FromBlock_
+    });
 
-  function instanceOf(obj: any): obj is KyotoRecoveryStart {
-    return obj[uniffiTypeNameSymbol] === "KyotoRecoveryStart";
-  }
-
-  return Object.freeze({
-    instanceOf,
-    Genesis: Genesis_,
-    SegwitActivation: SegwitActivation_,
-    TaprootActivation: TaprootActivation_,
-    FromBlock: FromBlock_,
-  });
 })();
 /**
  * Where a Kyoto recovery scan should begin in the chain.
  */
 export type KyotoRecoveryStart = InstanceType<
-  (typeof KyotoRecoveryStart)[
-    "Genesis" | "SegwitActivation" | "TaprootActivation" | "FromBlock"]
+    typeof KyotoRecoveryStart['Genesis' | 'SegwitActivation' | 'TaprootActivation' | 'FromBlock']
 >;
 
 // FfiConverter for enum KyotoRecoveryStart
 const FfiConverterTypeKyotoRecoveryStart = (() => {
-  type TypeName = KyotoRecoveryStart;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      switch (c.readI32()) {
-        case 1:
-          return new KyotoRecoveryStart.Genesis();
-        case 2:
-          return new KyotoRecoveryStart.SegwitActivation();
-        case 3:
-          return new KyotoRecoveryStart.TaprootActivation();
-        case 4:
-          return new KyotoRecoveryStart.FromBlock({
-            height: FfiConverterUInt32.readFromCursor(c),
-            blockHash: FfiConverterString.readFromCursor(c),
-          });
-        default:
-          throw new UniffiInternalError.UnexpectedEnumCase();
-      }
+    type TypeName = KyotoRecoveryStart;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            switch (c.readI32()) {
+                case 1: return new KyotoRecoveryStart.Genesis();
+                case 2: return new KyotoRecoveryStart.SegwitActivation();
+                case 3: return new KyotoRecoveryStart.TaprootActivation();
+                case 4: return new KyotoRecoveryStart.FromBlock({height: FfiConverterUInt32.readFromCursor(c), blockHash: FfiConverterString.readFromCursor(c) });
+                default: throw new UniffiInternalError.UnexpectedEnumCase();
+            }
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            switch (value.tag) {
+                case KyotoRecoveryStart_Tags.Genesis: {
+                    c.writeI32(1);
+                    return;
+                }
+                case KyotoRecoveryStart_Tags.SegwitActivation: {
+                    c.writeI32(2);
+                    return;
+                }
+                case KyotoRecoveryStart_Tags.TaprootActivation: {
+                    c.writeI32(3);
+                    return;
+                }
+                case KyotoRecoveryStart_Tags.FromBlock: {
+                    c.writeI32(4);
+                    const inner = value.inner;
+                    FfiConverterUInt32.writeIntoCursor(inner.height, c);
+                    FfiConverterString.writeIntoCursor(inner.blockHash, c);
+                    return;
+                }
+                default:
+                    // Throwing from here means that KyotoRecoveryStart_Tags hasn't matched an ordinal.
+                    throw new UniffiInternalError.UnexpectedEnumCase();
+            }
+        }
+        allocationSize(value: TypeName): number {
+            switch (value.tag) {
+                case KyotoRecoveryStart_Tags.Genesis: {
+                    return 4;
+                }
+                case KyotoRecoveryStart_Tags.SegwitActivation: {
+                    return 4;
+                }
+                case KyotoRecoveryStart_Tags.TaprootActivation: {
+                    return 4;
+                }
+                case KyotoRecoveryStart_Tags.FromBlock: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterUInt32.allocationSize(inner.height);
+                    size += FfiConverterString.allocationSize(inner.blockHash);
+                    return size;
+                }
+                default: throw new UniffiInternalError.UnexpectedEnumCase();
+            }
+        }
     }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      switch (value.tag) {
-        case KyotoRecoveryStart_Tags.Genesis: {
-          c.writeI32(1);
-          return;
-        }
-        case KyotoRecoveryStart_Tags.SegwitActivation: {
-          c.writeI32(2);
-          return;
-        }
-        case KyotoRecoveryStart_Tags.TaprootActivation: {
-          c.writeI32(3);
-          return;
-        }
-        case KyotoRecoveryStart_Tags.FromBlock: {
-          c.writeI32(4);
-          const inner = value.inner;
-          FfiConverterUInt32.writeIntoCursor(inner.height, c);
-          FfiConverterString.writeIntoCursor(inner.blockHash, c);
-          return;
-        }
-        default:
-          // Throwing from here means that KyotoRecoveryStart_Tags hasn't matched an ordinal.
-          throw new UniffiInternalError.UnexpectedEnumCase();
-      }
-    }
-    allocationSize(value: TypeName): number {
-      switch (value.tag) {
-        case KyotoRecoveryStart_Tags.Genesis: {
-          return 4;
-        }
-        case KyotoRecoveryStart_Tags.SegwitActivation: {
-          return 4;
-        }
-        case KyotoRecoveryStart_Tags.TaprootActivation: {
-          return 4;
-        }
-        case KyotoRecoveryStart_Tags.FromBlock: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterUInt32.allocationSize(inner.height);
-          size += FfiConverterString.allocationSize(inner.blockHash);
-          return size;
-        }
-        default:
-          throw new UniffiInternalError.UnexpectedEnumCase();
-      }
-    }
-  }
-  return new FFIConverter();
+    return new FFIConverter();
 })();
+
 
 // Enum: KyotoScanType
 export enum KyotoScanType_Tags {
-  Sync = "Sync",
-  Recovery = "Recovery",
-  NewWallet = "NewWallet",
+    Sync = "Sync",
+    Recovery = "Recovery",
+    NewWallet = "NewWallet"
 }
 /**
  * How the Kyoto (BIP157/158) light client should scan filters on start-up.
  */
 export const KyotoScanType = (() => {
-  type Sync__interface = {
-    tag: KyotoScanType_Tags.Sync;
-  };
-  /**
-   * Continue from the wallet's last known checkpoint. Use for an already-synced wallet.
-   */
-  class Sync_ extends UniffiEnum implements Sync__interface {
+
+    type Sync__interface = {
+        tag: KyotoScanType_Tags.Sync
+    };
     /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
+     * Continue from the wallet's last known checkpoint. Use for an already-synced wallet.
      */
-    readonly [uniffiTypeNameSymbol] = "KyotoScanType";
-    readonly tag = KyotoScanType_Tags.Sync;
-    constructor() {
-      super("KyotoScanType", "Sync");
+    class Sync_ extends UniffiEnum implements Sync__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "KyotoScanType";
+        readonly tag = KyotoScanType_Tags.Sync;
+        constructor() {
+            super("KyotoScanType", "Sync");
+        }
+
+        static new(): Sync_ {
+            return new Sync_();
+        }
+
+        static instanceOf(obj: any): obj is Sync_ {
+            return obj.tag === KyotoScanType_Tags.Sync;
+        }
+
     }
 
-    static new(): Sync_ {
-      return new Sync_();
-    }
-
-    static instanceOf(obj: any): obj is Sync_ {
-      return obj.tag === KyotoScanType_Tags.Sync;
-    }
-  }
-
-  type Recovery__interface = {
-    tag: KyotoScanType_Tags.Recovery;
-    inner: Readonly<{ usedScriptIndex: number; start: KyotoRecoveryStart }>;
-  };
-  /**
-   * Rescan the chain to recover history. Use the first time a wallet is restored.
-   */
-  class Recovery_ extends UniffiEnum implements Recovery__interface {
+    type Recovery__interface = {
+        tag: KyotoScanType_Tags.Recovery;
+        inner: 
+Readonly<{usedScriptIndex: number; start: KyotoRecoveryStart}>
+    };
     /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
+     * Rescan the chain to recover history. Use the first time a wallet is restored.
      */
-    readonly [uniffiTypeNameSymbol] = "KyotoScanType";
-    readonly tag = KyotoScanType_Tags.Recovery;
-    readonly inner: Readonly<{
-      usedScriptIndex: number;
-      start: KyotoRecoveryStart;
-    }>;
-    constructor(inner: { usedScriptIndex: number; start: KyotoRecoveryStart }) {
-      super("KyotoScanType", "Recovery");
+    class Recovery_ extends UniffiEnum implements Recovery__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "KyotoScanType";
+        readonly tag = KyotoScanType_Tags.Recovery;
+        readonly inner: 
+Readonly<{usedScriptIndex: number; start: KyotoRecoveryStart}>;
+        constructor(
+inner: {usedScriptIndex: number; start: KyotoRecoveryStart }) {
+            super("KyotoScanType", "Recovery");
 
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: {
-      usedScriptIndex: number;
-      start: KyotoRecoveryStart;
-    }): Recovery_ {
-      return new Recovery_(inner);
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {usedScriptIndex: number; start: KyotoRecoveryStart }): Recovery_ {
+            return new Recovery_(inner);
+        }
+
+        static instanceOf(obj: any): obj is Recovery_ {
+            return obj.tag === KyotoScanType_Tags.Recovery;
+        }
+
     }
 
-    static instanceOf(obj: any): obj is Recovery_ {
-      return obj.tag === KyotoScanType_Tags.Recovery;
-    }
-  }
-
-  type NewWallet__interface = {
-    tag: KyotoScanType_Tags.NewWallet;
-  };
-  /**
-   * A brand-new wallet with no revealed scripts. Syncs block headers only
-   * (no filter downloads) from taproot activation on mainnet, or genesis on
-   * other networks. Later syncs on new blocks check filters as usual.
-   */
-  class NewWallet_ extends UniffiEnum implements NewWallet__interface {
+    type NewWallet__interface = {
+        tag: KyotoScanType_Tags.NewWallet
+    };
     /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
+     * A brand-new wallet with no revealed scripts. Syncs block headers only
+     * (no filter downloads) from taproot activation on mainnet, or genesis on
+     * other networks. Later syncs on new blocks check filters as usual.
      */
-    readonly [uniffiTypeNameSymbol] = "KyotoScanType";
-    readonly tag = KyotoScanType_Tags.NewWallet;
-    constructor() {
-      super("KyotoScanType", "NewWallet");
+    class NewWallet_ extends UniffiEnum implements NewWallet__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "KyotoScanType";
+        readonly tag = KyotoScanType_Tags.NewWallet;
+        constructor() {
+            super("KyotoScanType", "NewWallet");
+        }
+
+        static new(): NewWallet_ {
+            return new NewWallet_();
+        }
+
+        static instanceOf(obj: any): obj is NewWallet_ {
+            return obj.tag === KyotoScanType_Tags.NewWallet;
+        }
+
     }
 
-    static new(): NewWallet_ {
-      return new NewWallet_();
+    function instanceOf(obj: any): obj is KyotoScanType {
+        return obj[uniffiTypeNameSymbol] === "KyotoScanType";
     }
 
-    static instanceOf(obj: any): obj is NewWallet_ {
-      return obj.tag === KyotoScanType_Tags.NewWallet;
-    }
-  }
+    return Object.freeze({
+        instanceOf,
+  Sync: Sync_, 
+  Recovery: Recovery_, 
+  NewWallet: NewWallet_
+    });
 
-  function instanceOf(obj: any): obj is KyotoScanType {
-    return obj[uniffiTypeNameSymbol] === "KyotoScanType";
-  }
-
-  return Object.freeze({
-    instanceOf,
-    Sync: Sync_,
-    Recovery: Recovery_,
-    NewWallet: NewWallet_,
-  });
 })();
 /**
  * How the Kyoto (BIP157/158) light client should scan filters on start-up.
  */
 export type KyotoScanType = InstanceType<
-  (typeof KyotoScanType)["Sync" | "Recovery" | "NewWallet"]
+    typeof KyotoScanType['Sync' | 'Recovery' | 'NewWallet']
 >;
 
 // FfiConverter for enum KyotoScanType
 const FfiConverterTypeKyotoScanType = (() => {
-  type TypeName = KyotoScanType;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      switch (c.readI32()) {
-        case 1:
-          return new KyotoScanType.Sync();
-        case 2:
-          return new KyotoScanType.Recovery({
-            usedScriptIndex: FfiConverterUInt32.readFromCursor(c),
-            start: FfiConverterTypeKyotoRecoveryStart.readFromCursor(c),
-          });
-        case 3:
-          return new KyotoScanType.NewWallet();
-        default:
-          throw new UniffiInternalError.UnexpectedEnumCase();
-      }
+    type TypeName = KyotoScanType;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            switch (c.readI32()) {
+                case 1: return new KyotoScanType.Sync();
+                case 2: return new KyotoScanType.Recovery({usedScriptIndex: FfiConverterUInt32.readFromCursor(c), start: FfiConverterTypeKyotoRecoveryStart.readFromCursor(c) });
+                case 3: return new KyotoScanType.NewWallet();
+                default: throw new UniffiInternalError.UnexpectedEnumCase();
+            }
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            switch (value.tag) {
+                case KyotoScanType_Tags.Sync: {
+                    c.writeI32(1);
+                    return;
+                }
+                case KyotoScanType_Tags.Recovery: {
+                    c.writeI32(2);
+                    const inner = value.inner;
+                    FfiConverterUInt32.writeIntoCursor(inner.usedScriptIndex, c);
+                    FfiConverterTypeKyotoRecoveryStart.writeIntoCursor(inner.start, c);
+                    return;
+                }
+                case KyotoScanType_Tags.NewWallet: {
+                    c.writeI32(3);
+                    return;
+                }
+                default:
+                    // Throwing from here means that KyotoScanType_Tags hasn't matched an ordinal.
+                    throw new UniffiInternalError.UnexpectedEnumCase();
+            }
+        }
+        allocationSize(value: TypeName): number {
+            switch (value.tag) {
+                case KyotoScanType_Tags.Sync: {
+                    return 4;
+                }
+                case KyotoScanType_Tags.Recovery: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterUInt32.allocationSize(inner.usedScriptIndex);
+                    size += FfiConverterTypeKyotoRecoveryStart.allocationSize(inner.start);
+                    return size;
+                }
+                case KyotoScanType_Tags.NewWallet: {
+                    return 4;
+                }
+                default: throw new UniffiInternalError.UnexpectedEnumCase();
+            }
+        }
     }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      switch (value.tag) {
-        case KyotoScanType_Tags.Sync: {
-          c.writeI32(1);
-          return;
-        }
-        case KyotoScanType_Tags.Recovery: {
-          c.writeI32(2);
-          const inner = value.inner;
-          FfiConverterUInt32.writeIntoCursor(inner.usedScriptIndex, c);
-          FfiConverterTypeKyotoRecoveryStart.writeIntoCursor(inner.start, c);
-          return;
-        }
-        case KyotoScanType_Tags.NewWallet: {
-          c.writeI32(3);
-          return;
-        }
-        default:
-          // Throwing from here means that KyotoScanType_Tags hasn't matched an ordinal.
-          throw new UniffiInternalError.UnexpectedEnumCase();
-      }
-    }
-    allocationSize(value: TypeName): number {
-      switch (value.tag) {
-        case KyotoScanType_Tags.Sync: {
-          return 4;
-        }
-        case KyotoScanType_Tags.Recovery: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterUInt32.allocationSize(inner.usedScriptIndex);
-          size += FfiConverterTypeKyotoRecoveryStart.allocationSize(
-            inner.start
-          );
-          return size;
-        }
-        case KyotoScanType_Tags.NewWallet: {
-          return 4;
-        }
-        default:
-          throw new UniffiInternalError.UnexpectedEnumCase();
-      }
-    }
-  }
-  return new FFIConverter();
+    return new FFIConverter();
 })();
 
 export enum Language {
-  English,
-  SimplifiedChinese,
-  TraditionalChinese,
-  Czech,
-  French,
-  Italian,
-  Japanese,
-  Korean,
-  Portuguese,
-  Spanish,
+    English,
+    SimplifiedChinese,
+    TraditionalChinese,
+    Czech,
+    French,
+    Italian,
+    Japanese,
+    Korean,
+    Portuguese,
+    Spanish
 }
 
 const FfiConverterTypeLanguage = (() => {
-  type TypeName = Language;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      switch (c.readI32()) {
-        case 1:
-          return Language.English;
-        case 2:
-          return Language.SimplifiedChinese;
-        case 3:
-          return Language.TraditionalChinese;
-        case 4:
-          return Language.Czech;
-        case 5:
-          return Language.French;
-        case 6:
-          return Language.Italian;
-        case 7:
-          return Language.Japanese;
-        case 8:
-          return Language.Korean;
-        case 9:
-          return Language.Portuguese;
-        case 10:
-          return Language.Spanish;
-        default:
-          throw new UniffiInternalError.UnexpectedEnumCase();
-      }
+    type TypeName = Language;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            switch (c.readI32()) {
+                case 1: return Language.English;
+                case 2: return Language.SimplifiedChinese;
+                case 3: return Language.TraditionalChinese;
+                case 4: return Language.Czech;
+                case 5: return Language.French;
+                case 6: return Language.Italian;
+                case 7: return Language.Japanese;
+                case 8: return Language.Korean;
+                case 9: return Language.Portuguese;
+                case 10: return Language.Spanish;
+                default: throw new UniffiInternalError.UnexpectedEnumCase();
+            }
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            switch (value) {
+                case Language.English: return c.writeI32(1);
+                case Language.SimplifiedChinese: return c.writeI32(2);
+                case Language.TraditionalChinese: return c.writeI32(3);
+                case Language.Czech: return c.writeI32(4);
+                case Language.French: return c.writeI32(5);
+                case Language.Italian: return c.writeI32(6);
+                case Language.Japanese: return c.writeI32(7);
+                case Language.Korean: return c.writeI32(8);
+                case Language.Portuguese: return c.writeI32(9);
+                case Language.Spanish: return c.writeI32(10);
+            }
+        }
+        allocationSize(value: TypeName): number {
+            return 4;
+        }
     }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      switch (value) {
-        case Language.English:
-          return c.writeI32(1);
-        case Language.SimplifiedChinese:
-          return c.writeI32(2);
-        case Language.TraditionalChinese:
-          return c.writeI32(3);
-        case Language.Czech:
-          return c.writeI32(4);
-        case Language.French:
-          return c.writeI32(5);
-        case Language.Italian:
-          return c.writeI32(6);
-        case Language.Japanese:
-          return c.writeI32(7);
-        case Language.Korean:
-          return c.writeI32(8);
-        case Language.Portuguese:
-          return c.writeI32(9);
-        case Language.Spanish:
-          return c.writeI32(10);
-      }
-    }
-    allocationSize(value: TypeName): number {
-      return 4;
-    }
-  }
-  return new FFIConverter();
+    return new FFIConverter();
 })();
 
 export enum Network {
-  Bitcoin,
-  Testnet,
-  Signet,
-  Regtest,
+    Bitcoin,
+    Testnet,
+    Signet,
+    Regtest
 }
 
 const FfiConverterTypeNetwork = (() => {
-  type TypeName = Network;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      switch (c.readI32()) {
-        case 1:
-          return Network.Bitcoin;
-        case 2:
-          return Network.Testnet;
-        case 3:
-          return Network.Signet;
-        case 4:
-          return Network.Regtest;
-        default:
-          throw new UniffiInternalError.UnexpectedEnumCase();
-      }
+    type TypeName = Network;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            switch (c.readI32()) {
+                case 1: return Network.Bitcoin;
+                case 2: return Network.Testnet;
+                case 3: return Network.Signet;
+                case 4: return Network.Regtest;
+                default: throw new UniffiInternalError.UnexpectedEnumCase();
+            }
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            switch (value) {
+                case Network.Bitcoin: return c.writeI32(1);
+                case Network.Testnet: return c.writeI32(2);
+                case Network.Signet: return c.writeI32(3);
+                case Network.Regtest: return c.writeI32(4);
+            }
+        }
+        allocationSize(value: TypeName): number {
+            return 4;
+        }
     }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      switch (value) {
-        case Network.Bitcoin:
-          return c.writeI32(1);
-        case Network.Testnet:
-          return c.writeI32(2);
-        case Network.Signet:
-          return c.writeI32(3);
-        case Network.Regtest:
-          return c.writeI32(4);
-      }
-    }
-    allocationSize(value: TypeName): number {
-      return 4;
-    }
-  }
-  return new FFIConverter();
+    return new FFIConverter();
 })();
+
 
 // Enum: SelectionStrategy
 export enum SelectionStrategy_Tags {
-  SingleRandomDraw = "SingleRandomDraw",
-  LowestFee = "LowestFee",
-  All = "All",
+    SingleRandomDraw = "SingleRandomDraw",
+    LowestFee = "LowestFee",
+    All = "All"
 }
 /**
  * Coin selection strategy for [`crate::PsbtParams`].
  */
 export const SelectionStrategy = (() => {
-  type SingleRandomDraw__interface = {
-    tag: SelectionStrategy_Tags.SingleRandomDraw;
-  };
-  /**
-   * Single random draw (default).
-   */
-  class SingleRandomDraw_
-    extends UniffiEnum
-    implements SingleRandomDraw__interface
-  {
+
+    type SingleRandomDraw__interface = {
+        tag: SelectionStrategy_Tags.SingleRandomDraw
+    };
     /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
+     * Single random draw (default).
      */
-    readonly [uniffiTypeNameSymbol] = "SelectionStrategy";
-    readonly tag = SelectionStrategy_Tags.SingleRandomDraw;
-    constructor() {
-      super("SelectionStrategy", "SingleRandomDraw");
+    class SingleRandomDraw_ extends UniffiEnum implements SingleRandomDraw__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "SelectionStrategy";
+        readonly tag = SelectionStrategy_Tags.SingleRandomDraw;
+        constructor() {
+            super("SelectionStrategy", "SingleRandomDraw");
+        }
+
+        static new(): SingleRandomDraw_ {
+            return new SingleRandomDraw_();
+        }
+
+        static instanceOf(obj: any): obj is SingleRandomDraw_ {
+            return obj.tag === SelectionStrategy_Tags.SingleRandomDraw;
+        }
+
     }
 
-    static new(): SingleRandomDraw_ {
-      return new SingleRandomDraw_();
-    }
-
-    static instanceOf(obj: any): obj is SingleRandomDraw_ {
-      return obj.tag === SelectionStrategy_Tags.SingleRandomDraw;
-    }
-  }
-
-  type LowestFee__interface = {
-    tag: SelectionStrategy_Tags.LowestFee;
-    inner: Readonly<{ longtermFeeRate: number; maxRounds: number }>;
-  };
-  /**
-   * Branch-and-bound variant that minimizes fees while allowing change.
-   */
-  class LowestFee_ extends UniffiEnum implements LowestFee__interface {
+    type LowestFee__interface = {
+        tag: SelectionStrategy_Tags.LowestFee;
+        inner: 
+Readonly<{longtermFeeRate: number; maxRounds: number}>
+    };
     /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
+     * Branch-and-bound variant that minimizes fees while allowing change.
      */
-    readonly [uniffiTypeNameSymbol] = "SelectionStrategy";
-    readonly tag = SelectionStrategy_Tags.LowestFee;
-    readonly inner: Readonly<{ longtermFeeRate: number; maxRounds: number }>;
-    constructor(inner: { longtermFeeRate: number; maxRounds: number }) {
-      super("SelectionStrategy", "LowestFee");
+    class LowestFee_ extends UniffiEnum implements LowestFee__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "SelectionStrategy";
+        readonly tag = SelectionStrategy_Tags.LowestFee;
+        readonly inner: 
+Readonly<{longtermFeeRate: number; maxRounds: number}>;
+        constructor(
+inner: {longtermFeeRate: number; maxRounds: number }) {
+            super("SelectionStrategy", "LowestFee");
 
-      this.inner = Object.freeze(inner);
-    }
-    static new(inner: {
-      longtermFeeRate: number;
-      maxRounds: number;
-    }): LowestFee_ {
-      return new LowestFee_(inner);
+            this.inner = Object.freeze(inner);
+        }
+        static new(
+inner: {longtermFeeRate: number; maxRounds: number }): LowestFee_ {
+            return new LowestFee_(inner);
+        }
+
+        static instanceOf(obj: any): obj is LowestFee_ {
+            return obj.tag === SelectionStrategy_Tags.LowestFee;
+        }
+
     }
 
-    static instanceOf(obj: any): obj is LowestFee_ {
-      return obj.tag === SelectionStrategy_Tags.LowestFee;
-    }
-  }
-
-  type All__interface = {
-    tag: SelectionStrategy_Tags.All;
-  };
-  /**
-   * Spend every eligible coin (drain). With no recipients, requires a
-   * change address to sweep to.
-   */
-  class All_ extends UniffiEnum implements All__interface {
+    type All__interface = {
+        tag: SelectionStrategy_Tags.All
+    };
     /**
-     * @private
-     * This field is private and should not be used, use `tag` instead.
+     * Spend every eligible coin (drain). With no recipients, requires a
+     * change address to sweep to.
      */
-    readonly [uniffiTypeNameSymbol] = "SelectionStrategy";
-    readonly tag = SelectionStrategy_Tags.All;
-    constructor() {
-      super("SelectionStrategy", "All");
+    class All_ extends UniffiEnum implements All__interface {
+        /**
+         * @private
+         * This field is private and should not be used, use `tag` instead.
+         */
+        readonly [uniffiTypeNameSymbol] = "SelectionStrategy";
+        readonly tag = SelectionStrategy_Tags.All;
+        constructor() {
+            super("SelectionStrategy", "All");
+        }
+
+        static new(): All_ {
+            return new All_();
+        }
+
+        static instanceOf(obj: any): obj is All_ {
+            return obj.tag === SelectionStrategy_Tags.All;
+        }
+
     }
 
-    static new(): All_ {
-      return new All_();
+    function instanceOf(obj: any): obj is SelectionStrategy {
+        return obj[uniffiTypeNameSymbol] === "SelectionStrategy";
     }
 
-    static instanceOf(obj: any): obj is All_ {
-      return obj.tag === SelectionStrategy_Tags.All;
-    }
-  }
+    return Object.freeze({
+        instanceOf,
+  SingleRandomDraw: SingleRandomDraw_, 
+  LowestFee: LowestFee_, 
+  All: All_
+    });
 
-  function instanceOf(obj: any): obj is SelectionStrategy {
-    return obj[uniffiTypeNameSymbol] === "SelectionStrategy";
-  }
-
-  return Object.freeze({
-    instanceOf,
-    SingleRandomDraw: SingleRandomDraw_,
-    LowestFee: LowestFee_,
-    All: All_,
-  });
 })();
 /**
  * Coin selection strategy for [`crate::PsbtParams`].
  */
 export type SelectionStrategy = InstanceType<
-  (typeof SelectionStrategy)["SingleRandomDraw" | "LowestFee" | "All"]
+    typeof SelectionStrategy['SingleRandomDraw' | 'LowestFee' | 'All']
 >;
 
 // FfiConverter for enum SelectionStrategy
 const FfiConverterTypeSelectionStrategy = (() => {
-  type TypeName = SelectionStrategy;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      switch (c.readI32()) {
-        case 1:
-          return new SelectionStrategy.SingleRandomDraw();
-        case 2:
-          return new SelectionStrategy.LowestFee({
-            longtermFeeRate: FfiConverterFloat64.readFromCursor(c),
-            maxRounds: FfiConverterUInt32.readFromCursor(c),
-          });
-        case 3:
-          return new SelectionStrategy.All();
-        default:
-          throw new UniffiInternalError.UnexpectedEnumCase();
-      }
+    type TypeName = SelectionStrategy;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            switch (c.readI32()) {
+                case 1: return new SelectionStrategy.SingleRandomDraw();
+                case 2: return new SelectionStrategy.LowestFee({longtermFeeRate: FfiConverterFloat64.readFromCursor(c), maxRounds: FfiConverterUInt32.readFromCursor(c) });
+                case 3: return new SelectionStrategy.All();
+                default: throw new UniffiInternalError.UnexpectedEnumCase();
+            }
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            switch (value.tag) {
+                case SelectionStrategy_Tags.SingleRandomDraw: {
+                    c.writeI32(1);
+                    return;
+                }
+                case SelectionStrategy_Tags.LowestFee: {
+                    c.writeI32(2);
+                    const inner = value.inner;
+                    FfiConverterFloat64.writeIntoCursor(inner.longtermFeeRate, c);
+                    FfiConverterUInt32.writeIntoCursor(inner.maxRounds, c);
+                    return;
+                }
+                case SelectionStrategy_Tags.All: {
+                    c.writeI32(3);
+                    return;
+                }
+                default:
+                    // Throwing from here means that SelectionStrategy_Tags hasn't matched an ordinal.
+                    throw new UniffiInternalError.UnexpectedEnumCase();
+            }
+        }
+        allocationSize(value: TypeName): number {
+            switch (value.tag) {
+                case SelectionStrategy_Tags.SingleRandomDraw: {
+                    return 4;
+                }
+                case SelectionStrategy_Tags.LowestFee: {
+                    const inner = value.inner;
+                    let size = 4;
+                    size += FfiConverterFloat64.allocationSize(inner.longtermFeeRate);
+                    size += FfiConverterUInt32.allocationSize(inner.maxRounds);
+                    return size;
+                }
+                case SelectionStrategy_Tags.All: {
+                    return 4;
+                }
+                default: throw new UniffiInternalError.UnexpectedEnumCase();
+            }
+        }
     }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      switch (value.tag) {
-        case SelectionStrategy_Tags.SingleRandomDraw: {
-          c.writeI32(1);
-          return;
-        }
-        case SelectionStrategy_Tags.LowestFee: {
-          c.writeI32(2);
-          const inner = value.inner;
-          FfiConverterFloat64.writeIntoCursor(inner.longtermFeeRate, c);
-          FfiConverterUInt32.writeIntoCursor(inner.maxRounds, c);
-          return;
-        }
-        case SelectionStrategy_Tags.All: {
-          c.writeI32(3);
-          return;
-        }
-        default:
-          // Throwing from here means that SelectionStrategy_Tags hasn't matched an ordinal.
-          throw new UniffiInternalError.UnexpectedEnumCase();
-      }
-    }
-    allocationSize(value: TypeName): number {
-      switch (value.tag) {
-        case SelectionStrategy_Tags.SingleRandomDraw: {
-          return 4;
-        }
-        case SelectionStrategy_Tags.LowestFee: {
-          const inner = value.inner;
-          let size = 4;
-          size += FfiConverterFloat64.allocationSize(inner.longtermFeeRate);
-          size += FfiConverterUInt32.allocationSize(inner.maxRounds);
-          return size;
-        }
-        case SelectionStrategy_Tags.All: {
-          return 4;
-        }
-        default:
-          throw new UniffiInternalError.UnexpectedEnumCase();
-      }
-    }
-  }
-  return new FFIConverter();
+    return new FFIConverter();
 })();
 
 export enum SingleKeyDescriptorTemplate {
-  P2Pkh,
-  P2Wpkh,
-  P2WpkhP2Sh,
-  P2tr,
+    P2Pkh,
+    P2Wpkh,
+    P2WpkhP2Sh,
+    P2tr
 }
 
 const FfiConverterTypeSingleKeyDescriptorTemplate = (() => {
-  type TypeName = SingleKeyDescriptorTemplate;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      switch (c.readI32()) {
-        case 1:
-          return SingleKeyDescriptorTemplate.P2Pkh;
-        case 2:
-          return SingleKeyDescriptorTemplate.P2Wpkh;
-        case 3:
-          return SingleKeyDescriptorTemplate.P2WpkhP2Sh;
-        case 4:
-          return SingleKeyDescriptorTemplate.P2tr;
-        default:
-          throw new UniffiInternalError.UnexpectedEnumCase();
-      }
+    type TypeName = SingleKeyDescriptorTemplate;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            switch (c.readI32()) {
+                case 1: return SingleKeyDescriptorTemplate.P2Pkh;
+                case 2: return SingleKeyDescriptorTemplate.P2Wpkh;
+                case 3: return SingleKeyDescriptorTemplate.P2WpkhP2Sh;
+                case 4: return SingleKeyDescriptorTemplate.P2tr;
+                default: throw new UniffiInternalError.UnexpectedEnumCase();
+            }
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            switch (value) {
+                case SingleKeyDescriptorTemplate.P2Pkh: return c.writeI32(1);
+                case SingleKeyDescriptorTemplate.P2Wpkh: return c.writeI32(2);
+                case SingleKeyDescriptorTemplate.P2WpkhP2Sh: return c.writeI32(3);
+                case SingleKeyDescriptorTemplate.P2tr: return c.writeI32(4);
+            }
+        }
+        allocationSize(value: TypeName): number {
+            return 4;
+        }
     }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      switch (value) {
-        case SingleKeyDescriptorTemplate.P2Pkh:
-          return c.writeI32(1);
-        case SingleKeyDescriptorTemplate.P2Wpkh:
-          return c.writeI32(2);
-        case SingleKeyDescriptorTemplate.P2WpkhP2Sh:
-          return c.writeI32(3);
-        case SingleKeyDescriptorTemplate.P2tr:
-          return c.writeI32(4);
-      }
-    }
-    allocationSize(value: TypeName): number {
-      return 4;
-    }
-  }
-  return new FFIConverter();
+    return new FFIConverter();
 })();
 
 export enum TxOrdering {
-  Shuffle,
-  Untouched,
+    Shuffle,
+    Untouched
 }
 
 const FfiConverterTypeTxOrdering = (() => {
-  type TypeName = TxOrdering;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      switch (c.readI32()) {
-        case 1:
-          return TxOrdering.Shuffle;
-        case 2:
-          return TxOrdering.Untouched;
-        default:
-          throw new UniffiInternalError.UnexpectedEnumCase();
-      }
+    type TypeName = TxOrdering;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            switch (c.readI32()) {
+                case 1: return TxOrdering.Shuffle;
+                case 2: return TxOrdering.Untouched;
+                default: throw new UniffiInternalError.UnexpectedEnumCase();
+            }
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            switch (value) {
+                case TxOrdering.Shuffle: return c.writeI32(1);
+                case TxOrdering.Untouched: return c.writeI32(2);
+            }
+        }
+        allocationSize(value: TypeName): number {
+            return 4;
+        }
     }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      switch (value) {
-        case TxOrdering.Shuffle:
-          return c.writeI32(1);
-        case TxOrdering.Untouched:
-          return c.writeI32(2);
-      }
-    }
-    allocationSize(value: TypeName): number {
-      return 4;
-    }
-  }
-  return new FFIConverter();
+    return new FFIConverter();
 })();
 
 export enum WordCount {
-  Words12,
-  Words15,
-  Words18,
-  Words21,
-  Words24,
+    Words12,
+    Words15,
+    Words18,
+    Words21,
+    Words24
 }
 
 const FfiConverterTypeWordCount = (() => {
-  type TypeName = WordCount;
-  class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
-    readFromCursor(c: Cursor): TypeName {
-      switch (c.readI32()) {
-        case 1:
-          return WordCount.Words12;
-        case 2:
-          return WordCount.Words15;
-        case 3:
-          return WordCount.Words18;
-        case 4:
-          return WordCount.Words21;
-        case 5:
-          return WordCount.Words24;
-        default:
-          throw new UniffiInternalError.UnexpectedEnumCase();
-      }
+    type TypeName = WordCount;
+    class FFIConverter extends AbstractFfiConverterByteArray<TypeName> {
+        readFromCursor(c: Cursor): TypeName {
+            switch (c.readI32()) {
+                case 1: return WordCount.Words12;
+                case 2: return WordCount.Words15;
+                case 3: return WordCount.Words18;
+                case 4: return WordCount.Words21;
+                case 5: return WordCount.Words24;
+                default: throw new UniffiInternalError.UnexpectedEnumCase();
+            }
+        }
+        writeIntoCursor(value: TypeName, c: Cursor): void {
+            switch (value) {
+                case WordCount.Words12: return c.writeI32(1);
+                case WordCount.Words15: return c.writeI32(2);
+                case WordCount.Words18: return c.writeI32(3);
+                case WordCount.Words21: return c.writeI32(4);
+                case WordCount.Words24: return c.writeI32(5);
+            }
+        }
+        allocationSize(value: TypeName): number {
+            return 4;
+        }
     }
-    writeIntoCursor(value: TypeName, c: Cursor): void {
-      switch (value) {
-        case WordCount.Words12:
-          return c.writeI32(1);
-        case WordCount.Words15:
-          return c.writeI32(2);
-        case WordCount.Words18:
-          return c.writeI32(3);
-        case WordCount.Words21:
-          return c.writeI32(4);
-        case WordCount.Words24:
-          return c.writeI32(5);
-      }
-    }
-    allocationSize(value: TypeName): number {
-      return 4;
-    }
-  }
-  return new FFIConverter();
+    return new FFIConverter();
 })();
 
 /**
  * A reusable Electrum client that holds a persistent TCP/TLS connection.
  * Create once, pass to multiple wallet methods to avoid reconnecting each time.
  */
-export interface ElectrumClientLike {}
+export interface ElectrumClientLike {
+    
+}
 /**
  * @deprecated Use `ElectrumClientLike` instead.
  */
 export type ElectrumClientInterface = ElectrumClientLike;
 
+
 /**
  * A reusable Electrum client that holds a persistent TCP/TLS connection.
  * Create once, pass to multiple wallet methods to avoid reconnecting each time.
  */
-export class ElectrumClient
-  extends UniffiAbstractObject
-  implements ElectrumClientLike
-{
-  readonly [uniffiTypeNameSymbol] = "ElectrumClient";
-  readonly [destructorGuardSymbol]: UniffiGcObject;
-  readonly [pointerLiteralSymbol]: UniffiHandle;
-  /**
-   * Connect to an Electrum server.
-   * url: e.g. "ssl://electrum.blockstream.info:60002" or "tcp://localhost:50001"
-   */
-  constructor(url: string) /*throws*/ {
-    super();
-    const pointer = uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_electrumclient_new(
-          FfiConverterString.lower(url, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-    this[pointerLiteralSymbol] = pointer;
-    this[destructorGuardSymbol] =
-      uniffiTypeElectrumClientObjectFactory.bless(pointer);
-  }
+export class ElectrumClient extends UniffiAbstractObject implements ElectrumClientLike {
 
-  /**
-   * Connect to an Electrum server with a batch size and timeout.
-   */
-  static withOptions(
-    url: string,
-    options: ElectrumClientOptions
-  ): ElectrumClientLike /*throws*/ {
-    return FfiConverterTypeElectrumClient.lift(
-      uniffiCaller.rustCallWithError(
-        /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        ),
-        /*caller:*/ (callStatus) => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_electrumclient_with_options(
-            FfiConverterString.lower(url, nativeModule().rustbuffer_alloc),
-            FfiConverterTypeElectrumClientOptions.lower(
-              options,
-              nativeModule().rustbuffer_alloc
-            ),
-            callStatus
-          );
-        },
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-      )
+    readonly [uniffiTypeNameSymbol] = "ElectrumClient";
+    readonly [destructorGuardSymbol]: UniffiGcObject;
+    readonly [pointerLiteralSymbol]: UniffiHandle;
+/**
+ * Connect to an Electrum server.
+ * url: e.g. "ssl://electrum.blockstream.info:60002" or "tcp://localhost:50001"
+ */
+    constructor(url: string) /*throws*/ {
+        super();
+        const pointer =
+            uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_electrumclient_new(
+        FfiConverterString.lower(url, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
-  }
-
-  uniffiDestroy(): void {
-    const ptr = (this as any)[destructorGuardSymbol];
-    if (ptr !== undefined) {
-      const pointer = uniffiTypeElectrumClientObjectFactory.pointer(this);
-      uniffiTypeElectrumClientObjectFactory.freePointer(pointer);
-      uniffiTypeElectrumClientObjectFactory.unbless(ptr);
-      delete (this as any)[destructorGuardSymbol];
+        this[pointerLiteralSymbol] = pointer;
+        this[destructorGuardSymbol] = uniffiTypeElectrumClientObjectFactory.bless(pointer);
     }
-  }
 
-  static instanceOf(obj_: any): obj_ is ElectrumClient {
-    return uniffiTypeElectrumClientObjectFactory.isConcreteType(obj_);
-  }
+    
+/**
+ * Connect to an Electrum server with a batch size and timeout.
+ */
+    static withOptions(url: string, options: ElectrumClientOptions): ElectrumClientLike /*throws*/ {
+    return FfiConverterTypeElectrumClient.lift(uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_electrumclient_with_options(
+        FfiConverterString.lower(url, nativeModule().rustbuffer_alloc),
+        FfiConverterTypeElectrumClientOptions.lower(options, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    ));
+    }
+    
+
+    
+
+    uniffiDestroy(): void {
+        const ptr = (this as any)[destructorGuardSymbol];
+        if (ptr !== undefined) {
+            const pointer = uniffiTypeElectrumClientObjectFactory.pointer(this);
+            uniffiTypeElectrumClientObjectFactory.freePointer(pointer);
+            uniffiTypeElectrumClientObjectFactory.unbless(ptr);
+            delete (this as any)[destructorGuardSymbol];
+        }
+    }
+
+    static instanceOf(obj_: any): obj_ is ElectrumClient {
+        return uniffiTypeElectrumClientObjectFactory.isConcreteType(obj_);
+    }
+
+    
 }
 
-const uniffiTypeElectrumClientObjectFactory: UniffiObjectFactory<ElectrumClientLike> =
-  (() => {
+const uniffiTypeElectrumClientObjectFactory: UniffiObjectFactory<ElectrumClientLike> = (() => {
+    
     return {
-      create(pointer: UniffiHandle): ElectrumClientLike {
+    create(pointer: UniffiHandle): ElectrumClientLike {
         const instance = Object.create(ElectrumClient.prototype);
         instance[pointerLiteralSymbol] = pointer;
         instance[destructorGuardSymbol] = this.bless(pointer);
         instance[uniffiTypeNameSymbol] = "ElectrumClient";
         return instance;
-      },
+    },
 
-      bless(p: UniffiHandle): UniffiGcObject {
+    
+    bless(p: UniffiHandle): UniffiGcObject {
         return uniffiCaller.rustCall(
-          /*caller:*/ (status) =>
-            nativeModule().ubrn_uniffi_internal_fn_method_electrumclient_ffi__bless_pointer(
-              p,
-              status
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (status) =>
+                nativeModule().ubrn_uniffi_internal_fn_method_electrumclient_ffi__bless_pointer(p, status),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      unbless(ptr_: UniffiGcObject) {
+    unbless(ptr_: UniffiGcObject) {
         ptr_.markDestroyed();
-      },
+    },
 
-      pointer(obj_: ElectrumClientLike): UniffiHandle {
+    pointer(obj_: ElectrumClientLike): UniffiHandle {
         if ((obj_ as any)[destructorGuardSymbol] === undefined) {
-          throw new UniffiInternalError.UnexpectedNullPointer();
+            throw new UniffiInternalError.UnexpectedNullPointer();
         }
         return (obj_ as any)[pointerLiteralSymbol];
-      },
+    },
 
-      clonePointer(obj_: ElectrumClientLike): UniffiHandle {
+    clonePointer(obj_: ElectrumClientLike): UniffiHandle {
         const pointer = this.pointer(obj_);
         return uniffiCaller.rustCall(
-          /*caller:*/ (callStatus) =>
-            nativeModule().ubrn_uniffi_bdk_ffi_fn_clone_electrumclient(
-              pointer,
-              callStatus
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (callStatus) => nativeModule().ubrn_uniffi_bdk_ffi_fn_clone_electrumclient(pointer, callStatus),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      freePointer(pointer: UniffiHandle): void {
+    freePointer(pointer: UniffiHandle): void {
         uniffiCaller.rustCall(
-          /*caller:*/ (callStatus) =>
-            nativeModule().ubrn_uniffi_bdk_ffi_fn_free_electrumclient(
-              pointer,
-              callStatus
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (callStatus) => nativeModule().ubrn_uniffi_bdk_ffi_fn_free_electrumclient(pointer, callStatus),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      isConcreteType(obj_: any): obj_ is ElectrumClientLike {
-        return (
-          obj_[destructorGuardSymbol] &&
-          obj_[uniffiTypeNameSymbol] === "ElectrumClient"
-        );
-      },
-    };
-  })();
-const FfiConverterTypeElectrumClient = new FfiConverterObject(
-  uniffiTypeElectrumClientObjectFactory
-);
+    isConcreteType(obj_: any): obj_ is ElectrumClientLike {
+        return obj_[destructorGuardSymbol] && obj_[uniffiTypeNameSymbol] === "ElectrumClient";
+    },
+}})();
+const FfiConverterTypeElectrumClient = new FfiConverterObject(uniffiTypeElectrumClientObjectFactory);
 
 /**
  * A reusable Esplora client that holds a persistent HTTP/TLS connection pool.
  * Create once, pass to multiple wallet methods to avoid re-handshaking each call.
  */
-export interface EsploraClientLike {}
+export interface EsploraClientLike {
+    
+}
 /**
  * @deprecated Use `EsploraClientLike` instead.
  */
 export type EsploraClientInterface = EsploraClientLike;
 
+
 /**
  * A reusable Esplora client that holds a persistent HTTP/TLS connection pool.
  * Create once, pass to multiple wallet methods to avoid re-handshaking each call.
  */
-export class EsploraClient
-  extends UniffiAbstractObject
-  implements EsploraClientLike
-{
-  readonly [uniffiTypeNameSymbol] = "EsploraClient";
-  readonly [destructorGuardSymbol]: UniffiGcObject;
-  readonly [pointerLiteralSymbol]: UniffiHandle;
-  /**
-   * Connect to an Esplora server.
-   * url: e.g. "https://blockstream.info/api" or "https://mempool.space/api"
-   */
-  constructor(url: string) /*throws*/ {
-    super();
-    const pointer = uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_esploraclient_new(
-          FfiConverterString.lower(url, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-    this[pointerLiteralSymbol] = pointer;
-    this[destructorGuardSymbol] =
-      uniffiTypeEsploraClientObjectFactory.bless(pointer);
-  }
+export class EsploraClient extends UniffiAbstractObject implements EsploraClientLike {
 
-  /**
-   * Connect to an Esplora server with a request parallelism and timeout.
-   */
-  static withOptions(
-    url: string,
-    options: EsploraClientOptions
-  ): EsploraClientLike /*throws*/ {
-    return FfiConverterTypeEsploraClient.lift(
-      uniffiCaller.rustCallWithError(
-        /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        ),
-        /*caller:*/ (callStatus) => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_esploraclient_with_options(
-            FfiConverterString.lower(url, nativeModule().rustbuffer_alloc),
-            FfiConverterTypeEsploraClientOptions.lower(
-              options,
-              nativeModule().rustbuffer_alloc
-            ),
-            callStatus
-          );
-        },
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-      )
+    readonly [uniffiTypeNameSymbol] = "EsploraClient";
+    readonly [destructorGuardSymbol]: UniffiGcObject;
+    readonly [pointerLiteralSymbol]: UniffiHandle;
+/**
+ * Connect to an Esplora server.
+ * url: e.g. "https://blockstream.info/api" or "https://mempool.space/api"
+ */
+    constructor(url: string) /*throws*/ {
+        super();
+        const pointer =
+            uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_esploraclient_new(
+        FfiConverterString.lower(url, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
-  }
-
-  uniffiDestroy(): void {
-    const ptr = (this as any)[destructorGuardSymbol];
-    if (ptr !== undefined) {
-      const pointer = uniffiTypeEsploraClientObjectFactory.pointer(this);
-      uniffiTypeEsploraClientObjectFactory.freePointer(pointer);
-      uniffiTypeEsploraClientObjectFactory.unbless(ptr);
-      delete (this as any)[destructorGuardSymbol];
+        this[pointerLiteralSymbol] = pointer;
+        this[destructorGuardSymbol] = uniffiTypeEsploraClientObjectFactory.bless(pointer);
     }
-  }
 
-  static instanceOf(obj_: any): obj_ is EsploraClient {
-    return uniffiTypeEsploraClientObjectFactory.isConcreteType(obj_);
-  }
+    
+/**
+ * Connect to an Esplora server with a request parallelism and timeout.
+ */
+    static withOptions(url: string, options: EsploraClientOptions): EsploraClientLike /*throws*/ {
+    return FfiConverterTypeEsploraClient.lift(uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_esploraclient_with_options(
+        FfiConverterString.lower(url, nativeModule().rustbuffer_alloc),
+        FfiConverterTypeEsploraClientOptions.lower(options, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    ));
+    }
+    
+
+    
+
+    uniffiDestroy(): void {
+        const ptr = (this as any)[destructorGuardSymbol];
+        if (ptr !== undefined) {
+            const pointer = uniffiTypeEsploraClientObjectFactory.pointer(this);
+            uniffiTypeEsploraClientObjectFactory.freePointer(pointer);
+            uniffiTypeEsploraClientObjectFactory.unbless(ptr);
+            delete (this as any)[destructorGuardSymbol];
+        }
+    }
+
+    static instanceOf(obj_: any): obj_ is EsploraClient {
+        return uniffiTypeEsploraClientObjectFactory.isConcreteType(obj_);
+    }
+
+    
 }
 
-const uniffiTypeEsploraClientObjectFactory: UniffiObjectFactory<EsploraClientLike> =
-  (() => {
+const uniffiTypeEsploraClientObjectFactory: UniffiObjectFactory<EsploraClientLike> = (() => {
+    
     return {
-      create(pointer: UniffiHandle): EsploraClientLike {
+    create(pointer: UniffiHandle): EsploraClientLike {
         const instance = Object.create(EsploraClient.prototype);
         instance[pointerLiteralSymbol] = pointer;
         instance[destructorGuardSymbol] = this.bless(pointer);
         instance[uniffiTypeNameSymbol] = "EsploraClient";
         return instance;
-      },
+    },
 
-      bless(p: UniffiHandle): UniffiGcObject {
+    
+    bless(p: UniffiHandle): UniffiGcObject {
         return uniffiCaller.rustCall(
-          /*caller:*/ (status) =>
-            nativeModule().ubrn_uniffi_internal_fn_method_esploraclient_ffi__bless_pointer(
-              p,
-              status
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (status) =>
+                nativeModule().ubrn_uniffi_internal_fn_method_esploraclient_ffi__bless_pointer(p, status),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      unbless(ptr_: UniffiGcObject) {
+    unbless(ptr_: UniffiGcObject) {
         ptr_.markDestroyed();
-      },
+    },
 
-      pointer(obj_: EsploraClientLike): UniffiHandle {
+    pointer(obj_: EsploraClientLike): UniffiHandle {
         if ((obj_ as any)[destructorGuardSymbol] === undefined) {
-          throw new UniffiInternalError.UnexpectedNullPointer();
+            throw new UniffiInternalError.UnexpectedNullPointer();
         }
         return (obj_ as any)[pointerLiteralSymbol];
-      },
+    },
 
-      clonePointer(obj_: EsploraClientLike): UniffiHandle {
+    clonePointer(obj_: EsploraClientLike): UniffiHandle {
         const pointer = this.pointer(obj_);
         return uniffiCaller.rustCall(
-          /*caller:*/ (callStatus) =>
-            nativeModule().ubrn_uniffi_bdk_ffi_fn_clone_esploraclient(
-              pointer,
-              callStatus
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (callStatus) => nativeModule().ubrn_uniffi_bdk_ffi_fn_clone_esploraclient(pointer, callStatus),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      freePointer(pointer: UniffiHandle): void {
+    freePointer(pointer: UniffiHandle): void {
         uniffiCaller.rustCall(
-          /*caller:*/ (callStatus) =>
-            nativeModule().ubrn_uniffi_bdk_ffi_fn_free_esploraclient(
-              pointer,
-              callStatus
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (callStatus) => nativeModule().ubrn_uniffi_bdk_ffi_fn_free_esploraclient(pointer, callStatus),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      isConcreteType(obj_: any): obj_ is EsploraClientLike {
-        return (
-          obj_[destructorGuardSymbol] &&
-          obj_[uniffiTypeNameSymbol] === "EsploraClient"
-        );
-      },
-    };
-  })();
-const FfiConverterTypeEsploraClient = new FfiConverterObject(
-  uniffiTypeEsploraClientObjectFactory
-);
+    isConcreteType(obj_: any): obj_ is EsploraClientLike {
+        return obj_[destructorGuardSymbol] && obj_[uniffiTypeNameSymbol] === "EsploraClient";
+    },
+}})();
+const FfiConverterTypeEsploraClient = new FfiConverterObject(uniffiTypeEsploraClientObjectFactory);
 
 /**
  * Callback invoked on each script pubkey revealed while full-scanning a wallet
@@ -6342,12 +5925,14 @@ const FfiConverterTypeEsploraClient = new FfiConverterObject(
  * called from a background thread and must not block.
  */
 export interface FullScanProgressInspector {
-  /**
-   * `keychain`/`index`: the spk just visited. `visited`: running count of
-   * scripts inspected so far across all keychains in this scan.
-   */
-  inspect(keychain: KeychainKind, index: number, visited: bigint): void;
+    
+/**
+ * `keychain`/`index`: the spk just visited. `visited`: running count of
+ * scripts inspected so far across all keychains in this scan.
+ */
+    inspect(keychain: KeychainKind, index: number, visited: bigint): void;
 }
+
 
 /**
  * Callback invoked on each script pubkey revealed while full-scanning a wallet
@@ -6359,184 +5944,155 @@ export interface FullScanProgressInspector {
  * running count of scripts visited is reported, not a fraction. `inspect` is
  * called from a background thread and must not block.
  */
-export class FullScanProgressInspectorImpl
-  extends UniffiAbstractObject
-  implements FullScanProgressInspector
-{
-  readonly [uniffiTypeNameSymbol] = "FullScanProgressInspectorImpl";
-  readonly [destructorGuardSymbol]: UniffiGcObject;
-  readonly [pointerLiteralSymbol]: UniffiHandle;
-  // No primary constructor declared for this class.
-  private constructor(pointer: UniffiHandle) {
+export class FullScanProgressInspectorImpl extends UniffiAbstractObject implements FullScanProgressInspector {
+
+    readonly [uniffiTypeNameSymbol] = "FullScanProgressInspectorImpl";
+    readonly [destructorGuardSymbol]: UniffiGcObject;
+    readonly [pointerLiteralSymbol]: UniffiHandle;
+    // No primary constructor declared for this class.
+private constructor(pointer: UniffiHandle) {
     super();
     this[pointerLiteralSymbol] = pointer;
-    this[destructorGuardSymbol] =
-      uniffiTypeFullScanProgressInspectorImplObjectFactory.bless(pointer);
-  }
-
-  /**
-   * `keychain`/`index`: the spk just visited. `visited`: running count of
-   * scripts inspected so far across all keychains in this scan.
-   */
-  inspect(keychain: KeychainKind, index: number, visited: bigint): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_fullscanprogressinspector_inspect(
-          uniffiTypeFullScanProgressInspectorImplObjectFactory.clonePointer(
-            this
-          ),
-          FfiConverterTypeKeychainKind.lower(
-            keychain,
-            nativeModule().rustbuffer_alloc
-          ),
-          FfiConverterUInt32.lower(index, nativeModule().rustbuffer_alloc),
-          FfiConverterUInt64.lower(visited, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  uniffiDestroy(): void {
-    const ptr = (this as any)[destructorGuardSymbol];
-    if (ptr !== undefined) {
-      const pointer =
-        uniffiTypeFullScanProgressInspectorImplObjectFactory.pointer(this);
-      uniffiTypeFullScanProgressInspectorImplObjectFactory.freePointer(pointer);
-      uniffiTypeFullScanProgressInspectorImplObjectFactory.unbless(ptr);
-      delete (this as any)[destructorGuardSymbol];
-    }
-  }
-
-  static instanceOf(obj_: any): obj_ is FullScanProgressInspectorImpl {
-    return uniffiTypeFullScanProgressInspectorImplObjectFactory.isConcreteType(
-      obj_
-    );
-  }
+    this[destructorGuardSymbol] = uniffiTypeFullScanProgressInspectorImplObjectFactory.bless(pointer);
 }
 
-const uniffiTypeFullScanProgressInspectorImplObjectFactory: UniffiObjectFactory<FullScanProgressInspector> =
-  (() => {
+    
+
+    
+/**
+ * `keychain`/`index`: the spk just visited. `visited`: running count of
+ * scripts inspected so far across all keychains in this scan.
+ */
+    inspect(keychain: KeychainKind, index: number, visited: bigint): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_fullscanprogressinspector_inspect(
+                uniffiTypeFullScanProgressInspectorImplObjectFactory.clonePointer(this),
+        FfiConverterTypeKeychainKind.lower(keychain, nativeModule().rustbuffer_alloc),
+        FfiConverterUInt32.lower(index, nativeModule().rustbuffer_alloc),
+        FfiConverterUInt64.lower(visited, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+
+    uniffiDestroy(): void {
+        const ptr = (this as any)[destructorGuardSymbol];
+        if (ptr !== undefined) {
+            const pointer = uniffiTypeFullScanProgressInspectorImplObjectFactory.pointer(this);
+            uniffiTypeFullScanProgressInspectorImplObjectFactory.freePointer(pointer);
+            uniffiTypeFullScanProgressInspectorImplObjectFactory.unbless(ptr);
+            delete (this as any)[destructorGuardSymbol];
+        }
+    }
+
+    static instanceOf(obj_: any): obj_ is FullScanProgressInspectorImpl {
+        return uniffiTypeFullScanProgressInspectorImplObjectFactory.isConcreteType(obj_);
+    }
+
+    
+}
+
+const uniffiTypeFullScanProgressInspectorImplObjectFactory: UniffiObjectFactory<FullScanProgressInspector> = (() => {
+    
     return {
-      create(pointer: UniffiHandle): FullScanProgressInspector {
+    create(pointer: UniffiHandle): FullScanProgressInspector {
         const instance = Object.create(FullScanProgressInspectorImpl.prototype);
         instance[pointerLiteralSymbol] = pointer;
         instance[destructorGuardSymbol] = this.bless(pointer);
         instance[uniffiTypeNameSymbol] = "FullScanProgressInspectorImpl";
         return instance;
-      },
+    },
 
-      bless(p: UniffiHandle): UniffiGcObject {
+    
+    bless(p: UniffiHandle): UniffiGcObject {
         return uniffiCaller.rustCall(
-          /*caller:*/ (status) =>
-            nativeModule().ubrn_uniffi_internal_fn_method_fullscanprogressinspector_ffi__bless_pointer(
-              p,
-              status
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (status) =>
+                nativeModule().ubrn_uniffi_internal_fn_method_fullscanprogressinspector_ffi__bless_pointer(p, status),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      unbless(ptr_: UniffiGcObject) {
+    unbless(ptr_: UniffiGcObject) {
         ptr_.markDestroyed();
-      },
+    },
 
-      pointer(obj_: FullScanProgressInspector): UniffiHandle {
+    pointer(obj_: FullScanProgressInspector): UniffiHandle {
         if ((obj_ as any)[destructorGuardSymbol] === undefined) {
-          throw new UniffiInternalError.UnexpectedNullPointer();
+            throw new UniffiInternalError.UnexpectedNullPointer();
         }
         return (obj_ as any)[pointerLiteralSymbol];
-      },
+    },
 
-      clonePointer(obj_: FullScanProgressInspector): UniffiHandle {
+    clonePointer(obj_: FullScanProgressInspector): UniffiHandle {
         const pointer = this.pointer(obj_);
         return uniffiCaller.rustCall(
-          /*caller:*/ (callStatus) =>
-            nativeModule().ubrn_uniffi_bdk_ffi_fn_clone_fullscanprogressinspector(
-              pointer,
-              callStatus
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (callStatus) => nativeModule().ubrn_uniffi_bdk_ffi_fn_clone_fullscanprogressinspector(pointer, callStatus),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      freePointer(pointer: UniffiHandle): void {
+    freePointer(pointer: UniffiHandle): void {
         uniffiCaller.rustCall(
-          /*caller:*/ (callStatus) =>
-            nativeModule().ubrn_uniffi_bdk_ffi_fn_free_fullscanprogressinspector(
-              pointer,
-              callStatus
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (callStatus) => nativeModule().ubrn_uniffi_bdk_ffi_fn_free_fullscanprogressinspector(pointer, callStatus),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      isConcreteType(obj_: any): obj_ is FullScanProgressInspector {
-        return (
-          obj_[destructorGuardSymbol] &&
-          obj_[uniffiTypeNameSymbol] === "FullScanProgressInspectorImpl"
-        );
-      },
-    };
-  })();
-const FfiConverterTypeFullScanProgressInspector =
-  new FfiConverterObjectWithCallbacks(
-    uniffiTypeFullScanProgressInspectorImplObjectFactory
-  );
+    isConcreteType(obj_: any): obj_ is FullScanProgressInspector {
+        return obj_[destructorGuardSymbol] && obj_[uniffiTypeNameSymbol] === "FullScanProgressInspectorImpl";
+    },
+}})();
+const FfiConverterTypeFullScanProgressInspector = new FfiConverterObjectWithCallbacks(uniffiTypeFullScanProgressInspectorImplObjectFactory);
 
 // Add a vtable for the callbacks that go in FullScanProgressInspector.
 
 // Put the implementation in a struct so we don't pollute the top-level namespace
-const uniffiCallbackInterfaceFullScanProgressInspector: {
-  vtable: any;
-  register: () => void;
-} = {
-  // Create the VTable using a series of closures.
-  // ts automatically converts these into C callback functions.
-  vtable: {
-    inspect: (
-      uniffiHandle: bigint,
-      keychain: Uint8Array,
-      index: number,
-      visited: bigint
-    ) => {
-      const uniffiMakeCall = (): void => {
-        const jsCallback =
-          FfiConverterTypeFullScanProgressInspector.lift(uniffiHandle);
-        return jsCallback.inspect(
-          FfiConverterTypeKeychainKind.lift(keychain),
-          FfiConverterUInt32.lift(index),
-          FfiConverterUInt64.lift(visited)
+const uniffiCallbackInterfaceFullScanProgressInspector: { vtable: any; register: () => void; } = {
+    // Create the VTable using a series of closures.
+    // ts automatically converts these into C callback functions.
+    vtable: {
+        inspect: (
+            uniffiHandle: bigint,
+            keychain: Uint8Array,
+            index: number,
+            visited: bigint,) => {
+            const uniffiMakeCall = 
+            ()
+            : void => {
+                const jsCallback = FfiConverterTypeFullScanProgressInspector.lift(uniffiHandle);
+                return jsCallback.inspect(
+                    FfiConverterTypeKeychainKind.lift(keychain), 
+                    FfiConverterUInt32.lift(index), 
+                    FfiConverterUInt64.lift(visited)
+                )
+            };
+            const uniffiResult = UniffiResult.ready<void>();
+            const uniffiHandleSuccess = (obj: any) => {};
+            const uniffiHandleError = (code: number, errBuf: UniffiByteArray) => {
+                UniffiResult.writeError(uniffiResult, code, errBuf);
+            };
+            uniffiTraitInterfaceCall(
+                /*makeCall:*/ uniffiMakeCall,
+                /*handleSuccess:*/ uniffiHandleSuccess,
+                /*handleError:*/ uniffiHandleError,
+                /*lowerString:*/ FfiConverterString.lower.bind(FfiConverterString),
+                /*alloc:*/ nativeModule().rustbuffer_alloc,
+            )
+            return uniffiResult;
+        },
+        uniffi_free: (uniffiHandle: UniffiHandle): void => {
+            // this will throw a stale handle error if the handle isn't found.
+            FfiConverterTypeFullScanProgressInspector.drop(uniffiHandle);
+        },
+        uniffi_clone: (uniffiHandle: UniffiHandle): UniffiHandle => {
+            return FfiConverterTypeFullScanProgressInspector.clone(uniffiHandle);
+        }
+    },
+    register: () => {nativeModule().ubrn_uniffi_bdk_ffi_fn_init_callback_vtable_fullscanprogressinspector(
+            uniffiCallbackInterfaceFullScanProgressInspector.vtable
         );
-      };
-      const uniffiResult = UniffiResult.ready<void>();
-      const uniffiHandleSuccess = (obj: any) => {};
-      const uniffiHandleError = (code: number, errBuf: UniffiByteArray) => {
-        UniffiResult.writeError(uniffiResult, code, errBuf);
-      };
-      uniffiTraitInterfaceCall(
-        /*makeCall:*/ uniffiMakeCall,
-        /*handleSuccess:*/ uniffiHandleSuccess,
-        /*handleError:*/ uniffiHandleError,
-        /*lowerString:*/ FfiConverterString.lower.bind(FfiConverterString),
-        /*alloc:*/ nativeModule().rustbuffer_alloc
-      );
-      return uniffiResult;
     },
-    uniffi_free: (uniffiHandle: UniffiHandle): void => {
-      // this will throw a stale handle error if the handle isn't found.
-      FfiConverterTypeFullScanProgressInspector.drop(uniffiHandle);
-    },
-    uniffi_clone: (uniffiHandle: UniffiHandle): UniffiHandle => {
-      return FfiConverterTypeFullScanProgressInspector.clone(uniffiHandle);
-    },
-  },
-  register: () => {
-    nativeModule().ubrn_uniffi_bdk_ffi_fn_init_callback_vtable_fullscanprogressinspector(
-      uniffiCallbackInterfaceFullScanProgressInspector.vtable
-    );
-  },
 };
 
 /**
@@ -6548,20 +6104,22 @@ const uniffiCallbackInterfaceFullScanProgressInspector: {
  * and call [`KyotoClient::shutdown`] (or simply drop it) when finished.
  */
 export interface KyotoClientLike {
-  /**
-   * Whether the background node is still running.
-   */
-  isRunning(): boolean;
-  /**
-   * Stop the node and release peer connections. Idempotent-ish: returns an
-   * error if the node has already stopped.
-   */
-  shutdown() /*throws*/ : void;
+    
+/**
+ * Whether the background node is still running.
+ */
+    isRunning(): boolean;
+/**
+ * Stop the node and release peer connections. Idempotent-ish: returns an
+ * error if the node has already stopped.
+ */
+    shutdown() /*throws*/: void;
 }
 /**
  * @deprecated Use `KyotoClientLike` instead.
  */
 export type KyotoClientInterface = KyotoClientLike;
+
 
 /**
  * A running BIP157/158 compact-block-filter light client backed by Kyoto.
@@ -6571,186 +6129,144 @@ export type KyotoClientInterface = KyotoClientLike;
  * [`Wallet::sync_with_kyoto`], broadcast via [`Wallet::broadcast_with_kyoto`],
  * and call [`KyotoClient::shutdown`] (or simply drop it) when finished.
  */
-export class KyotoClient
-  extends UniffiAbstractObject
-  implements KyotoClientLike
-{
-  readonly [uniffiTypeNameSymbol] = "KyotoClient";
-  readonly [destructorGuardSymbol]: UniffiGcObject;
-  readonly [pointerLiteralSymbol]: UniffiHandle;
-  /**
-   * Build a light client for `wallet` and start its background node.
-   *
-   * - `scan_type`: [`KyotoScanType::Sync`] to continue from the wallet's
-   * checkpoint, [`KyotoScanType::NewWallet`] for a fresh wallet (headers
-   * only), or [`KyotoScanType::Recovery`] to rescan for restoration.
-   * - `required_peers`: how many peers to maintain (clamped to >= 1).
-   * - `peers`: optional explicit peer IPs; empty falls back to DNS discovery.
-   * - `data_dir`: **deprecated and ignored**. Kyoto no longer persists
-   * headers/peers to disk; kept only for API compatibility.
-   * - `handler`: receives info/warning events from the node.
-   */
-  constructor(
-    wallet: WalletLike,
-    scanType: KyotoScanType,
-    requiredPeers: number,
-    peers: Array<string>,
-    dataDir: string,
-    handler: KyotoNodeEventHandler
-  ) /*throws*/ {
-    super();
-    const pointer = uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_kyotoclient_new(
-          FfiConverterTypeWallet.lower(wallet, nativeModule().rustbuffer_alloc),
-          FfiConverterTypeKyotoScanType.lower(
-            scanType,
-            nativeModule().rustbuffer_alloc
-          ),
-          FfiConverterUInt8.lower(
-            requiredPeers,
-            nativeModule().rustbuffer_alloc
-          ),
-          FfiConverterSequenceString.lower(
-            peers,
-            nativeModule().rustbuffer_alloc
-          ),
-          FfiConverterString.lower(dataDir, nativeModule().rustbuffer_alloc),
-          FfiConverterTypeKyotoNodeEventHandler.lower(
-            handler,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-    this[pointerLiteralSymbol] = pointer;
-    this[destructorGuardSymbol] =
-      uniffiTypeKyotoClientObjectFactory.bless(pointer);
-  }
+export class KyotoClient extends UniffiAbstractObject implements KyotoClientLike {
 
-  /**
-   * Whether the background node is still running.
-   */
-  isRunning(): boolean {
-    return FfiConverterBool.lift(
-      uniffiCaller.rustCall(
-        /*caller:*/ (callStatus) => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_kyotoclient_is_running(
-            uniffiTypeKyotoClientObjectFactory.clonePointer(this),
-            callStatus
-          );
-        },
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-      )
+    readonly [uniffiTypeNameSymbol] = "KyotoClient";
+    readonly [destructorGuardSymbol]: UniffiGcObject;
+    readonly [pointerLiteralSymbol]: UniffiHandle;
+/**
+ * Build a light client for `wallet` and start its background node.
+ *
+ * - `scan_type`: [`KyotoScanType::Sync`] to continue from the wallet's
+ * checkpoint, [`KyotoScanType::NewWallet`] for a fresh wallet (headers
+ * only), or [`KyotoScanType::Recovery`] to rescan for restoration.
+ * - `required_peers`: how many peers to maintain (clamped to >= 1).
+ * - `peers`: optional explicit peer IPs; empty falls back to DNS discovery.
+ * - `data_dir`: **deprecated and ignored**. Kyoto no longer persists
+ * headers/peers to disk; kept only for API compatibility.
+ * - `handler`: receives info/warning events from the node.
+ */
+    constructor(wallet: WalletLike, scanType: KyotoScanType, requiredPeers: number, peers: Array<string>, dataDir: string, handler: KyotoNodeEventHandler) /*throws*/ {
+        super();
+        const pointer =
+            uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_kyotoclient_new(
+        FfiConverterTypeWallet.lower(wallet, nativeModule().rustbuffer_alloc),
+        FfiConverterTypeKyotoScanType.lower(scanType, nativeModule().rustbuffer_alloc),
+        FfiConverterUInt8.lower(requiredPeers, nativeModule().rustbuffer_alloc),
+        FfiConverterSequenceString.lower(peers, nativeModule().rustbuffer_alloc),
+        FfiConverterString.lower(dataDir, nativeModule().rustbuffer_alloc),
+        FfiConverterTypeKyotoNodeEventHandler.lower(handler, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
-  }
-
-  /**
-   * Stop the node and release peer connections. Idempotent-ish: returns an
-   * error if the node has already stopped.
-   */
-  shutdown(): void /*throws*/ {
-    uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_kyotoclient_shutdown(
-          uniffiTypeKyotoClientObjectFactory.clonePointer(this),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  uniffiDestroy(): void {
-    const ptr = (this as any)[destructorGuardSymbol];
-    if (ptr !== undefined) {
-      const pointer = uniffiTypeKyotoClientObjectFactory.pointer(this);
-      uniffiTypeKyotoClientObjectFactory.freePointer(pointer);
-      uniffiTypeKyotoClientObjectFactory.unbless(ptr);
-      delete (this as any)[destructorGuardSymbol];
+        this[pointerLiteralSymbol] = pointer;
+        this[destructorGuardSymbol] = uniffiTypeKyotoClientObjectFactory.bless(pointer);
     }
-  }
 
-  static instanceOf(obj_: any): obj_ is KyotoClient {
-    return uniffiTypeKyotoClientObjectFactory.isConcreteType(obj_);
-  }
+    
+
+    
+/**
+ * Whether the background node is still running.
+ */
+    isRunning(): boolean {
+    return FfiConverterBool.lift(uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_kyotoclient_is_running(
+                uniffiTypeKyotoClientObjectFactory.clonePointer(this),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    ));
+    }
+    
+/**
+ * Stop the node and release peer connections. Idempotent-ish: returns an
+ * error if the node has already stopped.
+ */
+    shutdown(): void /*throws*/ {uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_kyotoclient_shutdown(
+                uniffiTypeKyotoClientObjectFactory.clonePointer(this),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+
+    uniffiDestroy(): void {
+        const ptr = (this as any)[destructorGuardSymbol];
+        if (ptr !== undefined) {
+            const pointer = uniffiTypeKyotoClientObjectFactory.pointer(this);
+            uniffiTypeKyotoClientObjectFactory.freePointer(pointer);
+            uniffiTypeKyotoClientObjectFactory.unbless(ptr);
+            delete (this as any)[destructorGuardSymbol];
+        }
+    }
+
+    static instanceOf(obj_: any): obj_ is KyotoClient {
+        return uniffiTypeKyotoClientObjectFactory.isConcreteType(obj_);
+    }
+
+    
 }
 
-const uniffiTypeKyotoClientObjectFactory: UniffiObjectFactory<KyotoClientLike> =
-  (() => {
+const uniffiTypeKyotoClientObjectFactory: UniffiObjectFactory<KyotoClientLike> = (() => {
+    
     return {
-      create(pointer: UniffiHandle): KyotoClientLike {
+    create(pointer: UniffiHandle): KyotoClientLike {
         const instance = Object.create(KyotoClient.prototype);
         instance[pointerLiteralSymbol] = pointer;
         instance[destructorGuardSymbol] = this.bless(pointer);
         instance[uniffiTypeNameSymbol] = "KyotoClient";
         return instance;
-      },
+    },
 
-      bless(p: UniffiHandle): UniffiGcObject {
+    
+    bless(p: UniffiHandle): UniffiGcObject {
         return uniffiCaller.rustCall(
-          /*caller:*/ (status) =>
-            nativeModule().ubrn_uniffi_internal_fn_method_kyotoclient_ffi__bless_pointer(
-              p,
-              status
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (status) =>
+                nativeModule().ubrn_uniffi_internal_fn_method_kyotoclient_ffi__bless_pointer(p, status),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      unbless(ptr_: UniffiGcObject) {
+    unbless(ptr_: UniffiGcObject) {
         ptr_.markDestroyed();
-      },
+    },
 
-      pointer(obj_: KyotoClientLike): UniffiHandle {
+    pointer(obj_: KyotoClientLike): UniffiHandle {
         if ((obj_ as any)[destructorGuardSymbol] === undefined) {
-          throw new UniffiInternalError.UnexpectedNullPointer();
+            throw new UniffiInternalError.UnexpectedNullPointer();
         }
         return (obj_ as any)[pointerLiteralSymbol];
-      },
+    },
 
-      clonePointer(obj_: KyotoClientLike): UniffiHandle {
+    clonePointer(obj_: KyotoClientLike): UniffiHandle {
         const pointer = this.pointer(obj_);
         return uniffiCaller.rustCall(
-          /*caller:*/ (callStatus) =>
-            nativeModule().ubrn_uniffi_bdk_ffi_fn_clone_kyotoclient(
-              pointer,
-              callStatus
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (callStatus) => nativeModule().ubrn_uniffi_bdk_ffi_fn_clone_kyotoclient(pointer, callStatus),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      freePointer(pointer: UniffiHandle): void {
+    freePointer(pointer: UniffiHandle): void {
         uniffiCaller.rustCall(
-          /*caller:*/ (callStatus) =>
-            nativeModule().ubrn_uniffi_bdk_ffi_fn_free_kyotoclient(
-              pointer,
-              callStatus
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (callStatus) => nativeModule().ubrn_uniffi_bdk_ffi_fn_free_kyotoclient(pointer, callStatus),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      isConcreteType(obj_: any): obj_ is KyotoClientLike {
-        return (
-          obj_[destructorGuardSymbol] &&
-          obj_[uniffiTypeNameSymbol] === "KyotoClient"
-        );
-      },
-    };
-  })();
-const FfiConverterTypeKyotoClient = new FfiConverterObject(
-  uniffiTypeKyotoClientObjectFactory
-);
+    isConcreteType(obj_: any): obj_ is KyotoClientLike {
+        return obj_[destructorGuardSymbol] && obj_[uniffiTypeNameSymbol] === "KyotoClient";
+    },
+}})();
+const FfiConverterTypeKyotoClient = new FfiConverterObject(uniffiTypeKyotoClientObjectFactory);
 
 /**
  * Callback implemented on the JS side to receive node log/warning events while
@@ -6758,556 +6274,483 @@ const FfiConverterTypeKyotoClient = new FfiConverterObject(
  * should return quickly (e.g. forward to a UI log) — they must not block.
  */
 export interface KyotoNodeEventHandler {
-  /**
-   * Informational message (handshakes, progress, blocks received, …).
-   */
-  onInfo(message: string): void;
-  /**
-   * Warning message (peer timeouts, rejected txs, potential forks, …).
-   */
-  onWarning(message: string): void;
+    
+/**
+ * Informational message (handshakes, progress, blocks received, …).
+ */
+    onInfo(message: string): void;
+/**
+ * Warning message (peer timeouts, rejected txs, potential forks, …).
+ */
+    onWarning(message: string): void;
 }
+
 
 /**
  * Callback implemented on the JS side to receive node log/warning events while
  * a [`KyotoClient`] is running. Methods are invoked from background threads and
  * should return quickly (e.g. forward to a UI log) — they must not block.
  */
-export class KyotoNodeEventHandlerImpl
-  extends UniffiAbstractObject
-  implements KyotoNodeEventHandler
-{
-  readonly [uniffiTypeNameSymbol] = "KyotoNodeEventHandlerImpl";
-  readonly [destructorGuardSymbol]: UniffiGcObject;
-  readonly [pointerLiteralSymbol]: UniffiHandle;
-  // No primary constructor declared for this class.
-  private constructor(pointer: UniffiHandle) {
+export class KyotoNodeEventHandlerImpl extends UniffiAbstractObject implements KyotoNodeEventHandler {
+
+    readonly [uniffiTypeNameSymbol] = "KyotoNodeEventHandlerImpl";
+    readonly [destructorGuardSymbol]: UniffiGcObject;
+    readonly [pointerLiteralSymbol]: UniffiHandle;
+    // No primary constructor declared for this class.
+private constructor(pointer: UniffiHandle) {
     super();
     this[pointerLiteralSymbol] = pointer;
-    this[destructorGuardSymbol] =
-      uniffiTypeKyotoNodeEventHandlerImplObjectFactory.bless(pointer);
-  }
-
-  /**
-   * Informational message (handshakes, progress, blocks received, …).
-   */
-  onInfo(message: string): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_kyotonodeeventhandler_on_info(
-          uniffiTypeKyotoNodeEventHandlerImplObjectFactory.clonePointer(this),
-          FfiConverterString.lower(message, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  /**
-   * Warning message (peer timeouts, rejected txs, potential forks, …).
-   */
-  onWarning(message: string): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_kyotonodeeventhandler_on_warning(
-          uniffiTypeKyotoNodeEventHandlerImplObjectFactory.clonePointer(this),
-          FfiConverterString.lower(message, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  uniffiDestroy(): void {
-    const ptr = (this as any)[destructorGuardSymbol];
-    if (ptr !== undefined) {
-      const pointer =
-        uniffiTypeKyotoNodeEventHandlerImplObjectFactory.pointer(this);
-      uniffiTypeKyotoNodeEventHandlerImplObjectFactory.freePointer(pointer);
-      uniffiTypeKyotoNodeEventHandlerImplObjectFactory.unbless(ptr);
-      delete (this as any)[destructorGuardSymbol];
-    }
-  }
-
-  static instanceOf(obj_: any): obj_ is KyotoNodeEventHandlerImpl {
-    return uniffiTypeKyotoNodeEventHandlerImplObjectFactory.isConcreteType(
-      obj_
-    );
-  }
+    this[destructorGuardSymbol] = uniffiTypeKyotoNodeEventHandlerImplObjectFactory.bless(pointer);
 }
 
-const uniffiTypeKyotoNodeEventHandlerImplObjectFactory: UniffiObjectFactory<KyotoNodeEventHandler> =
-  (() => {
+    
+
+    
+/**
+ * Informational message (handshakes, progress, blocks received, …).
+ */
+    onInfo(message: string): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_kyotonodeeventhandler_on_info(
+                uniffiTypeKyotoNodeEventHandlerImplObjectFactory.clonePointer(this),
+        FfiConverterString.lower(message, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+/**
+ * Warning message (peer timeouts, rejected txs, potential forks, …).
+ */
+    onWarning(message: string): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_kyotonodeeventhandler_on_warning(
+                uniffiTypeKyotoNodeEventHandlerImplObjectFactory.clonePointer(this),
+        FfiConverterString.lower(message, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+
+    uniffiDestroy(): void {
+        const ptr = (this as any)[destructorGuardSymbol];
+        if (ptr !== undefined) {
+            const pointer = uniffiTypeKyotoNodeEventHandlerImplObjectFactory.pointer(this);
+            uniffiTypeKyotoNodeEventHandlerImplObjectFactory.freePointer(pointer);
+            uniffiTypeKyotoNodeEventHandlerImplObjectFactory.unbless(ptr);
+            delete (this as any)[destructorGuardSymbol];
+        }
+    }
+
+    static instanceOf(obj_: any): obj_ is KyotoNodeEventHandlerImpl {
+        return uniffiTypeKyotoNodeEventHandlerImplObjectFactory.isConcreteType(obj_);
+    }
+
+    
+}
+
+const uniffiTypeKyotoNodeEventHandlerImplObjectFactory: UniffiObjectFactory<KyotoNodeEventHandler> = (() => {
+    
     return {
-      create(pointer: UniffiHandle): KyotoNodeEventHandler {
+    create(pointer: UniffiHandle): KyotoNodeEventHandler {
         const instance = Object.create(KyotoNodeEventHandlerImpl.prototype);
         instance[pointerLiteralSymbol] = pointer;
         instance[destructorGuardSymbol] = this.bless(pointer);
         instance[uniffiTypeNameSymbol] = "KyotoNodeEventHandlerImpl";
         return instance;
-      },
+    },
 
-      bless(p: UniffiHandle): UniffiGcObject {
+    
+    bless(p: UniffiHandle): UniffiGcObject {
         return uniffiCaller.rustCall(
-          /*caller:*/ (status) =>
-            nativeModule().ubrn_uniffi_internal_fn_method_kyotonodeeventhandler_ffi__bless_pointer(
-              p,
-              status
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (status) =>
+                nativeModule().ubrn_uniffi_internal_fn_method_kyotonodeeventhandler_ffi__bless_pointer(p, status),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      unbless(ptr_: UniffiGcObject) {
+    unbless(ptr_: UniffiGcObject) {
         ptr_.markDestroyed();
-      },
+    },
 
-      pointer(obj_: KyotoNodeEventHandler): UniffiHandle {
+    pointer(obj_: KyotoNodeEventHandler): UniffiHandle {
         if ((obj_ as any)[destructorGuardSymbol] === undefined) {
-          throw new UniffiInternalError.UnexpectedNullPointer();
+            throw new UniffiInternalError.UnexpectedNullPointer();
         }
         return (obj_ as any)[pointerLiteralSymbol];
-      },
+    },
 
-      clonePointer(obj_: KyotoNodeEventHandler): UniffiHandle {
+    clonePointer(obj_: KyotoNodeEventHandler): UniffiHandle {
         const pointer = this.pointer(obj_);
         return uniffiCaller.rustCall(
-          /*caller:*/ (callStatus) =>
-            nativeModule().ubrn_uniffi_bdk_ffi_fn_clone_kyotonodeeventhandler(
-              pointer,
-              callStatus
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (callStatus) => nativeModule().ubrn_uniffi_bdk_ffi_fn_clone_kyotonodeeventhandler(pointer, callStatus),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      freePointer(pointer: UniffiHandle): void {
+    freePointer(pointer: UniffiHandle): void {
         uniffiCaller.rustCall(
-          /*caller:*/ (callStatus) =>
-            nativeModule().ubrn_uniffi_bdk_ffi_fn_free_kyotonodeeventhandler(
-              pointer,
-              callStatus
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (callStatus) => nativeModule().ubrn_uniffi_bdk_ffi_fn_free_kyotonodeeventhandler(pointer, callStatus),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      isConcreteType(obj_: any): obj_ is KyotoNodeEventHandler {
-        return (
-          obj_[destructorGuardSymbol] &&
-          obj_[uniffiTypeNameSymbol] === "KyotoNodeEventHandlerImpl"
-        );
-      },
-    };
-  })();
-const FfiConverterTypeKyotoNodeEventHandler =
-  new FfiConverterObjectWithCallbacks(
-    uniffiTypeKyotoNodeEventHandlerImplObjectFactory
-  );
+    isConcreteType(obj_: any): obj_ is KyotoNodeEventHandler {
+        return obj_[destructorGuardSymbol] && obj_[uniffiTypeNameSymbol] === "KyotoNodeEventHandlerImpl";
+    },
+}})();
+const FfiConverterTypeKyotoNodeEventHandler = new FfiConverterObjectWithCallbacks(uniffiTypeKyotoNodeEventHandlerImplObjectFactory);
 
 // Add a vtable for the callbacks that go in KyotoNodeEventHandler.
 
 // Put the implementation in a struct so we don't pollute the top-level namespace
-const uniffiCallbackInterfaceKyotoNodeEventHandler: {
-  vtable: any;
-  register: () => void;
-} = {
-  // Create the VTable using a series of closures.
-  // ts automatically converts these into C callback functions.
-  vtable: {
-    on_info: (uniffiHandle: bigint, message: Uint8Array) => {
-      const uniffiMakeCall = (): void => {
-        const jsCallback =
-          FfiConverterTypeKyotoNodeEventHandler.lift(uniffiHandle);
-        return jsCallback.onInfo(FfiConverterString.lift(message));
-      };
-      const uniffiResult = UniffiResult.ready<void>();
-      const uniffiHandleSuccess = (obj: any) => {};
-      const uniffiHandleError = (code: number, errBuf: UniffiByteArray) => {
-        UniffiResult.writeError(uniffiResult, code, errBuf);
-      };
-      uniffiTraitInterfaceCall(
-        /*makeCall:*/ uniffiMakeCall,
-        /*handleSuccess:*/ uniffiHandleSuccess,
-        /*handleError:*/ uniffiHandleError,
-        /*lowerString:*/ FfiConverterString.lower.bind(FfiConverterString),
-        /*alloc:*/ nativeModule().rustbuffer_alloc
-      );
-      return uniffiResult;
+const uniffiCallbackInterfaceKyotoNodeEventHandler: { vtable: any; register: () => void; } = {
+    // Create the VTable using a series of closures.
+    // ts automatically converts these into C callback functions.
+    vtable: {
+        on_info: (
+            uniffiHandle: bigint,
+            message: Uint8Array,) => {
+            const uniffiMakeCall = 
+            ()
+            : void => {
+                const jsCallback = FfiConverterTypeKyotoNodeEventHandler.lift(uniffiHandle);
+                return jsCallback.onInfo(
+                    FfiConverterString.lift(message)
+                )
+            };
+            const uniffiResult = UniffiResult.ready<void>();
+            const uniffiHandleSuccess = (obj: any) => {};
+            const uniffiHandleError = (code: number, errBuf: UniffiByteArray) => {
+                UniffiResult.writeError(uniffiResult, code, errBuf);
+            };
+            uniffiTraitInterfaceCall(
+                /*makeCall:*/ uniffiMakeCall,
+                /*handleSuccess:*/ uniffiHandleSuccess,
+                /*handleError:*/ uniffiHandleError,
+                /*lowerString:*/ FfiConverterString.lower.bind(FfiConverterString),
+                /*alloc:*/ nativeModule().rustbuffer_alloc,
+            )
+            return uniffiResult;
+        },
+        on_warning: (
+            uniffiHandle: bigint,
+            message: Uint8Array,) => {
+            const uniffiMakeCall = 
+            ()
+            : void => {
+                const jsCallback = FfiConverterTypeKyotoNodeEventHandler.lift(uniffiHandle);
+                return jsCallback.onWarning(
+                    FfiConverterString.lift(message)
+                )
+            };
+            const uniffiResult = UniffiResult.ready<void>();
+            const uniffiHandleSuccess = (obj: any) => {};
+            const uniffiHandleError = (code: number, errBuf: UniffiByteArray) => {
+                UniffiResult.writeError(uniffiResult, code, errBuf);
+            };
+            uniffiTraitInterfaceCall(
+                /*makeCall:*/ uniffiMakeCall,
+                /*handleSuccess:*/ uniffiHandleSuccess,
+                /*handleError:*/ uniffiHandleError,
+                /*lowerString:*/ FfiConverterString.lower.bind(FfiConverterString),
+                /*alloc:*/ nativeModule().rustbuffer_alloc,
+            )
+            return uniffiResult;
+        },
+        uniffi_free: (uniffiHandle: UniffiHandle): void => {
+            // this will throw a stale handle error if the handle isn't found.
+            FfiConverterTypeKyotoNodeEventHandler.drop(uniffiHandle);
+        },
+        uniffi_clone: (uniffiHandle: UniffiHandle): UniffiHandle => {
+            return FfiConverterTypeKyotoNodeEventHandler.clone(uniffiHandle);
+        }
     },
-    on_warning: (uniffiHandle: bigint, message: Uint8Array) => {
-      const uniffiMakeCall = (): void => {
-        const jsCallback =
-          FfiConverterTypeKyotoNodeEventHandler.lift(uniffiHandle);
-        return jsCallback.onWarning(FfiConverterString.lift(message));
-      };
-      const uniffiResult = UniffiResult.ready<void>();
-      const uniffiHandleSuccess = (obj: any) => {};
-      const uniffiHandleError = (code: number, errBuf: UniffiByteArray) => {
-        UniffiResult.writeError(uniffiResult, code, errBuf);
-      };
-      uniffiTraitInterfaceCall(
-        /*makeCall:*/ uniffiMakeCall,
-        /*handleSuccess:*/ uniffiHandleSuccess,
-        /*handleError:*/ uniffiHandleError,
-        /*lowerString:*/ FfiConverterString.lower.bind(FfiConverterString),
-        /*alloc:*/ nativeModule().rustbuffer_alloc
-      );
-      return uniffiResult;
+    register: () => {nativeModule().ubrn_uniffi_bdk_ffi_fn_init_callback_vtable_kyotonodeeventhandler(
+            uniffiCallbackInterfaceKyotoNodeEventHandler.vtable
+        );
     },
-    uniffi_free: (uniffiHandle: UniffiHandle): void => {
-      // this will throw a stale handle error if the handle isn't found.
-      FfiConverterTypeKyotoNodeEventHandler.drop(uniffiHandle);
-    },
-    uniffi_clone: (uniffiHandle: UniffiHandle): UniffiHandle => {
-      return FfiConverterTypeKyotoNodeEventHandler.clone(uniffiHandle);
-    },
-  },
-  register: () => {
-    nativeModule().ubrn_uniffi_bdk_ffi_fn_init_callback_vtable_kyotonodeeventhandler(
-      uniffiCallbackInterfaceKyotoNodeEventHandler.vtable
-    );
-  },
 };
 
 export interface MnemonicLike {
-  /**
-   * The language of this mnemonic.
-   */
-  language(): Language;
-  /**
-   * Derive the 64-byte seed as hex. Pass an empty string for no passphrase.
-   */
-  toSeedHex(passphrase: string): string;
-  /**
-   * The mnemonic as a space-separated word string.
-   */
-  toString(): string;
-  /**
-   * Number of words (12, 15, 18, 21, or 24).
-   */
-  wordCount(): number;
-  /**
-   * List the individual words.
-   */
-  words(): Array<string>;
+    
+/**
+ * The language of this mnemonic.
+ */
+    language(): Language;
+/**
+ * Derive the 64-byte seed as hex. Pass an empty string for no passphrase.
+ */
+    toSeedHex(passphrase: string): string;
+/**
+ * The mnemonic as a space-separated word string.
+ */
+    toString(): string;
+/**
+ * Number of words (12, 15, 18, 21, or 24).
+ */
+    wordCount(): number;
+/**
+ * List the individual words.
+ */
+    words(): Array<string>;
 }
 /**
  * @deprecated Use `MnemonicLike` instead.
  */
 export type MnemonicInterface = MnemonicLike;
 
+
 export class Mnemonic extends UniffiAbstractObject implements MnemonicLike {
-  readonly [uniffiTypeNameSymbol] = "Mnemonic";
-  readonly [destructorGuardSymbol]: UniffiGcObject;
-  readonly [pointerLiteralSymbol]: UniffiHandle;
-  /**
-   * Generate a new random mnemonic with the given word count (English).
-   */
-  constructor(wordCount: WordCount) /*throws*/ {
-    super();
-    const pointer = uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_mnemonic_new(
-          FfiConverterTypeWordCount.lower(
-            wordCount,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-    this[pointerLiteralSymbol] = pointer;
-    this[destructorGuardSymbol] =
-      uniffiTypeMnemonicObjectFactory.bless(pointer);
-  }
 
-  /**
-   * Create a mnemonic from raw entropy bytes (16–32 bytes).
-   */
-  static fromEntropy(entropy: ArrayBuffer): MnemonicLike /*throws*/ {
-    return FfiConverterTypeMnemonic.lift(
-      uniffiCaller.rustCallWithError(
-        /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        ),
-        /*caller:*/ (callStatus) => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_mnemonic_from_entropy(
-            FfiConverterArrayBuffer.lower(
-              entropy,
-              nativeModule().rustbuffer_alloc
-            ),
-            callStatus
-          );
-        },
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-      )
+    readonly [uniffiTypeNameSymbol] = "Mnemonic";
+    readonly [destructorGuardSymbol]: UniffiGcObject;
+    readonly [pointerLiteralSymbol]: UniffiHandle;
+/**
+ * Generate a new random mnemonic with the given word count (English).
+ */
+    constructor(wordCount: WordCount) /*throws*/ {
+        super();
+        const pointer =
+            uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_mnemonic_new(
+        FfiConverterTypeWordCount.lower(wordCount, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
-  }
+        this[pointerLiteralSymbol] = pointer;
+        this[destructorGuardSymbol] = uniffiTypeMnemonicObjectFactory.bless(pointer);
+    }
 
-  /**
-   * Create a mnemonic from raw entropy bytes in a specific language.
-   */
-  static fromEntropyIn(
-    entropy: ArrayBuffer,
-    language: Language
-  ): MnemonicLike /*throws*/ {
-    return FfiConverterTypeMnemonic.lift(
-      uniffiCaller.rustCallWithError(
-        /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        ),
-        /*caller:*/ (callStatus) => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_mnemonic_from_entropy_in(
-            FfiConverterArrayBuffer.lower(
-              entropy,
-              nativeModule().rustbuffer_alloc
-            ),
-            FfiConverterTypeLanguage.lower(
-              language,
-              nativeModule().rustbuffer_alloc
-            ),
-            callStatus
-          );
-        },
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-      )
-    );
-  }
+    
+/**
+ * Create a mnemonic from raw entropy bytes (16–32 bytes).
+ */
+    static fromEntropy(entropy: ArrayBuffer): MnemonicLike /*throws*/ {
+    return FfiConverterTypeMnemonic.lift(uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_mnemonic_from_entropy(
+        FfiConverterArrayBuffer.lower(entropy, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    ));
+    }
+    
+/**
+ * Create a mnemonic from raw entropy bytes in a specific language.
+ */
+    static fromEntropyIn(entropy: ArrayBuffer, language: Language): MnemonicLike /*throws*/ {
+    return FfiConverterTypeMnemonic.lift(uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_mnemonic_from_entropy_in(
+        FfiConverterArrayBuffer.lower(entropy, nativeModule().rustbuffer_alloc),
+        FfiConverterTypeLanguage.lower(language, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    ));
+    }
+    
+/**
+ * Parse an existing mnemonic string (auto-detects language).
+ */
+    static fromString(mnemonic: string): MnemonicLike /*throws*/ {
+    return FfiConverterTypeMnemonic.lift(uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_mnemonic_from_string(
+        FfiConverterString.lower(mnemonic, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    ));
+    }
+    
+/**
+ * Parse a mnemonic string in a specific language.
+ */
+    static fromStringIn(mnemonic: string, language: Language): MnemonicLike /*throws*/ {
+    return FfiConverterTypeMnemonic.lift(uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_mnemonic_from_string_in(
+        FfiConverterString.lower(mnemonic, nativeModule().rustbuffer_alloc),
+        FfiConverterTypeLanguage.lower(language, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    ));
+    }
+    
 
-  /**
-   * Parse an existing mnemonic string (auto-detects language).
-   */
-  static fromString(mnemonic: string): MnemonicLike /*throws*/ {
-    return FfiConverterTypeMnemonic.lift(
-      uniffiCaller.rustCallWithError(
-        /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        ),
-        /*caller:*/ (callStatus) => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_mnemonic_from_string(
-            FfiConverterString.lower(mnemonic, nativeModule().rustbuffer_alloc),
-            callStatus
-          );
-        },
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-      )
-    );
-  }
-
-  /**
-   * Parse a mnemonic string in a specific language.
-   */
-  static fromStringIn(
-    mnemonic: string,
-    language: Language
-  ): MnemonicLike /*throws*/ {
-    return FfiConverterTypeMnemonic.lift(
-      uniffiCaller.rustCallWithError(
-        /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        ),
-        /*caller:*/ (callStatus) => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_mnemonic_from_string_in(
-            FfiConverterString.lower(mnemonic, nativeModule().rustbuffer_alloc),
-            FfiConverterTypeLanguage.lower(
-              language,
-              nativeModule().rustbuffer_alloc
-            ),
-            callStatus
-          );
-        },
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-      )
-    );
-  }
-
-  /**
-   * The language of this mnemonic.
-   */
-  language(): Language {
+    
+/**
+ * The language of this mnemonic.
+ */
+    language(): Language {
     const __rb: Uint8Array = uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_mnemonic_language(
-          uniffiTypeMnemonicObjectFactory.clonePointer(this),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_mnemonic_language(
+                uniffiTypeMnemonicObjectFactory.clonePointer(this),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterTypeLanguage.lift(__rb);
+        return FfiConverterTypeLanguage.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  /**
-   * Derive the 64-byte seed as hex. Pass an empty string for no passphrase.
-   */
-  toSeedHex(passphrase: string): string {
+    }
+    
+/**
+ * Derive the 64-byte seed as hex. Pass an empty string for no passphrase.
+ */
+    toSeedHex(passphrase: string): string {
     const __rb: Uint8Array = uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_mnemonic_to_seed_hex(
-          uniffiTypeMnemonicObjectFactory.clonePointer(this),
-          FfiConverterString.lower(passphrase, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_mnemonic_to_seed_hex(
+                uniffiTypeMnemonicObjectFactory.clonePointer(this),
+        FfiConverterString.lower(passphrase, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterString.lift(__rb);
+        return FfiConverterString.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  /**
-   * The mnemonic as a space-separated word string.
-   */
-  toString(): string {
+    }
+    
+/**
+ * The mnemonic as a space-separated word string.
+ */
+    toString(): string {
     const __rb: Uint8Array = uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_mnemonic_to_string(
-          uniffiTypeMnemonicObjectFactory.clonePointer(this),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_mnemonic_to_string(
+                uniffiTypeMnemonicObjectFactory.clonePointer(this),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterString.lift(__rb);
+        return FfiConverterString.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  /**
-   * Number of words (12, 15, 18, 21, or 24).
-   */
-  wordCount(): number {
-    return FfiConverterUInt32.lift(
-      uniffiCaller.rustCall(
-        /*caller:*/ (callStatus) => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_mnemonic_word_count(
-            uniffiTypeMnemonicObjectFactory.clonePointer(this),
-            callStatus
-          );
-        },
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-      )
-    );
-  }
-
-  /**
-   * List the individual words.
-   */
-  words(): Array<string> {
+    }
+    
+/**
+ * Number of words (12, 15, 18, 21, or 24).
+ */
+    wordCount(): number {
+    return FfiConverterUInt32.lift(uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_mnemonic_word_count(
+                uniffiTypeMnemonicObjectFactory.clonePointer(this),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    ));
+    }
+    
+/**
+ * List the individual words.
+ */
+    words(): Array<string> {
     const __rb: Uint8Array = uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_mnemonic_words(
-          uniffiTypeMnemonicObjectFactory.clonePointer(this),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_mnemonic_words(
+                uniffiTypeMnemonicObjectFactory.clonePointer(this),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterSequenceString.lift(__rb);
+        return FfiConverterSequenceString.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  uniffiDestroy(): void {
-    const ptr = (this as any)[destructorGuardSymbol];
-    if (ptr !== undefined) {
-      const pointer = uniffiTypeMnemonicObjectFactory.pointer(this);
-      uniffiTypeMnemonicObjectFactory.freePointer(pointer);
-      uniffiTypeMnemonicObjectFactory.unbless(ptr);
-      delete (this as any)[destructorGuardSymbol];
     }
-  }
+    
 
-  static instanceOf(obj_: any): obj_ is Mnemonic {
-    return uniffiTypeMnemonicObjectFactory.isConcreteType(obj_);
-  }
+    uniffiDestroy(): void {
+        const ptr = (this as any)[destructorGuardSymbol];
+        if (ptr !== undefined) {
+            const pointer = uniffiTypeMnemonicObjectFactory.pointer(this);
+            uniffiTypeMnemonicObjectFactory.freePointer(pointer);
+            uniffiTypeMnemonicObjectFactory.unbless(ptr);
+            delete (this as any)[destructorGuardSymbol];
+        }
+    }
+
+    static instanceOf(obj_: any): obj_ is Mnemonic {
+        return uniffiTypeMnemonicObjectFactory.isConcreteType(obj_);
+    }
+
+    
 }
 
-const uniffiTypeMnemonicObjectFactory: UniffiObjectFactory<MnemonicLike> =
-  (() => {
+const uniffiTypeMnemonicObjectFactory: UniffiObjectFactory<MnemonicLike> = (() => {
+    
     return {
-      create(pointer: UniffiHandle): MnemonicLike {
+    create(pointer: UniffiHandle): MnemonicLike {
         const instance = Object.create(Mnemonic.prototype);
         instance[pointerLiteralSymbol] = pointer;
         instance[destructorGuardSymbol] = this.bless(pointer);
         instance[uniffiTypeNameSymbol] = "Mnemonic";
         return instance;
-      },
+    },
 
-      bless(p: UniffiHandle): UniffiGcObject {
+    
+    bless(p: UniffiHandle): UniffiGcObject {
         return uniffiCaller.rustCall(
-          /*caller:*/ (status) =>
-            nativeModule().ubrn_uniffi_internal_fn_method_mnemonic_ffi__bless_pointer(
-              p,
-              status
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (status) =>
+                nativeModule().ubrn_uniffi_internal_fn_method_mnemonic_ffi__bless_pointer(p, status),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      unbless(ptr_: UniffiGcObject) {
+    unbless(ptr_: UniffiGcObject) {
         ptr_.markDestroyed();
-      },
+    },
 
-      pointer(obj_: MnemonicLike): UniffiHandle {
+    pointer(obj_: MnemonicLike): UniffiHandle {
         if ((obj_ as any)[destructorGuardSymbol] === undefined) {
-          throw new UniffiInternalError.UnexpectedNullPointer();
+            throw new UniffiInternalError.UnexpectedNullPointer();
         }
         return (obj_ as any)[pointerLiteralSymbol];
-      },
+    },
 
-      clonePointer(obj_: MnemonicLike): UniffiHandle {
+    clonePointer(obj_: MnemonicLike): UniffiHandle {
         const pointer = this.pointer(obj_);
         return uniffiCaller.rustCall(
-          /*caller:*/ (callStatus) =>
-            nativeModule().ubrn_uniffi_bdk_ffi_fn_clone_mnemonic(
-              pointer,
-              callStatus
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (callStatus) => nativeModule().ubrn_uniffi_bdk_ffi_fn_clone_mnemonic(pointer, callStatus),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      freePointer(pointer: UniffiHandle): void {
+    freePointer(pointer: UniffiHandle): void {
         uniffiCaller.rustCall(
-          /*caller:*/ (callStatus) =>
-            nativeModule().ubrn_uniffi_bdk_ffi_fn_free_mnemonic(
-              pointer,
-              callStatus
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (callStatus) => nativeModule().ubrn_uniffi_bdk_ffi_fn_free_mnemonic(pointer, callStatus),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      isConcreteType(obj_: any): obj_ is MnemonicLike {
-        return (
-          obj_[destructorGuardSymbol] &&
-          obj_[uniffiTypeNameSymbol] === "Mnemonic"
-        );
-      },
-    };
-  })();
-const FfiConverterTypeMnemonic = new FfiConverterObject(
-  uniffiTypeMnemonicObjectFactory
-);
+    isConcreteType(obj_: any): obj_ is MnemonicLike {
+        return obj_[destructorGuardSymbol] && obj_[uniffiTypeNameSymbol] === "Mnemonic";
+    },
+}})();
+const FfiConverterTypeMnemonic = new FfiConverterObject(uniffiTypeMnemonicObjectFactory);
 
 /**
  * **Experimental.** Parameters for [`crate::Wallet::create_psbt`] and
@@ -7316,100 +6759,102 @@ const FfiConverterTypeMnemonic = new FfiConverterObject(
  * [`PsbtParams::add_assets`] and the result comes with a [`Finalizer`].
  */
 export interface PsbtParamsLike {
-  /**
-   * Add spending assets (signing keys and usable timelocks). Without
-   * assets every wallet key is assumed able to sign. If only timelocks are
-   * given, the wallet's keys are used. Only the last `after`/`older` set
-   * across calls is kept.
-   */
-  addAssets(assets: SpendAssets) /*throws*/ : void;
-  /**
-   * Add an OP_RETURN output carrying `data`.
-   */
-  addData(data: ArrayBuffer): void;
-  addGlobalXpubs(): void;
-  addRecipient(address: string, amountSats: bigint): void;
-  addRecipients(recipients: Array<Recipient>): void;
-  addUnspendable(outpoint: OutPoint) /*throws*/ : void;
-  /**
-   * Must-spend a wallet UTXO. Ignored by `replace_by_fee`, which spends the
-   * inputs of the replaced transactions instead.
-   */
-  addUtxo(outpoint: OutPoint) /*throws*/ : void;
-  addUtxos(outpoints: Array<OutPoint>) /*throws*/ : void;
-  /**
-   * Enable BIP-326 anti-fee-sniping using `tip_height` as the current height.
-   */
-  antiFeeSnipingHeight(tipHeight: number) /*throws*/ : void;
-  /**
-   * Treat these transactions as canonical (winning any conflicts) while
-   * building this PSBT.
-   */
-  assumeCanonical(txids: Array<string>) /*throws*/ : void;
-  /**
-   * Send change to this address instead of the wallet's next unused change
-   * address. Required for a sweep (`SelectionStrategy::All` with no recipients).
-   */
-  changeAddress(address: string): void;
-  /**
-   * Restrict coin selection by keychain (change vs. external outputs).
-   */
-  changePolicy(policy: ChangeSpendPolicy): void;
-  coinSelection(strategy: SelectionStrategy): void;
-  /**
-   * Exclude UTXOs with fewer than `min_confirms` confirmations from coin selection.
-   */
-  excludeBelowConfirmations(minConfirms: number): void;
-  /**
-   * Exclude unconfirmed UTXOs from coin selection.
-   */
-  excludeUnconfirmed(): void;
-  /**
-   * nSequence for wallet inputs with no override and no CSV requirement.
-   */
-  fallbackSequence(nsequence: number): void;
-  /**
-   * Target fee rate in sat/vB. Defaults to 1 sat/vB.
-   */
-  feeRate(satPerVbyte: number): void;
-  /**
-   * Minimum transaction nLockTime (consensus value: a height below
-   * 500,000,000, otherwise a UNIX timestamp). Raised by any `after()` the
-   * chosen spending path requires.
-   */
-  locktime(locktime: number): void;
-  /**
-   * Only spend the UTXOs added with `add_utxo(s)`.
-   */
-  manuallySelectedOnly(): void;
-  /**
-   * Height used to evaluate coinbase maturity during coin selection.
-   * Defaults to the wallet tip.
-   */
-  maturityHeight(height: number) /*throws*/ : void;
-  onlyWitnessUtxo(): void;
-  ordering(ordering: TxOrdering): void;
-  removeUtxo(outpoint: OutPoint) /*throws*/ : void;
-  /**
-   * nSequence for a UTXO added with `add_utxo(s)`. Takes precedence over
-   * `fallback_sequence`.
-   */
-  sequenceOverride(outpoint: OutPoint, nsequence: number) /*throws*/ : void;
-  /**
-   * Exclude UTXOs from coin selection.
-   */
-  unspendable(outpoints: Array<OutPoint>) /*throws*/ : void;
-  /**
-   * Transaction version. With version 3 (TRUC), coin selection only spends
-   * unconfirmed UTXOs from v3 parents, and vice versa (BIP-431 rule 2).
-   * Manually added UTXOs bypass this check.
-   */
-  version(version: number): void;
+    
+/**
+ * Add spending assets (signing keys and usable timelocks). Without
+ * assets every wallet key is assumed able to sign. If only timelocks are
+ * given, the wallet's keys are used. Only the last `after`/`older` set
+ * across calls is kept.
+ */
+    addAssets(assets: SpendAssets) /*throws*/: void;
+/**
+ * Add an OP_RETURN output carrying `data`.
+ */
+    addData(data: ArrayBuffer): void;
+    addGlobalXpubs(): void;
+    addRecipient(address: string, amountSats: bigint): void;
+    addRecipients(recipients: Array<Recipient>): void;
+    addUnspendable(outpoint: OutPoint) /*throws*/: void;
+/**
+ * Must-spend a wallet UTXO. Ignored by `replace_by_fee`, which spends the
+ * inputs of the replaced transactions instead.
+ */
+    addUtxo(outpoint: OutPoint) /*throws*/: void;
+    addUtxos(outpoints: Array<OutPoint>) /*throws*/: void;
+/**
+ * Enable BIP-326 anti-fee-sniping using `tip_height` as the current height.
+ */
+    antiFeeSnipingHeight(tipHeight: number) /*throws*/: void;
+/**
+ * Treat these transactions as canonical (winning any conflicts) while
+ * building this PSBT.
+ */
+    assumeCanonical(txids: Array<string>) /*throws*/: void;
+/**
+ * Send change to this address instead of the wallet's next unused change
+ * address. Required for a sweep (`SelectionStrategy::All` with no recipients).
+ */
+    changeAddress(address: string): void;
+/**
+ * Restrict coin selection by keychain (change vs. external outputs).
+ */
+    changePolicy(policy: ChangeSpendPolicy): void;
+    coinSelection(strategy: SelectionStrategy): void;
+/**
+ * Exclude UTXOs with fewer than `min_confirms` confirmations from coin selection.
+ */
+    excludeBelowConfirmations(minConfirms: number): void;
+/**
+ * Exclude unconfirmed UTXOs from coin selection.
+ */
+    excludeUnconfirmed(): void;
+/**
+ * nSequence for wallet inputs with no override and no CSV requirement.
+ */
+    fallbackSequence(nsequence: number): void;
+/**
+ * Target fee rate in sat/vB. Defaults to 1 sat/vB.
+ */
+    feeRate(satPerVbyte: number): void;
+/**
+ * Minimum transaction nLockTime (consensus value: a height below
+ * 500,000,000, otherwise a UNIX timestamp). Raised by any `after()` the
+ * chosen spending path requires.
+ */
+    locktime(locktime: number): void;
+/**
+ * Only spend the UTXOs added with `add_utxo(s)`.
+ */
+    manuallySelectedOnly(): void;
+/**
+ * Height used to evaluate coinbase maturity during coin selection.
+ * Defaults to the wallet tip.
+ */
+    maturityHeight(height: number) /*throws*/: void;
+    onlyWitnessUtxo(): void;
+    ordering(ordering: TxOrdering): void;
+    removeUtxo(outpoint: OutPoint) /*throws*/: void;
+/**
+ * nSequence for a UTXO added with `add_utxo(s)`. Takes precedence over
+ * `fallback_sequence`.
+ */
+    sequenceOverride(outpoint: OutPoint, nsequence: number) /*throws*/: void;
+/**
+ * Exclude UTXOs from coin selection.
+ */
+    unspendable(outpoints: Array<OutPoint>) /*throws*/: void;
+/**
+ * Transaction version. With version 3 (TRUC), coin selection only spends
+ * unconfirmed UTXOs from v3 parents, and vice versa (BIP-431 rule 2).
+ * Manually added UTXOs bypass this check.
+ */
+    version(version: number): void;
 }
 /**
  * @deprecated Use `PsbtParamsLike` instead.
  */
 export type PsbtParamsInterface = PsbtParamsLike;
+
 
 /**
  * **Experimental.** Parameters for [`crate::Wallet::create_psbt`] and
@@ -7418,577 +6863,427 @@ export type PsbtParamsInterface = PsbtParamsLike;
  * [`PsbtParams::add_assets`] and the result comes with a [`Finalizer`].
  */
 export class PsbtParams extends UniffiAbstractObject implements PsbtParamsLike {
-  readonly [uniffiTypeNameSymbol] = "PsbtParams";
-  readonly [destructorGuardSymbol]: UniffiGcObject;
-  readonly [pointerLiteralSymbol]: UniffiHandle;
-  constructor() {
-    super();
-    const pointer = uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_psbtparams_new(
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-    this[pointerLiteralSymbol] = pointer;
-    this[destructorGuardSymbol] =
-      uniffiTypePsbtParamsObjectFactory.bless(pointer);
-  }
 
-  /**
-   * Add spending assets (signing keys and usable timelocks). Without
-   * assets every wallet key is assumed able to sign. If only timelocks are
-   * given, the wallet's keys are used. Only the last `after`/`older` set
-   * across calls is kept.
-   */
-  addAssets(assets: SpendAssets): void /*throws*/ {
-    uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_add_assets(
-          uniffiTypePsbtParamsObjectFactory.clonePointer(this),
-          FfiConverterTypeSpendAssets.lower(
-            assets,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+    readonly [uniffiTypeNameSymbol] = "PsbtParams";
+    readonly [destructorGuardSymbol]: UniffiGcObject;
+    readonly [pointerLiteralSymbol]: UniffiHandle;
+    constructor() {
+        super();
+        const pointer =
+            uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_psbtparams_new(
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
-  }
-
-  /**
-   * Add an OP_RETURN output carrying `data`.
-   */
-  addData(data: ArrayBuffer): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_add_data(
-          uniffiTypePsbtParamsObjectFactory.clonePointer(this),
-          FfiConverterArrayBuffer.lower(data, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  addGlobalXpubs(): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_add_global_xpubs(
-          uniffiTypePsbtParamsObjectFactory.clonePointer(this),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  addRecipient(address: string, amountSats: bigint): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_add_recipient(
-          uniffiTypePsbtParamsObjectFactory.clonePointer(this),
-          FfiConverterString.lower(address, nativeModule().rustbuffer_alloc),
-          FfiConverterUInt64.lower(amountSats, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  addRecipients(recipients: Array<Recipient>): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_add_recipients(
-          uniffiTypePsbtParamsObjectFactory.clonePointer(this),
-          FfiConverterSequenceTypeRecipient.lower(
-            recipients,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  addUnspendable(outpoint: OutPoint): void /*throws*/ {
-    uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_add_unspendable(
-          uniffiTypePsbtParamsObjectFactory.clonePointer(this),
-          FfiConverterTypeOutPoint.lower(
-            outpoint,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  /**
-   * Must-spend a wallet UTXO. Ignored by `replace_by_fee`, which spends the
-   * inputs of the replaced transactions instead.
-   */
-  addUtxo(outpoint: OutPoint): void /*throws*/ {
-    uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_add_utxo(
-          uniffiTypePsbtParamsObjectFactory.clonePointer(this),
-          FfiConverterTypeOutPoint.lower(
-            outpoint,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  addUtxos(outpoints: Array<OutPoint>): void /*throws*/ {
-    uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_add_utxos(
-          uniffiTypePsbtParamsObjectFactory.clonePointer(this),
-          FfiConverterSequenceTypeOutPoint.lower(
-            outpoints,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  /**
-   * Enable BIP-326 anti-fee-sniping using `tip_height` as the current height.
-   */
-  antiFeeSnipingHeight(tipHeight: number): void /*throws*/ {
-    uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_anti_fee_sniping_height(
-          uniffiTypePsbtParamsObjectFactory.clonePointer(this),
-          FfiConverterUInt32.lower(tipHeight, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  /**
-   * Treat these transactions as canonical (winning any conflicts) while
-   * building this PSBT.
-   */
-  assumeCanonical(txids: Array<string>): void /*throws*/ {
-    uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_assume_canonical(
-          uniffiTypePsbtParamsObjectFactory.clonePointer(this),
-          FfiConverterSequenceString.lower(
-            txids,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  /**
-   * Send change to this address instead of the wallet's next unused change
-   * address. Required for a sweep (`SelectionStrategy::All` with no recipients).
-   */
-  changeAddress(address: string): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_change_address(
-          uniffiTypePsbtParamsObjectFactory.clonePointer(this),
-          FfiConverterString.lower(address, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  /**
-   * Restrict coin selection by keychain (change vs. external outputs).
-   */
-  changePolicy(policy: ChangeSpendPolicy): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_change_policy(
-          uniffiTypePsbtParamsObjectFactory.clonePointer(this),
-          FfiConverterTypeChangeSpendPolicy.lower(
-            policy,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  coinSelection(strategy: SelectionStrategy): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_coin_selection(
-          uniffiTypePsbtParamsObjectFactory.clonePointer(this),
-          FfiConverterTypeSelectionStrategy.lower(
-            strategy,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  /**
-   * Exclude UTXOs with fewer than `min_confirms` confirmations from coin selection.
-   */
-  excludeBelowConfirmations(minConfirms: number): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_exclude_below_confirmations(
-          uniffiTypePsbtParamsObjectFactory.clonePointer(this),
-          FfiConverterUInt32.lower(
-            minConfirms,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  /**
-   * Exclude unconfirmed UTXOs from coin selection.
-   */
-  excludeUnconfirmed(): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_exclude_unconfirmed(
-          uniffiTypePsbtParamsObjectFactory.clonePointer(this),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  /**
-   * nSequence for wallet inputs with no override and no CSV requirement.
-   */
-  fallbackSequence(nsequence: number): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_fallback_sequence(
-          uniffiTypePsbtParamsObjectFactory.clonePointer(this),
-          FfiConverterUInt32.lower(nsequence, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  /**
-   * Target fee rate in sat/vB. Defaults to 1 sat/vB.
-   */
-  feeRate(satPerVbyte: number): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_fee_rate(
-          uniffiTypePsbtParamsObjectFactory.clonePointer(this),
-          FfiConverterFloat64.lower(
-            satPerVbyte,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  /**
-   * Minimum transaction nLockTime (consensus value: a height below
-   * 500,000,000, otherwise a UNIX timestamp). Raised by any `after()` the
-   * chosen spending path requires.
-   */
-  locktime(locktime: number): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_locktime(
-          uniffiTypePsbtParamsObjectFactory.clonePointer(this),
-          FfiConverterUInt32.lower(locktime, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  /**
-   * Only spend the UTXOs added with `add_utxo(s)`.
-   */
-  manuallySelectedOnly(): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_manually_selected_only(
-          uniffiTypePsbtParamsObjectFactory.clonePointer(this),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  /**
-   * Height used to evaluate coinbase maturity during coin selection.
-   * Defaults to the wallet tip.
-   */
-  maturityHeight(height: number): void /*throws*/ {
-    uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_maturity_height(
-          uniffiTypePsbtParamsObjectFactory.clonePointer(this),
-          FfiConverterUInt32.lower(height, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  onlyWitnessUtxo(): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_only_witness_utxo(
-          uniffiTypePsbtParamsObjectFactory.clonePointer(this),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  ordering(ordering: TxOrdering): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_ordering(
-          uniffiTypePsbtParamsObjectFactory.clonePointer(this),
-          FfiConverterTypeTxOrdering.lower(
-            ordering,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  removeUtxo(outpoint: OutPoint): void /*throws*/ {
-    uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_remove_utxo(
-          uniffiTypePsbtParamsObjectFactory.clonePointer(this),
-          FfiConverterTypeOutPoint.lower(
-            outpoint,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  /**
-   * nSequence for a UTXO added with `add_utxo(s)`. Takes precedence over
-   * `fallback_sequence`.
-   */
-  sequenceOverride(outpoint: OutPoint, nsequence: number): void /*throws*/ {
-    uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_sequence_override(
-          uniffiTypePsbtParamsObjectFactory.clonePointer(this),
-          FfiConverterTypeOutPoint.lower(
-            outpoint,
-            nativeModule().rustbuffer_alloc
-          ),
-          FfiConverterUInt32.lower(nsequence, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  /**
-   * Exclude UTXOs from coin selection.
-   */
-  unspendable(outpoints: Array<OutPoint>): void /*throws*/ {
-    uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_unspendable(
-          uniffiTypePsbtParamsObjectFactory.clonePointer(this),
-          FfiConverterSequenceTypeOutPoint.lower(
-            outpoints,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  /**
-   * Transaction version. With version 3 (TRUC), coin selection only spends
-   * unconfirmed UTXOs from v3 parents, and vice versa (BIP-431 rule 2).
-   * Manually added UTXOs bypass this check.
-   */
-  version(version: number): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_version(
-          uniffiTypePsbtParamsObjectFactory.clonePointer(this),
-          FfiConverterInt32.lower(version, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  uniffiDestroy(): void {
-    const ptr = (this as any)[destructorGuardSymbol];
-    if (ptr !== undefined) {
-      const pointer = uniffiTypePsbtParamsObjectFactory.pointer(this);
-      uniffiTypePsbtParamsObjectFactory.freePointer(pointer);
-      uniffiTypePsbtParamsObjectFactory.unbless(ptr);
-      delete (this as any)[destructorGuardSymbol];
+        this[pointerLiteralSymbol] = pointer;
+        this[destructorGuardSymbol] = uniffiTypePsbtParamsObjectFactory.bless(pointer);
     }
-  }
 
-  static instanceOf(obj_: any): obj_ is PsbtParams {
-    return uniffiTypePsbtParamsObjectFactory.isConcreteType(obj_);
-  }
+    
+
+    
+/**
+ * Add spending assets (signing keys and usable timelocks). Without
+ * assets every wallet key is assumed able to sign. If only timelocks are
+ * given, the wallet's keys are used. Only the last `after`/`older` set
+ * across calls is kept.
+ */
+    addAssets(assets: SpendAssets): void /*throws*/ {uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_add_assets(
+                uniffiTypePsbtParamsObjectFactory.clonePointer(this),
+        FfiConverterTypeSpendAssets.lower(assets, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+/**
+ * Add an OP_RETURN output carrying `data`.
+ */
+    addData(data: ArrayBuffer): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_add_data(
+                uniffiTypePsbtParamsObjectFactory.clonePointer(this),
+        FfiConverterArrayBuffer.lower(data, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+    addGlobalXpubs(): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_add_global_xpubs(
+                uniffiTypePsbtParamsObjectFactory.clonePointer(this),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+    addRecipient(address: string, amountSats: bigint): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_add_recipient(
+                uniffiTypePsbtParamsObjectFactory.clonePointer(this),
+        FfiConverterString.lower(address, nativeModule().rustbuffer_alloc),
+        FfiConverterUInt64.lower(amountSats, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+    addRecipients(recipients: Array<Recipient>): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_add_recipients(
+                uniffiTypePsbtParamsObjectFactory.clonePointer(this),
+        FfiConverterSequenceTypeRecipient.lower(recipients, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+    addUnspendable(outpoint: OutPoint): void /*throws*/ {uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_add_unspendable(
+                uniffiTypePsbtParamsObjectFactory.clonePointer(this),
+        FfiConverterTypeOutPoint.lower(outpoint, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+/**
+ * Must-spend a wallet UTXO. Ignored by `replace_by_fee`, which spends the
+ * inputs of the replaced transactions instead.
+ */
+    addUtxo(outpoint: OutPoint): void /*throws*/ {uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_add_utxo(
+                uniffiTypePsbtParamsObjectFactory.clonePointer(this),
+        FfiConverterTypeOutPoint.lower(outpoint, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+    addUtxos(outpoints: Array<OutPoint>): void /*throws*/ {uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_add_utxos(
+                uniffiTypePsbtParamsObjectFactory.clonePointer(this),
+        FfiConverterSequenceTypeOutPoint.lower(outpoints, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+/**
+ * Enable BIP-326 anti-fee-sniping using `tip_height` as the current height.
+ */
+    antiFeeSnipingHeight(tipHeight: number): void /*throws*/ {uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_anti_fee_sniping_height(
+                uniffiTypePsbtParamsObjectFactory.clonePointer(this),
+        FfiConverterUInt32.lower(tipHeight, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+/**
+ * Treat these transactions as canonical (winning any conflicts) while
+ * building this PSBT.
+ */
+    assumeCanonical(txids: Array<string>): void /*throws*/ {uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_assume_canonical(
+                uniffiTypePsbtParamsObjectFactory.clonePointer(this),
+        FfiConverterSequenceString.lower(txids, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+/**
+ * Send change to this address instead of the wallet's next unused change
+ * address. Required for a sweep (`SelectionStrategy::All` with no recipients).
+ */
+    changeAddress(address: string): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_change_address(
+                uniffiTypePsbtParamsObjectFactory.clonePointer(this),
+        FfiConverterString.lower(address, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+/**
+ * Restrict coin selection by keychain (change vs. external outputs).
+ */
+    changePolicy(policy: ChangeSpendPolicy): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_change_policy(
+                uniffiTypePsbtParamsObjectFactory.clonePointer(this),
+        FfiConverterTypeChangeSpendPolicy.lower(policy, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+    coinSelection(strategy: SelectionStrategy): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_coin_selection(
+                uniffiTypePsbtParamsObjectFactory.clonePointer(this),
+        FfiConverterTypeSelectionStrategy.lower(strategy, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+/**
+ * Exclude UTXOs with fewer than `min_confirms` confirmations from coin selection.
+ */
+    excludeBelowConfirmations(minConfirms: number): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_exclude_below_confirmations(
+                uniffiTypePsbtParamsObjectFactory.clonePointer(this),
+        FfiConverterUInt32.lower(minConfirms, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+/**
+ * Exclude unconfirmed UTXOs from coin selection.
+ */
+    excludeUnconfirmed(): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_exclude_unconfirmed(
+                uniffiTypePsbtParamsObjectFactory.clonePointer(this),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+/**
+ * nSequence for wallet inputs with no override and no CSV requirement.
+ */
+    fallbackSequence(nsequence: number): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_fallback_sequence(
+                uniffiTypePsbtParamsObjectFactory.clonePointer(this),
+        FfiConverterUInt32.lower(nsequence, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+/**
+ * Target fee rate in sat/vB. Defaults to 1 sat/vB.
+ */
+    feeRate(satPerVbyte: number): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_fee_rate(
+                uniffiTypePsbtParamsObjectFactory.clonePointer(this),
+        FfiConverterFloat64.lower(satPerVbyte, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+/**
+ * Minimum transaction nLockTime (consensus value: a height below
+ * 500,000,000, otherwise a UNIX timestamp). Raised by any `after()` the
+ * chosen spending path requires.
+ */
+    locktime(locktime: number): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_locktime(
+                uniffiTypePsbtParamsObjectFactory.clonePointer(this),
+        FfiConverterUInt32.lower(locktime, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+/**
+ * Only spend the UTXOs added with `add_utxo(s)`.
+ */
+    manuallySelectedOnly(): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_manually_selected_only(
+                uniffiTypePsbtParamsObjectFactory.clonePointer(this),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+/**
+ * Height used to evaluate coinbase maturity during coin selection.
+ * Defaults to the wallet tip.
+ */
+    maturityHeight(height: number): void /*throws*/ {uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_maturity_height(
+                uniffiTypePsbtParamsObjectFactory.clonePointer(this),
+        FfiConverterUInt32.lower(height, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+    onlyWitnessUtxo(): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_only_witness_utxo(
+                uniffiTypePsbtParamsObjectFactory.clonePointer(this),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+    ordering(ordering: TxOrdering): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_ordering(
+                uniffiTypePsbtParamsObjectFactory.clonePointer(this),
+        FfiConverterTypeTxOrdering.lower(ordering, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+    removeUtxo(outpoint: OutPoint): void /*throws*/ {uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_remove_utxo(
+                uniffiTypePsbtParamsObjectFactory.clonePointer(this),
+        FfiConverterTypeOutPoint.lower(outpoint, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+/**
+ * nSequence for a UTXO added with `add_utxo(s)`. Takes precedence over
+ * `fallback_sequence`.
+ */
+    sequenceOverride(outpoint: OutPoint, nsequence: number): void /*throws*/ {uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_sequence_override(
+                uniffiTypePsbtParamsObjectFactory.clonePointer(this),
+        FfiConverterTypeOutPoint.lower(outpoint, nativeModule().rustbuffer_alloc),
+        FfiConverterUInt32.lower(nsequence, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+/**
+ * Exclude UTXOs from coin selection.
+ */
+    unspendable(outpoints: Array<OutPoint>): void /*throws*/ {uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_unspendable(
+                uniffiTypePsbtParamsObjectFactory.clonePointer(this),
+        FfiConverterSequenceTypeOutPoint.lower(outpoints, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+/**
+ * Transaction version. With version 3 (TRUC), coin selection only spends
+ * unconfirmed UTXOs from v3 parents, and vice versa (BIP-431 rule 2).
+ * Manually added UTXOs bypass this check.
+ */
+    version(version: number): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_psbtparams_version(
+                uniffiTypePsbtParamsObjectFactory.clonePointer(this),
+        FfiConverterInt32.lower(version, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+
+    uniffiDestroy(): void {
+        const ptr = (this as any)[destructorGuardSymbol];
+        if (ptr !== undefined) {
+            const pointer = uniffiTypePsbtParamsObjectFactory.pointer(this);
+            uniffiTypePsbtParamsObjectFactory.freePointer(pointer);
+            uniffiTypePsbtParamsObjectFactory.unbless(ptr);
+            delete (this as any)[destructorGuardSymbol];
+        }
+    }
+
+    static instanceOf(obj_: any): obj_ is PsbtParams {
+        return uniffiTypePsbtParamsObjectFactory.isConcreteType(obj_);
+    }
+
+    
 }
 
-const uniffiTypePsbtParamsObjectFactory: UniffiObjectFactory<PsbtParamsLike> =
-  (() => {
+const uniffiTypePsbtParamsObjectFactory: UniffiObjectFactory<PsbtParamsLike> = (() => {
+    
     return {
-      create(pointer: UniffiHandle): PsbtParamsLike {
+    create(pointer: UniffiHandle): PsbtParamsLike {
         const instance = Object.create(PsbtParams.prototype);
         instance[pointerLiteralSymbol] = pointer;
         instance[destructorGuardSymbol] = this.bless(pointer);
         instance[uniffiTypeNameSymbol] = "PsbtParams";
         return instance;
-      },
+    },
 
-      bless(p: UniffiHandle): UniffiGcObject {
+    
+    bless(p: UniffiHandle): UniffiGcObject {
         return uniffiCaller.rustCall(
-          /*caller:*/ (status) =>
-            nativeModule().ubrn_uniffi_internal_fn_method_psbtparams_ffi__bless_pointer(
-              p,
-              status
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (status) =>
+                nativeModule().ubrn_uniffi_internal_fn_method_psbtparams_ffi__bless_pointer(p, status),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      unbless(ptr_: UniffiGcObject) {
+    unbless(ptr_: UniffiGcObject) {
         ptr_.markDestroyed();
-      },
+    },
 
-      pointer(obj_: PsbtParamsLike): UniffiHandle {
+    pointer(obj_: PsbtParamsLike): UniffiHandle {
         if ((obj_ as any)[destructorGuardSymbol] === undefined) {
-          throw new UniffiInternalError.UnexpectedNullPointer();
+            throw new UniffiInternalError.UnexpectedNullPointer();
         }
         return (obj_ as any)[pointerLiteralSymbol];
-      },
+    },
 
-      clonePointer(obj_: PsbtParamsLike): UniffiHandle {
+    clonePointer(obj_: PsbtParamsLike): UniffiHandle {
         const pointer = this.pointer(obj_);
         return uniffiCaller.rustCall(
-          /*caller:*/ (callStatus) =>
-            nativeModule().ubrn_uniffi_bdk_ffi_fn_clone_psbtparams(
-              pointer,
-              callStatus
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (callStatus) => nativeModule().ubrn_uniffi_bdk_ffi_fn_clone_psbtparams(pointer, callStatus),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      freePointer(pointer: UniffiHandle): void {
+    freePointer(pointer: UniffiHandle): void {
         uniffiCaller.rustCall(
-          /*caller:*/ (callStatus) =>
-            nativeModule().ubrn_uniffi_bdk_ffi_fn_free_psbtparams(
-              pointer,
-              callStatus
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (callStatus) => nativeModule().ubrn_uniffi_bdk_ffi_fn_free_psbtparams(pointer, callStatus),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      isConcreteType(obj_: any): obj_ is PsbtParamsLike {
-        return (
-          obj_[destructorGuardSymbol] &&
-          obj_[uniffiTypeNameSymbol] === "PsbtParams"
-        );
-      },
-    };
-  })();
-const FfiConverterTypePsbtParams = new FfiConverterObject(
-  uniffiTypePsbtParamsObjectFactory
-);
+    isConcreteType(obj_: any): obj_ is PsbtParamsLike {
+        return obj_[destructorGuardSymbol] && obj_[uniffiTypeNameSymbol] === "PsbtParams";
+    },
+}})();
+const FfiConverterTypePsbtParams = new FfiConverterObject(uniffiTypePsbtParamsObjectFactory);
 
 /**
  * A reusable Bitcoin Core JSON-RPC connection.
@@ -8001,16 +7296,18 @@ const FfiConverterTypePsbtParams = new FfiConverterObject(
  * [`Wallet::broadcast_with_rpc`].
  */
 export interface RpcClientLike {
-  /**
-   * The node's current chain-tip height. Blocks the calling thread on a
-   * single RPC round-trip (fast against a local node).
-   */
-  getBlockHeight() /*throws*/ : number;
+    
+/**
+ * The node's current chain-tip height. Blocks the calling thread on a
+ * single RPC round-trip (fast against a local node).
+ */
+    getBlockHeight() /*throws*/: number;
 }
 /**
  * @deprecated Use `RpcClientLike` instead.
  */
 export type RpcClientInterface = RpcClientLike;
+
 
 /**
  * A reusable Bitcoin Core JSON-RPC connection.
@@ -8023,157 +7320,126 @@ export type RpcClientInterface = RpcClientLike;
  * [`Wallet::broadcast_with_rpc`].
  */
 export class RpcClient extends UniffiAbstractObject implements RpcClientLike {
-  readonly [uniffiTypeNameSymbol] = "RpcClient";
-  readonly [destructorGuardSymbol]: UniffiGcObject;
-  readonly [pointerLiteralSymbol]: UniffiHandle;
-  /**
-   * Connect to a Bitcoin Core node.
-   *
-   * - `url`: e.g. `"http://127.0.0.1:8332"` (mainnet) or `":18443"` for regtest.
-   * - Auth precedence: if `username` + `password` are both set, use them;
-   * else if `cookie_file` is set, read the node's `.cookie`; else no auth.
-   *
-   * The TS wrapper exposes this as a tagged `auth` union for a nicer API.
-   */
-  constructor(
-    url: string,
-    username: string | undefined,
-    password: string | undefined,
-    cookieFile: string | undefined
-  ) /*throws*/ {
-    super();
-    const pointer = uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_rpcclient_new(
-          FfiConverterString.lower(url, nativeModule().rustbuffer_alloc),
-          FfiConverterOptionalString.lower(
-            username,
-            nativeModule().rustbuffer_alloc
-          ),
-          FfiConverterOptionalString.lower(
-            password,
-            nativeModule().rustbuffer_alloc
-          ),
-          FfiConverterOptionalString.lower(
-            cookieFile,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-    this[pointerLiteralSymbol] = pointer;
-    this[destructorGuardSymbol] =
-      uniffiTypeRpcClientObjectFactory.bless(pointer);
-  }
 
-  /**
-   * The node's current chain-tip height. Blocks the calling thread on a
-   * single RPC round-trip (fast against a local node).
-   */
-  getBlockHeight(): number /*throws*/ {
-    return FfiConverterUInt32.lift(
-      uniffiCaller.rustCallWithError(
-        /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        ),
-        /*caller:*/ (callStatus) => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_rpcclient_get_block_height(
-            uniffiTypeRpcClientObjectFactory.clonePointer(this),
-            callStatus
-          );
-        },
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-      )
+    readonly [uniffiTypeNameSymbol] = "RpcClient";
+    readonly [destructorGuardSymbol]: UniffiGcObject;
+    readonly [pointerLiteralSymbol]: UniffiHandle;
+/**
+ * Connect to a Bitcoin Core node.
+ *
+ * - `url`: e.g. `"http://127.0.0.1:8332"` (mainnet) or `":18443"` for regtest.
+ * - Auth precedence: if `username` + `password` are both set, use them;
+ * else if `cookie_file` is set, read the node's `.cookie`; else no auth.
+ *
+ * The TS wrapper exposes this as a tagged `auth` union for a nicer API.
+ */
+    constructor(url: string, username: string | undefined, password: string | undefined, cookieFile: string | undefined) /*throws*/ {
+        super();
+        const pointer =
+            uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_rpcclient_new(
+        FfiConverterString.lower(url, nativeModule().rustbuffer_alloc),
+        FfiConverterOptionalString.lower(username, nativeModule().rustbuffer_alloc),
+        FfiConverterOptionalString.lower(password, nativeModule().rustbuffer_alloc),
+        FfiConverterOptionalString.lower(cookieFile, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
-  }
-
-  uniffiDestroy(): void {
-    const ptr = (this as any)[destructorGuardSymbol];
-    if (ptr !== undefined) {
-      const pointer = uniffiTypeRpcClientObjectFactory.pointer(this);
-      uniffiTypeRpcClientObjectFactory.freePointer(pointer);
-      uniffiTypeRpcClientObjectFactory.unbless(ptr);
-      delete (this as any)[destructorGuardSymbol];
+        this[pointerLiteralSymbol] = pointer;
+        this[destructorGuardSymbol] = uniffiTypeRpcClientObjectFactory.bless(pointer);
     }
-  }
 
-  static instanceOf(obj_: any): obj_ is RpcClient {
-    return uniffiTypeRpcClientObjectFactory.isConcreteType(obj_);
-  }
+    
+
+    
+/**
+ * The node's current chain-tip height. Blocks the calling thread on a
+ * single RPC round-trip (fast against a local node).
+ */
+    getBlockHeight(): number /*throws*/ {
+    return FfiConverterUInt32.lift(uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_rpcclient_get_block_height(
+                uniffiTypeRpcClientObjectFactory.clonePointer(this),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    ));
+    }
+    
+
+    uniffiDestroy(): void {
+        const ptr = (this as any)[destructorGuardSymbol];
+        if (ptr !== undefined) {
+            const pointer = uniffiTypeRpcClientObjectFactory.pointer(this);
+            uniffiTypeRpcClientObjectFactory.freePointer(pointer);
+            uniffiTypeRpcClientObjectFactory.unbless(ptr);
+            delete (this as any)[destructorGuardSymbol];
+        }
+    }
+
+    static instanceOf(obj_: any): obj_ is RpcClient {
+        return uniffiTypeRpcClientObjectFactory.isConcreteType(obj_);
+    }
+
+    
 }
 
-const uniffiTypeRpcClientObjectFactory: UniffiObjectFactory<RpcClientLike> =
-  (() => {
+const uniffiTypeRpcClientObjectFactory: UniffiObjectFactory<RpcClientLike> = (() => {
+    
     return {
-      create(pointer: UniffiHandle): RpcClientLike {
+    create(pointer: UniffiHandle): RpcClientLike {
         const instance = Object.create(RpcClient.prototype);
         instance[pointerLiteralSymbol] = pointer;
         instance[destructorGuardSymbol] = this.bless(pointer);
         instance[uniffiTypeNameSymbol] = "RpcClient";
         return instance;
-      },
+    },
 
-      bless(p: UniffiHandle): UniffiGcObject {
+    
+    bless(p: UniffiHandle): UniffiGcObject {
         return uniffiCaller.rustCall(
-          /*caller:*/ (status) =>
-            nativeModule().ubrn_uniffi_internal_fn_method_rpcclient_ffi__bless_pointer(
-              p,
-              status
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (status) =>
+                nativeModule().ubrn_uniffi_internal_fn_method_rpcclient_ffi__bless_pointer(p, status),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      unbless(ptr_: UniffiGcObject) {
+    unbless(ptr_: UniffiGcObject) {
         ptr_.markDestroyed();
-      },
+    },
 
-      pointer(obj_: RpcClientLike): UniffiHandle {
+    pointer(obj_: RpcClientLike): UniffiHandle {
         if ((obj_ as any)[destructorGuardSymbol] === undefined) {
-          throw new UniffiInternalError.UnexpectedNullPointer();
+            throw new UniffiInternalError.UnexpectedNullPointer();
         }
         return (obj_ as any)[pointerLiteralSymbol];
-      },
+    },
 
-      clonePointer(obj_: RpcClientLike): UniffiHandle {
+    clonePointer(obj_: RpcClientLike): UniffiHandle {
         const pointer = this.pointer(obj_);
         return uniffiCaller.rustCall(
-          /*caller:*/ (callStatus) =>
-            nativeModule().ubrn_uniffi_bdk_ffi_fn_clone_rpcclient(
-              pointer,
-              callStatus
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (callStatus) => nativeModule().ubrn_uniffi_bdk_ffi_fn_clone_rpcclient(pointer, callStatus),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      freePointer(pointer: UniffiHandle): void {
+    freePointer(pointer: UniffiHandle): void {
         uniffiCaller.rustCall(
-          /*caller:*/ (callStatus) =>
-            nativeModule().ubrn_uniffi_bdk_ffi_fn_free_rpcclient(
-              pointer,
-              callStatus
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (callStatus) => nativeModule().ubrn_uniffi_bdk_ffi_fn_free_rpcclient(pointer, callStatus),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      isConcreteType(obj_: any): obj_ is RpcClientLike {
-        return (
-          obj_[destructorGuardSymbol] &&
-          obj_[uniffiTypeNameSymbol] === "RpcClient"
-        );
-      },
-    };
-  })();
-const FfiConverterTypeRpcClient = new FfiConverterObject(
-  uniffiTypeRpcClientObjectFactory
-);
+    isConcreteType(obj_: any): obj_ is RpcClientLike {
+        return obj_[destructorGuardSymbol] && obj_[uniffiTypeNameSymbol] === "RpcClient";
+    },
+}})();
+const FfiConverterTypeRpcClient = new FfiConverterObject(uniffiTypeRpcClientObjectFactory);
 
 /**
  * Callback invoked while syncing a wallet against a Bitcoin Core node over RPC.
@@ -8189,12 +7455,14 @@ const FfiConverterTypeRpcClient = new FfiConverterObject(
  * thread and must return quickly — it must not block.
  */
 export interface RpcSyncProgressInspector {
-  /**
-   * `current_height`: height of the block just applied.
-   * `tip_height`: the node's chain tip at the start of this sync.
-   */
-  inspect(currentHeight: number, tipHeight: number): void;
+    
+/**
+ * `current_height`: height of the block just applied.
+ * `tip_height`: the node's chain tip at the start of this sync.
+ */
+    inspect(currentHeight: number, tipHeight: number): void;
 }
+
 
 /**
  * Callback invoked while syncing a wallet against a Bitcoin Core node over RPC.
@@ -8209,181 +7477,152 @@ export interface RpcSyncProgressInspector {
  * final call always lands exactly at the tip. `inspect` runs on a background
  * thread and must return quickly — it must not block.
  */
-export class RpcSyncProgressInspectorImpl
-  extends UniffiAbstractObject
-  implements RpcSyncProgressInspector
-{
-  readonly [uniffiTypeNameSymbol] = "RpcSyncProgressInspectorImpl";
-  readonly [destructorGuardSymbol]: UniffiGcObject;
-  readonly [pointerLiteralSymbol]: UniffiHandle;
-  // No primary constructor declared for this class.
-  private constructor(pointer: UniffiHandle) {
+export class RpcSyncProgressInspectorImpl extends UniffiAbstractObject implements RpcSyncProgressInspector {
+
+    readonly [uniffiTypeNameSymbol] = "RpcSyncProgressInspectorImpl";
+    readonly [destructorGuardSymbol]: UniffiGcObject;
+    readonly [pointerLiteralSymbol]: UniffiHandle;
+    // No primary constructor declared for this class.
+private constructor(pointer: UniffiHandle) {
     super();
     this[pointerLiteralSymbol] = pointer;
-    this[destructorGuardSymbol] =
-      uniffiTypeRpcSyncProgressInspectorImplObjectFactory.bless(pointer);
-  }
-
-  /**
-   * `current_height`: height of the block just applied.
-   * `tip_height`: the node's chain tip at the start of this sync.
-   */
-  inspect(currentHeight: number, tipHeight: number): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_rpcsyncprogressinspector_inspect(
-          uniffiTypeRpcSyncProgressInspectorImplObjectFactory.clonePointer(
-            this
-          ),
-          FfiConverterUInt32.lower(
-            currentHeight,
-            nativeModule().rustbuffer_alloc
-          ),
-          FfiConverterUInt32.lower(tipHeight, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  uniffiDestroy(): void {
-    const ptr = (this as any)[destructorGuardSymbol];
-    if (ptr !== undefined) {
-      const pointer =
-        uniffiTypeRpcSyncProgressInspectorImplObjectFactory.pointer(this);
-      uniffiTypeRpcSyncProgressInspectorImplObjectFactory.freePointer(pointer);
-      uniffiTypeRpcSyncProgressInspectorImplObjectFactory.unbless(ptr);
-      delete (this as any)[destructorGuardSymbol];
-    }
-  }
-
-  static instanceOf(obj_: any): obj_ is RpcSyncProgressInspectorImpl {
-    return uniffiTypeRpcSyncProgressInspectorImplObjectFactory.isConcreteType(
-      obj_
-    );
-  }
+    this[destructorGuardSymbol] = uniffiTypeRpcSyncProgressInspectorImplObjectFactory.bless(pointer);
 }
 
-const uniffiTypeRpcSyncProgressInspectorImplObjectFactory: UniffiObjectFactory<RpcSyncProgressInspector> =
-  (() => {
+    
+
+    
+/**
+ * `current_height`: height of the block just applied.
+ * `tip_height`: the node's chain tip at the start of this sync.
+ */
+    inspect(currentHeight: number, tipHeight: number): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_rpcsyncprogressinspector_inspect(
+                uniffiTypeRpcSyncProgressInspectorImplObjectFactory.clonePointer(this),
+        FfiConverterUInt32.lower(currentHeight, nativeModule().rustbuffer_alloc),
+        FfiConverterUInt32.lower(tipHeight, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+
+    uniffiDestroy(): void {
+        const ptr = (this as any)[destructorGuardSymbol];
+        if (ptr !== undefined) {
+            const pointer = uniffiTypeRpcSyncProgressInspectorImplObjectFactory.pointer(this);
+            uniffiTypeRpcSyncProgressInspectorImplObjectFactory.freePointer(pointer);
+            uniffiTypeRpcSyncProgressInspectorImplObjectFactory.unbless(ptr);
+            delete (this as any)[destructorGuardSymbol];
+        }
+    }
+
+    static instanceOf(obj_: any): obj_ is RpcSyncProgressInspectorImpl {
+        return uniffiTypeRpcSyncProgressInspectorImplObjectFactory.isConcreteType(obj_);
+    }
+
+    
+}
+
+const uniffiTypeRpcSyncProgressInspectorImplObjectFactory: UniffiObjectFactory<RpcSyncProgressInspector> = (() => {
+    
     return {
-      create(pointer: UniffiHandle): RpcSyncProgressInspector {
+    create(pointer: UniffiHandle): RpcSyncProgressInspector {
         const instance = Object.create(RpcSyncProgressInspectorImpl.prototype);
         instance[pointerLiteralSymbol] = pointer;
         instance[destructorGuardSymbol] = this.bless(pointer);
         instance[uniffiTypeNameSymbol] = "RpcSyncProgressInspectorImpl";
         return instance;
-      },
+    },
 
-      bless(p: UniffiHandle): UniffiGcObject {
+    
+    bless(p: UniffiHandle): UniffiGcObject {
         return uniffiCaller.rustCall(
-          /*caller:*/ (status) =>
-            nativeModule().ubrn_uniffi_internal_fn_method_rpcsyncprogressinspector_ffi__bless_pointer(
-              p,
-              status
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (status) =>
+                nativeModule().ubrn_uniffi_internal_fn_method_rpcsyncprogressinspector_ffi__bless_pointer(p, status),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      unbless(ptr_: UniffiGcObject) {
+    unbless(ptr_: UniffiGcObject) {
         ptr_.markDestroyed();
-      },
+    },
 
-      pointer(obj_: RpcSyncProgressInspector): UniffiHandle {
+    pointer(obj_: RpcSyncProgressInspector): UniffiHandle {
         if ((obj_ as any)[destructorGuardSymbol] === undefined) {
-          throw new UniffiInternalError.UnexpectedNullPointer();
+            throw new UniffiInternalError.UnexpectedNullPointer();
         }
         return (obj_ as any)[pointerLiteralSymbol];
-      },
+    },
 
-      clonePointer(obj_: RpcSyncProgressInspector): UniffiHandle {
+    clonePointer(obj_: RpcSyncProgressInspector): UniffiHandle {
         const pointer = this.pointer(obj_);
         return uniffiCaller.rustCall(
-          /*caller:*/ (callStatus) =>
-            nativeModule().ubrn_uniffi_bdk_ffi_fn_clone_rpcsyncprogressinspector(
-              pointer,
-              callStatus
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (callStatus) => nativeModule().ubrn_uniffi_bdk_ffi_fn_clone_rpcsyncprogressinspector(pointer, callStatus),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      freePointer(pointer: UniffiHandle): void {
+    freePointer(pointer: UniffiHandle): void {
         uniffiCaller.rustCall(
-          /*caller:*/ (callStatus) =>
-            nativeModule().ubrn_uniffi_bdk_ffi_fn_free_rpcsyncprogressinspector(
-              pointer,
-              callStatus
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (callStatus) => nativeModule().ubrn_uniffi_bdk_ffi_fn_free_rpcsyncprogressinspector(pointer, callStatus),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      isConcreteType(obj_: any): obj_ is RpcSyncProgressInspector {
-        return (
-          obj_[destructorGuardSymbol] &&
-          obj_[uniffiTypeNameSymbol] === "RpcSyncProgressInspectorImpl"
-        );
-      },
-    };
-  })();
-const FfiConverterTypeRpcSyncProgressInspector =
-  new FfiConverterObjectWithCallbacks(
-    uniffiTypeRpcSyncProgressInspectorImplObjectFactory
-  );
+    isConcreteType(obj_: any): obj_ is RpcSyncProgressInspector {
+        return obj_[destructorGuardSymbol] && obj_[uniffiTypeNameSymbol] === "RpcSyncProgressInspectorImpl";
+    },
+}})();
+const FfiConverterTypeRpcSyncProgressInspector = new FfiConverterObjectWithCallbacks(uniffiTypeRpcSyncProgressInspectorImplObjectFactory);
 
 // Add a vtable for the callbacks that go in RpcSyncProgressInspector.
 
 // Put the implementation in a struct so we don't pollute the top-level namespace
-const uniffiCallbackInterfaceRpcSyncProgressInspector: {
-  vtable: any;
-  register: () => void;
-} = {
-  // Create the VTable using a series of closures.
-  // ts automatically converts these into C callback functions.
-  vtable: {
-    inspect: (
-      uniffiHandle: bigint,
-      currentHeight: number,
-      tipHeight: number
-    ) => {
-      const uniffiMakeCall = (): void => {
-        const jsCallback =
-          FfiConverterTypeRpcSyncProgressInspector.lift(uniffiHandle);
-        return jsCallback.inspect(
-          FfiConverterUInt32.lift(currentHeight),
-          FfiConverterUInt32.lift(tipHeight)
+const uniffiCallbackInterfaceRpcSyncProgressInspector: { vtable: any; register: () => void; } = {
+    // Create the VTable using a series of closures.
+    // ts automatically converts these into C callback functions.
+    vtable: {
+        inspect: (
+            uniffiHandle: bigint,
+            currentHeight: number,
+            tipHeight: number,) => {
+            const uniffiMakeCall = 
+            ()
+            : void => {
+                const jsCallback = FfiConverterTypeRpcSyncProgressInspector.lift(uniffiHandle);
+                return jsCallback.inspect(
+                    FfiConverterUInt32.lift(currentHeight), 
+                    FfiConverterUInt32.lift(tipHeight)
+                )
+            };
+            const uniffiResult = UniffiResult.ready<void>();
+            const uniffiHandleSuccess = (obj: any) => {};
+            const uniffiHandleError = (code: number, errBuf: UniffiByteArray) => {
+                UniffiResult.writeError(uniffiResult, code, errBuf);
+            };
+            uniffiTraitInterfaceCall(
+                /*makeCall:*/ uniffiMakeCall,
+                /*handleSuccess:*/ uniffiHandleSuccess,
+                /*handleError:*/ uniffiHandleError,
+                /*lowerString:*/ FfiConverterString.lower.bind(FfiConverterString),
+                /*alloc:*/ nativeModule().rustbuffer_alloc,
+            )
+            return uniffiResult;
+        },
+        uniffi_free: (uniffiHandle: UniffiHandle): void => {
+            // this will throw a stale handle error if the handle isn't found.
+            FfiConverterTypeRpcSyncProgressInspector.drop(uniffiHandle);
+        },
+        uniffi_clone: (uniffiHandle: UniffiHandle): UniffiHandle => {
+            return FfiConverterTypeRpcSyncProgressInspector.clone(uniffiHandle);
+        }
+    },
+    register: () => {nativeModule().ubrn_uniffi_bdk_ffi_fn_init_callback_vtable_rpcsyncprogressinspector(
+            uniffiCallbackInterfaceRpcSyncProgressInspector.vtable
         );
-      };
-      const uniffiResult = UniffiResult.ready<void>();
-      const uniffiHandleSuccess = (obj: any) => {};
-      const uniffiHandleError = (code: number, errBuf: UniffiByteArray) => {
-        UniffiResult.writeError(uniffiResult, code, errBuf);
-      };
-      uniffiTraitInterfaceCall(
-        /*makeCall:*/ uniffiMakeCall,
-        /*handleSuccess:*/ uniffiHandleSuccess,
-        /*handleError:*/ uniffiHandleError,
-        /*lowerString:*/ FfiConverterString.lower.bind(FfiConverterString),
-        /*alloc:*/ nativeModule().rustbuffer_alloc
-      );
-      return uniffiResult;
     },
-    uniffi_free: (uniffiHandle: UniffiHandle): void => {
-      // this will throw a stale handle error if the handle isn't found.
-      FfiConverterTypeRpcSyncProgressInspector.drop(uniffiHandle);
-    },
-    uniffi_clone: (uniffiHandle: UniffiHandle): UniffiHandle => {
-      return FfiConverterTypeRpcSyncProgressInspector.clone(uniffiHandle);
-    },
-  },
-  register: () => {
-    nativeModule().ubrn_uniffi_bdk_ffi_fn_init_callback_vtable_rpcsyncprogressinspector(
-      uniffiCallbackInterfaceRpcSyncProgressInspector.vtable
-    );
-  },
 };
 
 /**
@@ -8397,11 +7636,13 @@ const uniffiCallbackInterfaceRpcSyncProgressInspector: {
  * return quickly — it must not block.
  */
 export interface SyncProgressInspector {
-  /**
-   * `consumed`: items processed so far. `total`: items in the whole request.
-   */
-  inspect(consumed: bigint, total: bigint): void;
+    
+/**
+ * `consumed`: items processed so far. `total`: items in the whole request.
+ */
+    inspect(consumed: bigint, total: bigint): void;
 }
+
 
 /**
  * Callback invoked on each item visited while syncing a wallet against a
@@ -8413,3027 +7654,2223 @@ export interface SyncProgressInspector {
  * completion fraction. `inspect` is called from a background thread and should
  * return quickly — it must not block.
  */
-export class SyncProgressInspectorImpl
-  extends UniffiAbstractObject
-  implements SyncProgressInspector
-{
-  readonly [uniffiTypeNameSymbol] = "SyncProgressInspectorImpl";
-  readonly [destructorGuardSymbol]: UniffiGcObject;
-  readonly [pointerLiteralSymbol]: UniffiHandle;
-  // No primary constructor declared for this class.
-  private constructor(pointer: UniffiHandle) {
+export class SyncProgressInspectorImpl extends UniffiAbstractObject implements SyncProgressInspector {
+
+    readonly [uniffiTypeNameSymbol] = "SyncProgressInspectorImpl";
+    readonly [destructorGuardSymbol]: UniffiGcObject;
+    readonly [pointerLiteralSymbol]: UniffiHandle;
+    // No primary constructor declared for this class.
+private constructor(pointer: UniffiHandle) {
     super();
     this[pointerLiteralSymbol] = pointer;
-    this[destructorGuardSymbol] =
-      uniffiTypeSyncProgressInspectorImplObjectFactory.bless(pointer);
-  }
-
-  /**
-   * `consumed`: items processed so far. `total`: items in the whole request.
-   */
-  inspect(consumed: bigint, total: bigint): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_syncprogressinspector_inspect(
-          uniffiTypeSyncProgressInspectorImplObjectFactory.clonePointer(this),
-          FfiConverterUInt64.lower(consumed, nativeModule().rustbuffer_alloc),
-          FfiConverterUInt64.lower(total, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  uniffiDestroy(): void {
-    const ptr = (this as any)[destructorGuardSymbol];
-    if (ptr !== undefined) {
-      const pointer =
-        uniffiTypeSyncProgressInspectorImplObjectFactory.pointer(this);
-      uniffiTypeSyncProgressInspectorImplObjectFactory.freePointer(pointer);
-      uniffiTypeSyncProgressInspectorImplObjectFactory.unbless(ptr);
-      delete (this as any)[destructorGuardSymbol];
-    }
-  }
-
-  static instanceOf(obj_: any): obj_ is SyncProgressInspectorImpl {
-    return uniffiTypeSyncProgressInspectorImplObjectFactory.isConcreteType(
-      obj_
-    );
-  }
+    this[destructorGuardSymbol] = uniffiTypeSyncProgressInspectorImplObjectFactory.bless(pointer);
 }
 
-const uniffiTypeSyncProgressInspectorImplObjectFactory: UniffiObjectFactory<SyncProgressInspector> =
-  (() => {
+    
+
+    
+/**
+ * `consumed`: items processed so far. `total`: items in the whole request.
+ */
+    inspect(consumed: bigint, total: bigint): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_syncprogressinspector_inspect(
+                uniffiTypeSyncProgressInspectorImplObjectFactory.clonePointer(this),
+        FfiConverterUInt64.lower(consumed, nativeModule().rustbuffer_alloc),
+        FfiConverterUInt64.lower(total, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+
+    uniffiDestroy(): void {
+        const ptr = (this as any)[destructorGuardSymbol];
+        if (ptr !== undefined) {
+            const pointer = uniffiTypeSyncProgressInspectorImplObjectFactory.pointer(this);
+            uniffiTypeSyncProgressInspectorImplObjectFactory.freePointer(pointer);
+            uniffiTypeSyncProgressInspectorImplObjectFactory.unbless(ptr);
+            delete (this as any)[destructorGuardSymbol];
+        }
+    }
+
+    static instanceOf(obj_: any): obj_ is SyncProgressInspectorImpl {
+        return uniffiTypeSyncProgressInspectorImplObjectFactory.isConcreteType(obj_);
+    }
+
+    
+}
+
+const uniffiTypeSyncProgressInspectorImplObjectFactory: UniffiObjectFactory<SyncProgressInspector> = (() => {
+    
     return {
-      create(pointer: UniffiHandle): SyncProgressInspector {
+    create(pointer: UniffiHandle): SyncProgressInspector {
         const instance = Object.create(SyncProgressInspectorImpl.prototype);
         instance[pointerLiteralSymbol] = pointer;
         instance[destructorGuardSymbol] = this.bless(pointer);
         instance[uniffiTypeNameSymbol] = "SyncProgressInspectorImpl";
         return instance;
-      },
+    },
 
-      bless(p: UniffiHandle): UniffiGcObject {
+    
+    bless(p: UniffiHandle): UniffiGcObject {
         return uniffiCaller.rustCall(
-          /*caller:*/ (status) =>
-            nativeModule().ubrn_uniffi_internal_fn_method_syncprogressinspector_ffi__bless_pointer(
-              p,
-              status
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (status) =>
+                nativeModule().ubrn_uniffi_internal_fn_method_syncprogressinspector_ffi__bless_pointer(p, status),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      unbless(ptr_: UniffiGcObject) {
+    unbless(ptr_: UniffiGcObject) {
         ptr_.markDestroyed();
-      },
+    },
 
-      pointer(obj_: SyncProgressInspector): UniffiHandle {
+    pointer(obj_: SyncProgressInspector): UniffiHandle {
         if ((obj_ as any)[destructorGuardSymbol] === undefined) {
-          throw new UniffiInternalError.UnexpectedNullPointer();
+            throw new UniffiInternalError.UnexpectedNullPointer();
         }
         return (obj_ as any)[pointerLiteralSymbol];
-      },
+    },
 
-      clonePointer(obj_: SyncProgressInspector): UniffiHandle {
+    clonePointer(obj_: SyncProgressInspector): UniffiHandle {
         const pointer = this.pointer(obj_);
         return uniffiCaller.rustCall(
-          /*caller:*/ (callStatus) =>
-            nativeModule().ubrn_uniffi_bdk_ffi_fn_clone_syncprogressinspector(
-              pointer,
-              callStatus
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (callStatus) => nativeModule().ubrn_uniffi_bdk_ffi_fn_clone_syncprogressinspector(pointer, callStatus),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      freePointer(pointer: UniffiHandle): void {
+    freePointer(pointer: UniffiHandle): void {
         uniffiCaller.rustCall(
-          /*caller:*/ (callStatus) =>
-            nativeModule().ubrn_uniffi_bdk_ffi_fn_free_syncprogressinspector(
-              pointer,
-              callStatus
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (callStatus) => nativeModule().ubrn_uniffi_bdk_ffi_fn_free_syncprogressinspector(pointer, callStatus),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      isConcreteType(obj_: any): obj_ is SyncProgressInspector {
-        return (
-          obj_[destructorGuardSymbol] &&
-          obj_[uniffiTypeNameSymbol] === "SyncProgressInspectorImpl"
-        );
-      },
-    };
-  })();
-const FfiConverterTypeSyncProgressInspector =
-  new FfiConverterObjectWithCallbacks(
-    uniffiTypeSyncProgressInspectorImplObjectFactory
-  );
+    isConcreteType(obj_: any): obj_ is SyncProgressInspector {
+        return obj_[destructorGuardSymbol] && obj_[uniffiTypeNameSymbol] === "SyncProgressInspectorImpl";
+    },
+}})();
+const FfiConverterTypeSyncProgressInspector = new FfiConverterObjectWithCallbacks(uniffiTypeSyncProgressInspectorImplObjectFactory);
 
 // Add a vtable for the callbacks that go in SyncProgressInspector.
 
 // Put the implementation in a struct so we don't pollute the top-level namespace
-const uniffiCallbackInterfaceSyncProgressInspector: {
-  vtable: any;
-  register: () => void;
-} = {
-  // Create the VTable using a series of closures.
-  // ts automatically converts these into C callback functions.
-  vtable: {
-    inspect: (uniffiHandle: bigint, consumed: bigint, total: bigint) => {
-      const uniffiMakeCall = (): void => {
-        const jsCallback =
-          FfiConverterTypeSyncProgressInspector.lift(uniffiHandle);
-        return jsCallback.inspect(
-          FfiConverterUInt64.lift(consumed),
-          FfiConverterUInt64.lift(total)
+const uniffiCallbackInterfaceSyncProgressInspector: { vtable: any; register: () => void; } = {
+    // Create the VTable using a series of closures.
+    // ts automatically converts these into C callback functions.
+    vtable: {
+        inspect: (
+            uniffiHandle: bigint,
+            consumed: bigint,
+            total: bigint,) => {
+            const uniffiMakeCall = 
+            ()
+            : void => {
+                const jsCallback = FfiConverterTypeSyncProgressInspector.lift(uniffiHandle);
+                return jsCallback.inspect(
+                    FfiConverterUInt64.lift(consumed), 
+                    FfiConverterUInt64.lift(total)
+                )
+            };
+            const uniffiResult = UniffiResult.ready<void>();
+            const uniffiHandleSuccess = (obj: any) => {};
+            const uniffiHandleError = (code: number, errBuf: UniffiByteArray) => {
+                UniffiResult.writeError(uniffiResult, code, errBuf);
+            };
+            uniffiTraitInterfaceCall(
+                /*makeCall:*/ uniffiMakeCall,
+                /*handleSuccess:*/ uniffiHandleSuccess,
+                /*handleError:*/ uniffiHandleError,
+                /*lowerString:*/ FfiConverterString.lower.bind(FfiConverterString),
+                /*alloc:*/ nativeModule().rustbuffer_alloc,
+            )
+            return uniffiResult;
+        },
+        uniffi_free: (uniffiHandle: UniffiHandle): void => {
+            // this will throw a stale handle error if the handle isn't found.
+            FfiConverterTypeSyncProgressInspector.drop(uniffiHandle);
+        },
+        uniffi_clone: (uniffiHandle: UniffiHandle): UniffiHandle => {
+            return FfiConverterTypeSyncProgressInspector.clone(uniffiHandle);
+        }
+    },
+    register: () => {nativeModule().ubrn_uniffi_bdk_ffi_fn_init_callback_vtable_syncprogressinspector(
+            uniffiCallbackInterfaceSyncProgressInspector.vtable
         );
-      };
-      const uniffiResult = UniffiResult.ready<void>();
-      const uniffiHandleSuccess = (obj: any) => {};
-      const uniffiHandleError = (code: number, errBuf: UniffiByteArray) => {
-        UniffiResult.writeError(uniffiResult, code, errBuf);
-      };
-      uniffiTraitInterfaceCall(
-        /*makeCall:*/ uniffiMakeCall,
-        /*handleSuccess:*/ uniffiHandleSuccess,
-        /*handleError:*/ uniffiHandleError,
-        /*lowerString:*/ FfiConverterString.lower.bind(FfiConverterString),
-        /*alloc:*/ nativeModule().rustbuffer_alloc
-      );
-      return uniffiResult;
     },
-    uniffi_free: (uniffiHandle: UniffiHandle): void => {
-      // this will throw a stale handle error if the handle isn't found.
-      FfiConverterTypeSyncProgressInspector.drop(uniffiHandle);
-    },
-    uniffi_clone: (uniffiHandle: UniffiHandle): UniffiHandle => {
-      return FfiConverterTypeSyncProgressInspector.clone(uniffiHandle);
-    },
-  },
-  register: () => {
-    nativeModule().ubrn_uniffi_bdk_ffi_fn_init_callback_vtable_syncprogressinspector(
-      uniffiCallbackInterfaceSyncProgressInspector.vtable
-    );
-  },
 };
 
 export interface WalletLike {
-  broadcastWithElectrum(
-    client: ElectrumClientLike,
-    psbt: PsbtLike,
-    asyncOpts_?: { signal: AbortSignal }
-  ) /*throws*/ : Promise<string>;
-  broadcastWithEsplora(
-    client: EsploraClientLike,
-    psbt: PsbtLike,
-    asyncOpts_?: { signal: AbortSignal }
-  ) /*throws*/ : Promise<string>;
-  broadcastWithKyoto(
-    client: KyotoClientLike,
-    psbt: PsbtLike,
-    asyncOpts_?: { signal: AbortSignal }
-  ) /*throws*/ : Promise<string>;
-  broadcastWithRpc(
-    client: RpcClientLike,
-    psbt: PsbtLike,
-    asyncOpts_?: { signal: AbortSignal }
-  ) /*throws*/ : Promise<string>;
-  buildFeeBump(txid: string, newFeeRate: number) /*throws*/ : PsbtLike;
-  calculateFee(txHex: string) /*throws*/ : bigint;
-  calculateFeeRate(txHex: string) /*throws*/ : number;
-  checkpoints(): Array<BlockId>;
-  /**
-   * **Experimental.** Create a PSBT with bdk_wallet's unstable bdk-tx API.
-   * Sign the PSBT, then finalize it with the returned `finalizer`.
-   * Persists the wallet afterwards (a change address may be revealed).
-   */
-  createPsbt(
-    params: PsbtParamsLike,
-    asyncOpts_?: { signal: AbortSignal }
-  ) /*throws*/ : Promise<CreatePsbtResult>;
-  derivationIndex(keychain: KeychainKind): number | undefined;
-  derivationOfSpk(scriptHex: string) /*throws*/ : DerivationInfo | undefined;
-  descriptorChecksum(keychain: KeychainKind) /*throws*/ : string;
-  drain(
-    address: string,
-    feeRate: number,
-    client: EsploraClientLike,
-    asyncOpts_?: { signal: AbortSignal }
-  ) /*throws*/ : Promise<string>;
-  drainWithElectrum(
-    address: string,
-    feeRate: number,
-    client: ElectrumClientLike,
-    asyncOpts_?: { signal: AbortSignal }
-  ) /*throws*/ : Promise<string>;
-  finalizePsbt(psbt: PsbtLike) /*throws*/ : boolean;
-  fullScanWithElectrum(
-    client: ElectrumClientLike,
-    stopGap: bigint,
-    inspector: FullScanProgressInspector | undefined,
-    asyncOpts_?: { signal: AbortSignal }
-  ) /*throws*/ : Promise<void>;
-  fullScanWithEsplora(
-    client: EsploraClientLike,
-    stopGap: bigint,
-    inspector: FullScanProgressInspector | undefined,
-    asyncOpts_?: { signal: AbortSignal }
-  ) /*throws*/ : Promise<void>;
-  getBalance() /*throws*/ : Balance;
-  getTx(txid: string) /*throws*/ : string | undefined;
-  getUtxo(outpoint: OutPoint) /*throws*/ : LocalOutput | undefined;
-  insertTxout(outpoint: OutPoint, txout: TxOut): void;
-  isMine(scriptHex: string) /*throws*/ : boolean;
-  keychains(): Array<KeychainInfo>;
-  latestCheckpoint(): BlockId | undefined;
-  listOutput() /*throws*/ : Array<LocalOutput>;
-  listUnspent() /*throws*/ : Array<LocalOutput>;
-  listUnusedAddresses(keychain: KeychainKind) /*throws*/ : Array<AddressInfo>;
-  markUsed(keychain: KeychainKind, index: number): boolean;
-  network(): Network;
-  nextDerivationIndex(keychain: KeychainKind): number;
-  nextUnusedAddress(keychain: KeychainKind) /*throws*/ : AddressInfo;
-  peekAddress(keychain: KeychainKind, index: number) /*throws*/ : AddressInfo;
-  persist() /*throws*/ : boolean;
-  policies(keychain: KeychainKind) /*throws*/ : string | undefined;
-  /**
-   * Timelock requirements of a spending path, for `TxBuilder.set_condition`.
-   * `path_map_json` maps policy item ids to the chosen child indexes, e.g.
-   * `{"abcd1234": [1]}`. Returns an empty condition for descriptors without
-   * a policy.
-   */
-  policyCondition(
-    pathMapJson: string,
-    keychain: KeychainKind
-  ) /*throws*/ : Condition;
-  publicDescriptor(keychain: KeychainKind) /*throws*/ : string;
-  /**
-   * **Experimental.** Replace one or more unconfirmed wallet transactions
-   * (RBF) with bdk_wallet's unstable bdk-tx API. The replacement spends the
-   * inputs of the originals, so `PsbtParams.add_utxo(s)` is ignored; add
-   * recipients again (they are not copied from the originals).
-   * Persists the wallet afterwards.
-   */
-  replaceByFee(
-    params: PsbtParamsLike,
-    txids: Array<string>,
-    asyncOpts_?: { signal: AbortSignal }
-  ) /*throws*/ : Promise<CreatePsbtResult>;
-  revealAddressesTo(
-    keychain: KeychainKind,
-    index: number
-  ) /*throws*/ : Array<AddressInfo>;
-  revealNextAddress(keychain: KeychainKind) /*throws*/ : AddressInfo;
-  /**
-   * The revealed scripts of `keychain`, in index order, with whether a
-   * transaction has used each one. Lets the caller pick which scripts a
-   * partial sync should check.
-   */
-  revealedScripts(keychain: KeychainKind): Array<RevealedScript>;
-  send(
-    address: string,
-    amountSats: bigint,
-    feeRate: number,
-    client: EsploraClientLike,
-    asyncOpts_?: { signal: AbortSignal }
-  ) /*throws*/ : Promise<string>;
-  sendWithElectrum(
-    address: string,
-    amountSats: bigint,
-    feeRate: number,
-    client: ElectrumClientLike,
-    asyncOpts_?: { signal: AbortSignal }
-  ) /*throws*/ : Promise<string>;
-  sentAndReceived(txHex: string) /*throws*/ : SentAndReceived;
-  sign(psbt: PsbtLike) /*throws*/ : boolean;
-  /**
-   * Sign with private keys from the given descriptors instead of keys held
-   * by the wallet (the non-deprecated signing path in bdk_wallet 3.2).
-   * Pass the wallet's private descriptor(s), or any descriptor containing
-   * keys that should sign. Multipath (`<0;1>`) private descriptors are not
-   * supported by miniscript; pass one descriptor per path instead.
-   * Returns whether the PSBT was finalized.
-   */
-  signWithDescriptors(
-    psbt: PsbtLike,
-    descriptors: Array<string>
-  ) /*throws*/ : boolean;
-  /**
-   * Spending policy of the keychain's descriptor as JSON (`null` for a
-   * plain single-key descriptor). Use the policy item `id`s to build a
-   * path map for `policy_condition`. Ids may differ from the deprecated
-   * `policies()` output when the wallet holds private keys, so don't mix
-   * them with `TxBuilder.policy_path`.
-   */
-  spendingPolicy(keychain: KeychainKind) /*throws*/ : string | undefined;
-  /**
-   * Sync only the given scripts, outpoints and txids against Electrum.
-   * Scripts are named by keychain position and must already be revealed.
-   * Use [`Wallet::sync_with_electrum`] to check every revealed script.
-   *
-   * Only the chosen scripts are checked for transactions that left the
-   * mempool: a txid given on its own is updated if the server knows it,
-   * and left as is if not. To notice a dropped or replaced unconfirmed
-   * transaction, include a script it pays to or spends from. After a
-   * reorg, confirmed transactions of other scripts may show as unconfirmed
-   * or go missing until a full sync.
-   */
-  syncScriptsWithElectrum(
-    client: ElectrumClientLike,
-    request: SyncScriptsRequest,
-    inspector: SyncProgressInspector | undefined,
-    asyncOpts_?: { signal: AbortSignal }
-  ) /*throws*/ : Promise<void>;
-  /**
-   * Sync only the given scripts, outpoints and txids against Esplora.
-   * Scripts are named by keychain position and must already be revealed.
-   * Use [`Wallet::sync_with_esplora`] to check every revealed script.
-   *
-   * Only the chosen scripts are checked for transactions that left the
-   * mempool: a txid given on its own is updated if the server knows it,
-   * and left as is if not. To notice a dropped or replaced unconfirmed
-   * transaction, include a script it pays to or spends from. After a
-   * reorg, confirmed transactions of other scripts may show as unconfirmed
-   * or go missing until a full sync.
-   */
-  syncScriptsWithEsplora(
-    client: EsploraClientLike,
-    request: SyncScriptsRequest,
-    inspector: SyncProgressInspector | undefined,
-    asyncOpts_?: { signal: AbortSignal }
-  ) /*throws*/ : Promise<void>;
-  syncWithElectrum(
-    client: ElectrumClientLike,
-    stopGap: bigint,
-    inspector: SyncProgressInspector | undefined,
-    asyncOpts_?: { signal: AbortSignal }
-  ) /*throws*/ : Promise<void>;
-  syncWithEsplora(
-    client: EsploraClientLike,
-    stopGap: bigint,
-    inspector: SyncProgressInspector | undefined,
-    asyncOpts_?: { signal: AbortSignal }
-  ) /*throws*/ : Promise<void>;
-  /**
-   * Drive a single sync against the Kyoto light client. Awaits until the node
-   * reports it has caught up to the chain tip, applies the resulting update,
-   * and persists. The scan strategy (incremental vs recovery) is fixed when the
-   * `KyotoClient` is built. Safe to call repeatedly while the node is running.
-   */
-  syncWithKyoto(
-    client: KyotoClientLike,
-    asyncOpts_?: { signal: AbortSignal }
-  ) /*throws*/ : Promise<void>;
-  /**
-   * Sync by downloading full blocks from a Bitcoin Core node.
-   *
-   * Walks blocks from `start_height` up to the node's chain tip, applying each
-   * to the wallet. `start_height` only matters on a wallet with no history yet
-   * (use the wallet's birthday height); once the wallet has a checkpoint, the
-   * emitter resumes from there and `start_height` is effectively a floor.
-   *
-   * If `fetch_mempool` is true, unconfirmed mempool transactions are applied
-   * after the chain is caught up, and txs that dropped out of the mempool are
-   * marked evicted.
-   *
-   * Takes `Arc<Self>` (not `&self`) because the block-apply loop runs inside a
-   * blocking task that owns the wallet across many RPC round-trips, rather than
-   * collecting every block into memory first.
-   */
-  syncWithRpc(
-    client: RpcClientLike,
-    startHeight: number,
-    fetchMempool: boolean,
-    inspector: RpcSyncProgressInspector | undefined,
-    asyncOpts_?: { signal: AbortSignal }
-  ) /*throws*/ : Promise<void>;
-  transactions() /*throws*/ : Array<TxDetails>;
-  /**
-   * Finalize the PSBT and report the outcome of every input (finalized,
-   * already final, foreign input, or unsatisfied with the reason).
-   */
-  tryFinalizePsbt(psbt: PsbtLike) /*throws*/ : FinalizePsbtOutcome;
-  txDetails(txid: string) /*throws*/ : TxDetails | undefined;
-  unmarkUsed(keychain: KeychainKind, index: number): boolean;
+    
+    broadcastWithElectrum(client: ElectrumClientLike, psbt: PsbtLike, asyncOpts_?: { signal: AbortSignal }) /*throws*/: Promise<string>;
+    broadcastWithEsplora(client: EsploraClientLike, psbt: PsbtLike, asyncOpts_?: { signal: AbortSignal }) /*throws*/: Promise<string>;
+    broadcastWithKyoto(client: KyotoClientLike, psbt: PsbtLike, asyncOpts_?: { signal: AbortSignal }) /*throws*/: Promise<string>;
+    broadcastWithRpc(client: RpcClientLike, psbt: PsbtLike, asyncOpts_?: { signal: AbortSignal }) /*throws*/: Promise<string>;
+    buildFeeBump(txid: string, newFeeRate: number) /*throws*/: PsbtLike;
+    calculateFee(txHex: string) /*throws*/: bigint;
+    calculateFeeRate(txHex: string) /*throws*/: number;
+    checkpoints(): Array<BlockId>;
+/**
+ * **Experimental.** Create a PSBT with bdk_wallet's unstable bdk-tx API.
+ * Sign the PSBT, then finalize it with the returned `finalizer`.
+ * Persists the wallet afterwards (a change address may be revealed).
+ */
+    createPsbt(params: PsbtParamsLike, asyncOpts_?: { signal: AbortSignal }) /*throws*/: Promise<CreatePsbtResult>;
+    derivationIndex(keychain: KeychainKind): number | undefined;
+    derivationOfSpk(scriptHex: string) /*throws*/: DerivationInfo | undefined;
+    descriptorChecksum(keychain: KeychainKind) /*throws*/: string;
+    drain(address: string, feeRate: number, client: EsploraClientLike, asyncOpts_?: { signal: AbortSignal }) /*throws*/: Promise<string>;
+    drainWithElectrum(address: string, feeRate: number, client: ElectrumClientLike, asyncOpts_?: { signal: AbortSignal }) /*throws*/: Promise<string>;
+    finalizePsbt(psbt: PsbtLike) /*throws*/: boolean;
+    fullScanWithElectrum(client: ElectrumClientLike, stopGap: bigint, inspector: FullScanProgressInspector | undefined, asyncOpts_?: { signal: AbortSignal }) /*throws*/: Promise<void>;
+    fullScanWithEsplora(client: EsploraClientLike, stopGap: bigint, inspector: FullScanProgressInspector | undefined, asyncOpts_?: { signal: AbortSignal }) /*throws*/: Promise<void>;
+    getBalance() /*throws*/: Balance;
+    getTx(txid: string) /*throws*/: string | undefined;
+    getUtxo(outpoint: OutPoint) /*throws*/: LocalOutput | undefined;
+    insertTxout(outpoint: OutPoint, txout: TxOut): void;
+    isMine(scriptHex: string) /*throws*/: boolean;
+    keychains(): Array<KeychainInfo>;
+    latestCheckpoint(): BlockId | undefined;
+    listOutput() /*throws*/: Array<LocalOutput>;
+    listUnspent() /*throws*/: Array<LocalOutput>;
+    listUnusedAddresses(keychain: KeychainKind) /*throws*/: Array<AddressInfo>;
+    markUsed(keychain: KeychainKind, index: number): boolean;
+    network(): Network;
+    nextDerivationIndex(keychain: KeychainKind): number;
+    nextUnusedAddress(keychain: KeychainKind) /*throws*/: AddressInfo;
+    peekAddress(keychain: KeychainKind, index: number) /*throws*/: AddressInfo;
+    persist() /*throws*/: boolean;
+    policies(keychain: KeychainKind) /*throws*/: string | undefined;
+/**
+ * Timelock requirements of a spending path, for `TxBuilder.set_condition`.
+ * `path_map_json` maps policy item ids to the chosen child indexes, e.g.
+ * `{"abcd1234": [1]}`. Returns an empty condition for descriptors without
+ * a policy.
+ */
+    policyCondition(pathMapJson: string, keychain: KeychainKind) /*throws*/: Condition;
+    publicDescriptor(keychain: KeychainKind) /*throws*/: string;
+/**
+ * **Experimental.** Replace one or more unconfirmed wallet transactions
+ * (RBF) with bdk_wallet's unstable bdk-tx API. The replacement spends the
+ * inputs of the originals, so `PsbtParams.add_utxo(s)` is ignored; add
+ * recipients again (they are not copied from the originals).
+ * Persists the wallet afterwards.
+ */
+    replaceByFee(params: PsbtParamsLike, txids: Array<string>, asyncOpts_?: { signal: AbortSignal }) /*throws*/: Promise<CreatePsbtResult>;
+    revealAddressesTo(keychain: KeychainKind, index: number) /*throws*/: Array<AddressInfo>;
+    revealNextAddress(keychain: KeychainKind) /*throws*/: AddressInfo;
+/**
+ * The revealed scripts of `keychain`, in index order, with whether a
+ * transaction has used each one. Lets the caller pick which scripts a
+ * partial sync should check.
+ */
+    revealedScripts(keychain: KeychainKind): Array<RevealedScript>;
+    send(address: string, amountSats: bigint, feeRate: number, client: EsploraClientLike, asyncOpts_?: { signal: AbortSignal }) /*throws*/: Promise<string>;
+    sendWithElectrum(address: string, amountSats: bigint, feeRate: number, client: ElectrumClientLike, asyncOpts_?: { signal: AbortSignal }) /*throws*/: Promise<string>;
+    sentAndReceived(txHex: string) /*throws*/: SentAndReceived;
+    sign(psbt: PsbtLike) /*throws*/: boolean;
+/**
+ * Sign with private keys from the given descriptors instead of keys held
+ * by the wallet (the non-deprecated signing path in bdk_wallet 3.2).
+ * Pass the wallet's private descriptor(s), or any descriptor containing
+ * keys that should sign. Multipath (`<0;1>`) private descriptors are not
+ * supported by miniscript; pass one descriptor per path instead.
+ * Returns whether the PSBT was finalized.
+ */
+    signWithDescriptors(psbt: PsbtLike, descriptors: Array<string>) /*throws*/: boolean;
+/**
+ * Spending policy of the keychain's descriptor as JSON (`null` for a
+ * plain single-key descriptor). Use the policy item `id`s to build a
+ * path map for `policy_condition`. Ids may differ from the deprecated
+ * `policies()` output when the wallet holds private keys, so don't mix
+ * them with `TxBuilder.policy_path`.
+ */
+    spendingPolicy(keychain: KeychainKind) /*throws*/: string | undefined;
+/**
+ * Sync only the given scripts, outpoints and txids against Electrum.
+ * Scripts are named by keychain position and must already be revealed.
+ * Use [`Wallet::sync_with_electrum`] to check every revealed script.
+ *
+ * Only the chosen scripts are checked for transactions that left the
+ * mempool: a txid given on its own is updated if the server knows it,
+ * and left as is if not. To notice a dropped or replaced unconfirmed
+ * transaction, include a script it pays to or spends from. After a
+ * reorg, confirmed transactions of other scripts may show as unconfirmed
+ * or go missing until a full sync.
+ */
+    syncScriptsWithElectrum(client: ElectrumClientLike, request: SyncScriptsRequest, inspector: SyncProgressInspector | undefined, asyncOpts_?: { signal: AbortSignal }) /*throws*/: Promise<void>;
+/**
+ * Sync only the given scripts, outpoints and txids against Esplora.
+ * Scripts are named by keychain position and must already be revealed.
+ * Use [`Wallet::sync_with_esplora`] to check every revealed script.
+ *
+ * Only the chosen scripts are checked for transactions that left the
+ * mempool: a txid given on its own is updated if the server knows it,
+ * and left as is if not. To notice a dropped or replaced unconfirmed
+ * transaction, include a script it pays to or spends from. After a
+ * reorg, confirmed transactions of other scripts may show as unconfirmed
+ * or go missing until a full sync.
+ */
+    syncScriptsWithEsplora(client: EsploraClientLike, request: SyncScriptsRequest, inspector: SyncProgressInspector | undefined, asyncOpts_?: { signal: AbortSignal }) /*throws*/: Promise<void>;
+    syncWithElectrum(client: ElectrumClientLike, stopGap: bigint, inspector: SyncProgressInspector | undefined, asyncOpts_?: { signal: AbortSignal }) /*throws*/: Promise<void>;
+    syncWithEsplora(client: EsploraClientLike, stopGap: bigint, inspector: SyncProgressInspector | undefined, asyncOpts_?: { signal: AbortSignal }) /*throws*/: Promise<void>;
+/**
+ * Drive a single sync against the Kyoto light client. Awaits until the node
+ * reports it has caught up to the chain tip, applies the resulting update,
+ * and persists. The scan strategy (incremental vs recovery) is fixed when the
+ * `KyotoClient` is built. Safe to call repeatedly while the node is running.
+ */
+    syncWithKyoto(client: KyotoClientLike, asyncOpts_?: { signal: AbortSignal }) /*throws*/: Promise<void>;
+/**
+ * Sync by downloading full blocks from a Bitcoin Core node.
+ *
+ * Walks blocks from `start_height` up to the node's chain tip, applying each
+ * to the wallet. `start_height` only matters on a wallet with no history yet
+ * (use the wallet's birthday height); once the wallet has a checkpoint, the
+ * emitter resumes from there and `start_height` is effectively a floor.
+ *
+ * If `fetch_mempool` is true, unconfirmed mempool transactions are applied
+ * after the chain is caught up, and txs that dropped out of the mempool are
+ * marked evicted.
+ *
+ * Takes `Arc<Self>` (not `&self`) because the block-apply loop runs inside a
+ * blocking task that owns the wallet across many RPC round-trips, rather than
+ * collecting every block into memory first.
+ */
+    syncWithRpc(client: RpcClientLike, startHeight: number, fetchMempool: boolean, inspector: RpcSyncProgressInspector | undefined, asyncOpts_?: { signal: AbortSignal }) /*throws*/: Promise<void>;
+    transactions() /*throws*/: Array<TxDetails>;
+/**
+ * Finalize the PSBT and report the outcome of every input (finalized,
+ * already final, foreign input, or unsatisfied with the reason).
+ */
+    tryFinalizePsbt(psbt: PsbtLike) /*throws*/: FinalizePsbtOutcome;
+    txDetails(txid: string) /*throws*/: TxDetails | undefined;
+    unmarkUsed(keychain: KeychainKind, index: number): boolean;
 }
 /**
  * @deprecated Use `WalletLike` instead.
  */
 export type WalletInterface = WalletLike;
 
+
 export class Wallet extends UniffiAbstractObject implements WalletLike {
-  readonly [uniffiTypeNameSymbol] = "Wallet";
-  readonly [destructorGuardSymbol]: UniffiGcObject;
-  readonly [pointerLiteralSymbol]: UniffiHandle;
-  /**
-   * Create or load a persisted wallet (sync — for async use create_wallet()).
-   */
-  constructor(
-    descriptor: string,
-    changeDescriptor: string | undefined,
-    network: Network,
-    dbPath: string
-  ) /*throws*/ {
-    super();
-    const pointer = uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_wallet_new(
-          FfiConverterString.lower(descriptor, nativeModule().rustbuffer_alloc),
-          FfiConverterOptionalString.lower(
-            changeDescriptor,
-            nativeModule().rustbuffer_alloc
-          ),
-          FfiConverterTypeNetwork.lower(
-            network,
-            nativeModule().rustbuffer_alloc
-          ),
-          FfiConverterString.lower(dbPath, nativeModule().rustbuffer_alloc),
-          callStatus
+
+    readonly [uniffiTypeNameSymbol] = "Wallet";
+    readonly [destructorGuardSymbol]: UniffiGcObject;
+    readonly [pointerLiteralSymbol]: UniffiHandle;
+/**
+ * Create or load a persisted wallet (sync — for async use create_wallet()).
+ */
+    constructor(descriptor: string, changeDescriptor: string | undefined, network: Network, dbPath: string) /*throws*/ {
+        super();
+        const pointer =
+            uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_wallet_new(
+        FfiConverterString.lower(descriptor, nativeModule().rustbuffer_alloc),
+        FfiConverterOptionalString.lower(changeDescriptor, nativeModule().rustbuffer_alloc),
+        FfiConverterTypeNetwork.lower(network, nativeModule().rustbuffer_alloc),
+        FfiConverterString.lower(dbPath, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+        this[pointerLiteralSymbol] = pointer;
+        this[destructorGuardSymbol] = uniffiTypeWalletObjectFactory.bless(pointer);
+    }
+
+    
+    static newFromMultipath(descriptor: string, network: Network, dbPath: string): WalletLike /*throws*/ {
+    return FfiConverterTypeWallet.lift(uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_wallet_new_from_multipath(
+        FfiConverterString.lower(descriptor, nativeModule().rustbuffer_alloc),
+        FfiConverterTypeNetwork.lower(network, nativeModule().rustbuffer_alloc),
+        FfiConverterString.lower(dbPath, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    ));
+    }
+    
+
+    
+    async broadcastWithElectrum(client: ElectrumClientLike, psbt: PsbtLike, asyncOpts_?: { signal: AbortSignal }): Promise<string> /*throws*/ {
+    const __stack = uniffiIsDebug ? new Error().stack : undefined;
+    try {
+        return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller,
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_broadcast_with_electrum(
+                    uniffiTypeWalletObjectFactory.clonePointer(this),FfiConverterTypeElectrumClient.lower(client, nativeModule().rustbuffer_alloc),FfiConverterTypePsbt.lower(psbt, nativeModule().rustbuffer_alloc)
+                );
+            },
+            /*pollFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_poll_rust_buffer,
+            /*cancelFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_cancel_rust_buffer,
+            /*completeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_complete_rust_buffer,
+            /*freeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_free_rust_buffer,
+            // Async returns always go through the JS-side converter: the
+            // FFI symbol returns the future handle (u64), and the user-level
+            // RustBuffer comes back via the shared `rust_future_complete_*`
+            // export. The bytes the runtime hands back must be deserialized
+            // here using the per-callable return-type converter.
+            // Borrowed view over foreign memory: the call site owns the free,
+            // as on the sync paths. Unconditional — a no-op where buffers are
+            // already JS-owned.
+            /*liftFunc:*/ (__rb) => {
+                try {
+                    return FfiConverterString.lift(__rb);
+                } finally {
+                    nativeModule().rustbuffer_free(__rb);
+                }
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+            /*asyncOpts:*/ asyncOpts_,
+            /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError)
         );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-    this[pointerLiteralSymbol] = pointer;
-    this[destructorGuardSymbol] = uniffiTypeWalletObjectFactory.bless(pointer);
-  }
-
-  static newFromMultipath(
-    descriptor: string,
-    network: Network,
-    dbPath: string
-  ): WalletLike /*throws*/ {
-    return FfiConverterTypeWallet.lift(
-      uniffiCaller.rustCallWithError(
-        /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        ),
-        /*caller:*/ (callStatus) => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_wallet_new_from_multipath(
-            FfiConverterString.lower(
-              descriptor,
-              nativeModule().rustbuffer_alloc
-            ),
-            FfiConverterTypeNetwork.lower(
-              network,
-              nativeModule().rustbuffer_alloc
-            ),
-            FfiConverterString.lower(dbPath, nativeModule().rustbuffer_alloc),
-            callStatus
-          );
-        },
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-      )
-    );
-  }
-
-  async broadcastWithElectrum(
-    client: ElectrumClientLike,
-    psbt: PsbtLike,
-    asyncOpts_?: { signal: AbortSignal }
-  ): Promise<string> /*throws*/ {
+    } catch (__error: any) {
+        if (uniffiIsDebug && __error instanceof Error) {
+            __error.stack = __stack;
+        }
+        throw __error;
+    }
+    }
+    
+    async broadcastWithEsplora(client: EsploraClientLike, psbt: PsbtLike, asyncOpts_?: { signal: AbortSignal }): Promise<string> /*throws*/ {
     const __stack = uniffiIsDebug ? new Error().stack : undefined;
     try {
-      return await uniffiRustCallAsync(
-        /*rustCaller:*/ uniffiCaller,
-        /*rustFutureFunc:*/ () => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_broadcast_with_electrum(
-            uniffiTypeWalletObjectFactory.clonePointer(this),
-            FfiConverterTypeElectrumClient.lower(
-              client,
-              nativeModule().rustbuffer_alloc
-            ),
-            FfiConverterTypePsbt.lower(psbt, nativeModule().rustbuffer_alloc)
-          );
-        },
-        /*pollFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_poll_rust_buffer,
-        /*cancelFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_cancel_rust_buffer,
-        /*completeFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_complete_rust_buffer,
-        /*freeFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_free_rust_buffer,
-        // Async returns always go through the JS-side converter: the
-        // FFI symbol returns the future handle (u64), and the user-level
-        // RustBuffer comes back via the shared `rust_future_complete_*`
-        // export. The bytes the runtime hands back must be deserialized
-        // here using the per-callable return-type converter.
-        // Borrowed view over foreign memory: the call site owns the free,
-        // as on the sync paths. Unconditional — a no-op where buffers are
-        // already JS-owned.
-        /*liftFunc:*/ (__rb) => {
-          try {
-            return FfiConverterString.lift(__rb);
-          } finally {
-            nativeModule().rustbuffer_free(__rb);
-          }
-        },
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
-        /*asyncOpts:*/ asyncOpts_,
-        /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        )
-      );
+        return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller,
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_broadcast_with_esplora(
+                    uniffiTypeWalletObjectFactory.clonePointer(this),FfiConverterTypeEsploraClient.lower(client, nativeModule().rustbuffer_alloc),FfiConverterTypePsbt.lower(psbt, nativeModule().rustbuffer_alloc)
+                );
+            },
+            /*pollFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_poll_rust_buffer,
+            /*cancelFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_cancel_rust_buffer,
+            /*completeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_complete_rust_buffer,
+            /*freeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_free_rust_buffer,
+            // Async returns always go through the JS-side converter: the
+            // FFI symbol returns the future handle (u64), and the user-level
+            // RustBuffer comes back via the shared `rust_future_complete_*`
+            // export. The bytes the runtime hands back must be deserialized
+            // here using the per-callable return-type converter.
+            // Borrowed view over foreign memory: the call site owns the free,
+            // as on the sync paths. Unconditional — a no-op where buffers are
+            // already JS-owned.
+            /*liftFunc:*/ (__rb) => {
+                try {
+                    return FfiConverterString.lift(__rb);
+                } finally {
+                    nativeModule().rustbuffer_free(__rb);
+                }
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+            /*asyncOpts:*/ asyncOpts_,
+            /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError)
+        );
     } catch (__error: any) {
-      if (uniffiIsDebug && __error instanceof Error) {
-        __error.stack = __stack;
-      }
-      throw __error;
+        if (uniffiIsDebug && __error instanceof Error) {
+            __error.stack = __stack;
+        }
+        throw __error;
     }
-  }
-
-  async broadcastWithEsplora(
-    client: EsploraClientLike,
-    psbt: PsbtLike,
-    asyncOpts_?: { signal: AbortSignal }
-  ): Promise<string> /*throws*/ {
+    }
+    
+    async broadcastWithKyoto(client: KyotoClientLike, psbt: PsbtLike, asyncOpts_?: { signal: AbortSignal }): Promise<string> /*throws*/ {
     const __stack = uniffiIsDebug ? new Error().stack : undefined;
     try {
-      return await uniffiRustCallAsync(
-        /*rustCaller:*/ uniffiCaller,
-        /*rustFutureFunc:*/ () => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_broadcast_with_esplora(
-            uniffiTypeWalletObjectFactory.clonePointer(this),
-            FfiConverterTypeEsploraClient.lower(
-              client,
-              nativeModule().rustbuffer_alloc
-            ),
-            FfiConverterTypePsbt.lower(psbt, nativeModule().rustbuffer_alloc)
-          );
-        },
-        /*pollFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_poll_rust_buffer,
-        /*cancelFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_cancel_rust_buffer,
-        /*completeFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_complete_rust_buffer,
-        /*freeFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_free_rust_buffer,
-        // Async returns always go through the JS-side converter: the
-        // FFI symbol returns the future handle (u64), and the user-level
-        // RustBuffer comes back via the shared `rust_future_complete_*`
-        // export. The bytes the runtime hands back must be deserialized
-        // here using the per-callable return-type converter.
-        // Borrowed view over foreign memory: the call site owns the free,
-        // as on the sync paths. Unconditional — a no-op where buffers are
-        // already JS-owned.
-        /*liftFunc:*/ (__rb) => {
-          try {
-            return FfiConverterString.lift(__rb);
-          } finally {
-            nativeModule().rustbuffer_free(__rb);
-          }
-        },
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
-        /*asyncOpts:*/ asyncOpts_,
-        /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        )
-      );
+        return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller,
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_broadcast_with_kyoto(
+                    uniffiTypeWalletObjectFactory.clonePointer(this),FfiConverterTypeKyotoClient.lower(client, nativeModule().rustbuffer_alloc),FfiConverterTypePsbt.lower(psbt, nativeModule().rustbuffer_alloc)
+                );
+            },
+            /*pollFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_poll_rust_buffer,
+            /*cancelFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_cancel_rust_buffer,
+            /*completeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_complete_rust_buffer,
+            /*freeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_free_rust_buffer,
+            // Async returns always go through the JS-side converter: the
+            // FFI symbol returns the future handle (u64), and the user-level
+            // RustBuffer comes back via the shared `rust_future_complete_*`
+            // export. The bytes the runtime hands back must be deserialized
+            // here using the per-callable return-type converter.
+            // Borrowed view over foreign memory: the call site owns the free,
+            // as on the sync paths. Unconditional — a no-op where buffers are
+            // already JS-owned.
+            /*liftFunc:*/ (__rb) => {
+                try {
+                    return FfiConverterString.lift(__rb);
+                } finally {
+                    nativeModule().rustbuffer_free(__rb);
+                }
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+            /*asyncOpts:*/ asyncOpts_,
+            /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError)
+        );
     } catch (__error: any) {
-      if (uniffiIsDebug && __error instanceof Error) {
-        __error.stack = __stack;
-      }
-      throw __error;
+        if (uniffiIsDebug && __error instanceof Error) {
+            __error.stack = __stack;
+        }
+        throw __error;
     }
-  }
-
-  async broadcastWithKyoto(
-    client: KyotoClientLike,
-    psbt: PsbtLike,
-    asyncOpts_?: { signal: AbortSignal }
-  ): Promise<string> /*throws*/ {
+    }
+    
+    async broadcastWithRpc(client: RpcClientLike, psbt: PsbtLike, asyncOpts_?: { signal: AbortSignal }): Promise<string> /*throws*/ {
     const __stack = uniffiIsDebug ? new Error().stack : undefined;
     try {
-      return await uniffiRustCallAsync(
-        /*rustCaller:*/ uniffiCaller,
-        /*rustFutureFunc:*/ () => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_broadcast_with_kyoto(
-            uniffiTypeWalletObjectFactory.clonePointer(this),
-            FfiConverterTypeKyotoClient.lower(
-              client,
-              nativeModule().rustbuffer_alloc
-            ),
-            FfiConverterTypePsbt.lower(psbt, nativeModule().rustbuffer_alloc)
-          );
-        },
-        /*pollFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_poll_rust_buffer,
-        /*cancelFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_cancel_rust_buffer,
-        /*completeFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_complete_rust_buffer,
-        /*freeFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_free_rust_buffer,
-        // Async returns always go through the JS-side converter: the
-        // FFI symbol returns the future handle (u64), and the user-level
-        // RustBuffer comes back via the shared `rust_future_complete_*`
-        // export. The bytes the runtime hands back must be deserialized
-        // here using the per-callable return-type converter.
-        // Borrowed view over foreign memory: the call site owns the free,
-        // as on the sync paths. Unconditional — a no-op where buffers are
-        // already JS-owned.
-        /*liftFunc:*/ (__rb) => {
-          try {
-            return FfiConverterString.lift(__rb);
-          } finally {
-            nativeModule().rustbuffer_free(__rb);
-          }
-        },
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
-        /*asyncOpts:*/ asyncOpts_,
-        /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        )
-      );
+        return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller,
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_broadcast_with_rpc(
+                    uniffiTypeWalletObjectFactory.clonePointer(this),FfiConverterTypeRpcClient.lower(client, nativeModule().rustbuffer_alloc),FfiConverterTypePsbt.lower(psbt, nativeModule().rustbuffer_alloc)
+                );
+            },
+            /*pollFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_poll_rust_buffer,
+            /*cancelFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_cancel_rust_buffer,
+            /*completeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_complete_rust_buffer,
+            /*freeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_free_rust_buffer,
+            // Async returns always go through the JS-side converter: the
+            // FFI symbol returns the future handle (u64), and the user-level
+            // RustBuffer comes back via the shared `rust_future_complete_*`
+            // export. The bytes the runtime hands back must be deserialized
+            // here using the per-callable return-type converter.
+            // Borrowed view over foreign memory: the call site owns the free,
+            // as on the sync paths. Unconditional — a no-op where buffers are
+            // already JS-owned.
+            /*liftFunc:*/ (__rb) => {
+                try {
+                    return FfiConverterString.lift(__rb);
+                } finally {
+                    nativeModule().rustbuffer_free(__rb);
+                }
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+            /*asyncOpts:*/ asyncOpts_,
+            /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError)
+        );
     } catch (__error: any) {
-      if (uniffiIsDebug && __error instanceof Error) {
-        __error.stack = __stack;
-      }
-      throw __error;
+        if (uniffiIsDebug && __error instanceof Error) {
+            __error.stack = __stack;
+        }
+        throw __error;
     }
-  }
-
-  async broadcastWithRpc(
-    client: RpcClientLike,
-    psbt: PsbtLike,
-    asyncOpts_?: { signal: AbortSignal }
-  ): Promise<string> /*throws*/ {
-    const __stack = uniffiIsDebug ? new Error().stack : undefined;
-    try {
-      return await uniffiRustCallAsync(
-        /*rustCaller:*/ uniffiCaller,
-        /*rustFutureFunc:*/ () => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_broadcast_with_rpc(
-            uniffiTypeWalletObjectFactory.clonePointer(this),
-            FfiConverterTypeRpcClient.lower(
-              client,
-              nativeModule().rustbuffer_alloc
-            ),
-            FfiConverterTypePsbt.lower(psbt, nativeModule().rustbuffer_alloc)
-          );
-        },
-        /*pollFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_poll_rust_buffer,
-        /*cancelFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_cancel_rust_buffer,
-        /*completeFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_complete_rust_buffer,
-        /*freeFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_free_rust_buffer,
-        // Async returns always go through the JS-side converter: the
-        // FFI symbol returns the future handle (u64), and the user-level
-        // RustBuffer comes back via the shared `rust_future_complete_*`
-        // export. The bytes the runtime hands back must be deserialized
-        // here using the per-callable return-type converter.
-        // Borrowed view over foreign memory: the call site owns the free,
-        // as on the sync paths. Unconditional — a no-op where buffers are
-        // already JS-owned.
-        /*liftFunc:*/ (__rb) => {
-          try {
-            return FfiConverterString.lift(__rb);
-          } finally {
-            nativeModule().rustbuffer_free(__rb);
-          }
-        },
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
-        /*asyncOpts:*/ asyncOpts_,
-        /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        )
-      );
-    } catch (__error: any) {
-      if (uniffiIsDebug && __error instanceof Error) {
-        __error.stack = __stack;
-      }
-      throw __error;
     }
-  }
-
-  buildFeeBump(txid: string, newFeeRate: number): PsbtLike /*throws*/ {
-    return FfiConverterTypePsbt.lift(
-      uniffiCaller.rustCallWithError(
-        /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        ),
-        /*caller:*/ (callStatus) => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_build_fee_bump(
-            uniffiTypeWalletObjectFactory.clonePointer(this),
-            FfiConverterString.lower(txid, nativeModule().rustbuffer_alloc),
-            FfiConverterFloat64.lower(
-              newFeeRate,
-              nativeModule().rustbuffer_alloc
-            ),
-            callStatus
-          );
-        },
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-      )
-    );
-  }
-
-  calculateFee(txHex: string): bigint /*throws*/ {
-    return FfiConverterUInt64.lift(
-      uniffiCaller.rustCallWithError(
-        /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        ),
-        /*caller:*/ (callStatus) => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_calculate_fee(
-            uniffiTypeWalletObjectFactory.clonePointer(this),
-            FfiConverterString.lower(txHex, nativeModule().rustbuffer_alloc),
-            callStatus
-          );
-        },
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-      )
-    );
-  }
-
-  calculateFeeRate(txHex: string): number /*throws*/ {
-    return FfiConverterFloat64.lift(
-      uniffiCaller.rustCallWithError(
-        /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        ),
-        /*caller:*/ (callStatus) => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_calculate_fee_rate(
-            uniffiTypeWalletObjectFactory.clonePointer(this),
-            FfiConverterString.lower(txHex, nativeModule().rustbuffer_alloc),
-            callStatus
-          );
-        },
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-      )
-    );
-  }
-
-  checkpoints(): Array<BlockId> {
+    
+    buildFeeBump(txid: string, newFeeRate: number): PsbtLike /*throws*/ {
+    return FfiConverterTypePsbt.lift(uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_build_fee_bump(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+        FfiConverterString.lower(txid, nativeModule().rustbuffer_alloc),
+        FfiConverterFloat64.lower(newFeeRate, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    ));
+    }
+    
+    calculateFee(txHex: string): bigint /*throws*/ {
+    return FfiConverterUInt64.lift(uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_calculate_fee(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+        FfiConverterString.lower(txHex, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    ));
+    }
+    
+    calculateFeeRate(txHex: string): number /*throws*/ {
+    return FfiConverterFloat64.lift(uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_calculate_fee_rate(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+        FfiConverterString.lower(txHex, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    ));
+    }
+    
+    checkpoints(): Array<BlockId> {
     const __rb: Uint8Array = uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_checkpoints(
-          uniffiTypeWalletObjectFactory.clonePointer(this),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_checkpoints(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterSequenceTypeBlockId.lift(__rb);
+        return FfiConverterSequenceTypeBlockId.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  /**
-   * **Experimental.** Create a PSBT with bdk_wallet's unstable bdk-tx API.
-   * Sign the PSBT, then finalize it with the returned `finalizer`.
-   * Persists the wallet afterwards (a change address may be revealed).
-   */
-  async createPsbt(
-    params: PsbtParamsLike,
-    asyncOpts_?: { signal: AbortSignal }
-  ): Promise<CreatePsbtResult> /*throws*/ {
+    }
+    
+/**
+ * **Experimental.** Create a PSBT with bdk_wallet's unstable bdk-tx API.
+ * Sign the PSBT, then finalize it with the returned `finalizer`.
+ * Persists the wallet afterwards (a change address may be revealed).
+ */
+    async createPsbt(params: PsbtParamsLike, asyncOpts_?: { signal: AbortSignal }): Promise<CreatePsbtResult> /*throws*/ {
     const __stack = uniffiIsDebug ? new Error().stack : undefined;
     try {
-      return await uniffiRustCallAsync(
-        /*rustCaller:*/ uniffiCaller,
-        /*rustFutureFunc:*/ () => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_create_psbt(
-            uniffiTypeWalletObjectFactory.clonePointer(this),
-            FfiConverterTypePsbtParams.lower(
-              params,
-              nativeModule().rustbuffer_alloc
-            )
-          );
-        },
-        /*pollFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_poll_rust_buffer,
-        /*cancelFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_cancel_rust_buffer,
-        /*completeFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_complete_rust_buffer,
-        /*freeFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_free_rust_buffer,
-        // Async returns always go through the JS-side converter: the
-        // FFI symbol returns the future handle (u64), and the user-level
-        // RustBuffer comes back via the shared `rust_future_complete_*`
-        // export. The bytes the runtime hands back must be deserialized
-        // here using the per-callable return-type converter.
-        // Borrowed view over foreign memory: the call site owns the free,
-        // as on the sync paths. Unconditional — a no-op where buffers are
-        // already JS-owned.
-        /*liftFunc:*/ (__rb) => {
-          try {
-            return FfiConverterTypeCreatePsbtResult.lift(__rb);
-          } finally {
-            nativeModule().rustbuffer_free(__rb);
-          }
-        },
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
-        /*asyncOpts:*/ asyncOpts_,
-        /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        )
-      );
+        return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller,
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_create_psbt(
+                    uniffiTypeWalletObjectFactory.clonePointer(this),FfiConverterTypePsbtParams.lower(params, nativeModule().rustbuffer_alloc)
+                );
+            },
+            /*pollFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_poll_rust_buffer,
+            /*cancelFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_cancel_rust_buffer,
+            /*completeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_complete_rust_buffer,
+            /*freeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_free_rust_buffer,
+            // Async returns always go through the JS-side converter: the
+            // FFI symbol returns the future handle (u64), and the user-level
+            // RustBuffer comes back via the shared `rust_future_complete_*`
+            // export. The bytes the runtime hands back must be deserialized
+            // here using the per-callable return-type converter.
+            // Borrowed view over foreign memory: the call site owns the free,
+            // as on the sync paths. Unconditional — a no-op where buffers are
+            // already JS-owned.
+            /*liftFunc:*/ (__rb) => {
+                try {
+                    return FfiConverterTypeCreatePsbtResult.lift(__rb);
+                } finally {
+                    nativeModule().rustbuffer_free(__rb);
+                }
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+            /*asyncOpts:*/ asyncOpts_,
+            /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError)
+        );
     } catch (__error: any) {
-      if (uniffiIsDebug && __error instanceof Error) {
-        __error.stack = __stack;
-      }
-      throw __error;
+        if (uniffiIsDebug && __error instanceof Error) {
+            __error.stack = __stack;
+        }
+        throw __error;
     }
-  }
-
-  derivationIndex(keychain: KeychainKind): number | undefined {
+    }
+    
+    derivationIndex(keychain: KeychainKind): number | undefined {
     const __rb: Uint8Array = uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_derivation_index(
-          uniffiTypeWalletObjectFactory.clonePointer(this),
-          FfiConverterTypeKeychainKind.lower(
-            keychain,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_derivation_index(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+        FfiConverterTypeKeychainKind.lower(keychain, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterOptionalUInt32.lift(__rb);
+        return FfiConverterOptionalUInt32.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  derivationOfSpk(scriptHex: string): DerivationInfo | undefined /*throws*/ {
+    }
+    
+    derivationOfSpk(scriptHex: string): DerivationInfo | undefined /*throws*/ {
     const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_derivation_of_spk(
-          uniffiTypeWalletObjectFactory.clonePointer(this),
-          FfiConverterString.lower(scriptHex, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_derivation_of_spk(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+        FfiConverterString.lower(scriptHex, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterOptionalTypeDerivationInfo.lift(__rb);
+        return FfiConverterOptionalTypeDerivationInfo.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  descriptorChecksum(keychain: KeychainKind): string /*throws*/ {
+    }
+    
+    descriptorChecksum(keychain: KeychainKind): string /*throws*/ {
     const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_descriptor_checksum(
-          uniffiTypeWalletObjectFactory.clonePointer(this),
-          FfiConverterTypeKeychainKind.lower(
-            keychain,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_descriptor_checksum(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+        FfiConverterTypeKeychainKind.lower(keychain, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterString.lift(__rb);
+        return FfiConverterString.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  async drain(
-    address: string,
-    feeRate: number,
-    client: EsploraClientLike,
-    asyncOpts_?: { signal: AbortSignal }
-  ): Promise<string> /*throws*/ {
+    }
+    
+    async drain(address: string, feeRate: number, client: EsploraClientLike, asyncOpts_?: { signal: AbortSignal }): Promise<string> /*throws*/ {
     const __stack = uniffiIsDebug ? new Error().stack : undefined;
     try {
-      return await uniffiRustCallAsync(
-        /*rustCaller:*/ uniffiCaller,
-        /*rustFutureFunc:*/ () => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_drain(
-            uniffiTypeWalletObjectFactory.clonePointer(this),
-            FfiConverterString.lower(address, nativeModule().rustbuffer_alloc),
-            FfiConverterFloat64.lower(feeRate, nativeModule().rustbuffer_alloc),
-            FfiConverterTypeEsploraClient.lower(
-              client,
-              nativeModule().rustbuffer_alloc
-            )
-          );
-        },
-        /*pollFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_poll_rust_buffer,
-        /*cancelFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_cancel_rust_buffer,
-        /*completeFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_complete_rust_buffer,
-        /*freeFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_free_rust_buffer,
-        // Async returns always go through the JS-side converter: the
-        // FFI symbol returns the future handle (u64), and the user-level
-        // RustBuffer comes back via the shared `rust_future_complete_*`
-        // export. The bytes the runtime hands back must be deserialized
-        // here using the per-callable return-type converter.
-        // Borrowed view over foreign memory: the call site owns the free,
-        // as on the sync paths. Unconditional — a no-op where buffers are
-        // already JS-owned.
-        /*liftFunc:*/ (__rb) => {
-          try {
-            return FfiConverterString.lift(__rb);
-          } finally {
-            nativeModule().rustbuffer_free(__rb);
-          }
-        },
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
-        /*asyncOpts:*/ asyncOpts_,
-        /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        )
-      );
+        return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller,
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_drain(
+                    uniffiTypeWalletObjectFactory.clonePointer(this),FfiConverterString.lower(address, nativeModule().rustbuffer_alloc),FfiConverterFloat64.lower(feeRate, nativeModule().rustbuffer_alloc),FfiConverterTypeEsploraClient.lower(client, nativeModule().rustbuffer_alloc)
+                );
+            },
+            /*pollFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_poll_rust_buffer,
+            /*cancelFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_cancel_rust_buffer,
+            /*completeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_complete_rust_buffer,
+            /*freeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_free_rust_buffer,
+            // Async returns always go through the JS-side converter: the
+            // FFI symbol returns the future handle (u64), and the user-level
+            // RustBuffer comes back via the shared `rust_future_complete_*`
+            // export. The bytes the runtime hands back must be deserialized
+            // here using the per-callable return-type converter.
+            // Borrowed view over foreign memory: the call site owns the free,
+            // as on the sync paths. Unconditional — a no-op where buffers are
+            // already JS-owned.
+            /*liftFunc:*/ (__rb) => {
+                try {
+                    return FfiConverterString.lift(__rb);
+                } finally {
+                    nativeModule().rustbuffer_free(__rb);
+                }
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+            /*asyncOpts:*/ asyncOpts_,
+            /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError)
+        );
     } catch (__error: any) {
-      if (uniffiIsDebug && __error instanceof Error) {
-        __error.stack = __stack;
-      }
-      throw __error;
+        if (uniffiIsDebug && __error instanceof Error) {
+            __error.stack = __stack;
+        }
+        throw __error;
     }
-  }
-
-  async drainWithElectrum(
-    address: string,
-    feeRate: number,
-    client: ElectrumClientLike,
-    asyncOpts_?: { signal: AbortSignal }
-  ): Promise<string> /*throws*/ {
+    }
+    
+    async drainWithElectrum(address: string, feeRate: number, client: ElectrumClientLike, asyncOpts_?: { signal: AbortSignal }): Promise<string> /*throws*/ {
     const __stack = uniffiIsDebug ? new Error().stack : undefined;
     try {
-      return await uniffiRustCallAsync(
-        /*rustCaller:*/ uniffiCaller,
-        /*rustFutureFunc:*/ () => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_drain_with_electrum(
-            uniffiTypeWalletObjectFactory.clonePointer(this),
-            FfiConverterString.lower(address, nativeModule().rustbuffer_alloc),
-            FfiConverterFloat64.lower(feeRate, nativeModule().rustbuffer_alloc),
-            FfiConverterTypeElectrumClient.lower(
-              client,
-              nativeModule().rustbuffer_alloc
-            )
-          );
-        },
-        /*pollFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_poll_rust_buffer,
-        /*cancelFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_cancel_rust_buffer,
-        /*completeFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_complete_rust_buffer,
-        /*freeFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_free_rust_buffer,
-        // Async returns always go through the JS-side converter: the
-        // FFI symbol returns the future handle (u64), and the user-level
-        // RustBuffer comes back via the shared `rust_future_complete_*`
-        // export. The bytes the runtime hands back must be deserialized
-        // here using the per-callable return-type converter.
-        // Borrowed view over foreign memory: the call site owns the free,
-        // as on the sync paths. Unconditional — a no-op where buffers are
-        // already JS-owned.
-        /*liftFunc:*/ (__rb) => {
-          try {
-            return FfiConverterString.lift(__rb);
-          } finally {
-            nativeModule().rustbuffer_free(__rb);
-          }
-        },
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
-        /*asyncOpts:*/ asyncOpts_,
-        /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        )
-      );
+        return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller,
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_drain_with_electrum(
+                    uniffiTypeWalletObjectFactory.clonePointer(this),FfiConverterString.lower(address, nativeModule().rustbuffer_alloc),FfiConverterFloat64.lower(feeRate, nativeModule().rustbuffer_alloc),FfiConverterTypeElectrumClient.lower(client, nativeModule().rustbuffer_alloc)
+                );
+            },
+            /*pollFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_poll_rust_buffer,
+            /*cancelFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_cancel_rust_buffer,
+            /*completeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_complete_rust_buffer,
+            /*freeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_free_rust_buffer,
+            // Async returns always go through the JS-side converter: the
+            // FFI symbol returns the future handle (u64), and the user-level
+            // RustBuffer comes back via the shared `rust_future_complete_*`
+            // export. The bytes the runtime hands back must be deserialized
+            // here using the per-callable return-type converter.
+            // Borrowed view over foreign memory: the call site owns the free,
+            // as on the sync paths. Unconditional — a no-op where buffers are
+            // already JS-owned.
+            /*liftFunc:*/ (__rb) => {
+                try {
+                    return FfiConverterString.lift(__rb);
+                } finally {
+                    nativeModule().rustbuffer_free(__rb);
+                }
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+            /*asyncOpts:*/ asyncOpts_,
+            /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError)
+        );
     } catch (__error: any) {
-      if (uniffiIsDebug && __error instanceof Error) {
-        __error.stack = __stack;
-      }
-      throw __error;
+        if (uniffiIsDebug && __error instanceof Error) {
+            __error.stack = __stack;
+        }
+        throw __error;
     }
-  }
-
-  finalizePsbt(psbt: PsbtLike): boolean /*throws*/ {
-    return FfiConverterBool.lift(
-      uniffiCaller.rustCallWithError(
-        /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        ),
-        /*caller:*/ (callStatus) => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_finalize_psbt(
-            uniffiTypeWalletObjectFactory.clonePointer(this),
-            FfiConverterTypePsbt.lower(psbt, nativeModule().rustbuffer_alloc),
-            callStatus
-          );
-        },
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-      )
-    );
-  }
-
-  async fullScanWithElectrum(
-    client: ElectrumClientLike,
-    stopGap: bigint,
-    inspector: FullScanProgressInspector | undefined,
-    asyncOpts_?: { signal: AbortSignal }
-  ): Promise<void> /*throws*/ {
+    }
+    
+    finalizePsbt(psbt: PsbtLike): boolean /*throws*/ {
+    return FfiConverterBool.lift(uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_finalize_psbt(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+        FfiConverterTypePsbt.lower(psbt, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    ));
+    }
+    
+    async fullScanWithElectrum(client: ElectrumClientLike, stopGap: bigint, inspector: FullScanProgressInspector | undefined, asyncOpts_?: { signal: AbortSignal }): Promise<void> /*throws*/ {
     const __stack = uniffiIsDebug ? new Error().stack : undefined;
     try {
-      return await uniffiRustCallAsync(
-        /*rustCaller:*/ uniffiCaller,
-        /*rustFutureFunc:*/ () => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_full_scan_with_electrum(
-            uniffiTypeWalletObjectFactory.clonePointer(this),
-            FfiConverterTypeElectrumClient.lower(
-              client,
-              nativeModule().rustbuffer_alloc
-            ),
-            FfiConverterUInt64.lower(stopGap, nativeModule().rustbuffer_alloc),
-            FfiConverterOptionalTypeFullScanProgressInspector.lower(
-              inspector,
-              nativeModule().rustbuffer_alloc
-            )
-          );
-        },
-        /*pollFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_poll_void,
-        /*cancelFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_cancel_void,
-        /*completeFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_complete_void,
-        /*freeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_free_void,
-        /*liftFunc:*/ (_v) => {},
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
-        /*asyncOpts:*/ asyncOpts_,
-        /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        )
-      );
+        return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller,
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_full_scan_with_electrum(
+                    uniffiTypeWalletObjectFactory.clonePointer(this),FfiConverterTypeElectrumClient.lower(client, nativeModule().rustbuffer_alloc),FfiConverterUInt64.lower(stopGap, nativeModule().rustbuffer_alloc),FfiConverterOptionalTypeFullScanProgressInspector.lower(inspector, nativeModule().rustbuffer_alloc)
+                );
+            },
+            /*pollFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_poll_void,
+            /*cancelFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_cancel_void,
+            /*completeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_complete_void,
+            /*freeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_free_void,
+            /*liftFunc:*/ (_v) => {},
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+            /*asyncOpts:*/ asyncOpts_,
+            /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError)
+        );
     } catch (__error: any) {
-      if (uniffiIsDebug && __error instanceof Error) {
-        __error.stack = __stack;
-      }
-      throw __error;
+        if (uniffiIsDebug && __error instanceof Error) {
+            __error.stack = __stack;
+        }
+        throw __error;
     }
-  }
-
-  async fullScanWithEsplora(
-    client: EsploraClientLike,
-    stopGap: bigint,
-    inspector: FullScanProgressInspector | undefined,
-    asyncOpts_?: { signal: AbortSignal }
-  ): Promise<void> /*throws*/ {
+    }
+    
+    async fullScanWithEsplora(client: EsploraClientLike, stopGap: bigint, inspector: FullScanProgressInspector | undefined, asyncOpts_?: { signal: AbortSignal }): Promise<void> /*throws*/ {
     const __stack = uniffiIsDebug ? new Error().stack : undefined;
     try {
-      return await uniffiRustCallAsync(
-        /*rustCaller:*/ uniffiCaller,
-        /*rustFutureFunc:*/ () => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_full_scan_with_esplora(
-            uniffiTypeWalletObjectFactory.clonePointer(this),
-            FfiConverterTypeEsploraClient.lower(
-              client,
-              nativeModule().rustbuffer_alloc
-            ),
-            FfiConverterUInt64.lower(stopGap, nativeModule().rustbuffer_alloc),
-            FfiConverterOptionalTypeFullScanProgressInspector.lower(
-              inspector,
-              nativeModule().rustbuffer_alloc
-            )
-          );
-        },
-        /*pollFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_poll_void,
-        /*cancelFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_cancel_void,
-        /*completeFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_complete_void,
-        /*freeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_free_void,
-        /*liftFunc:*/ (_v) => {},
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
-        /*asyncOpts:*/ asyncOpts_,
-        /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        )
-      );
+        return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller,
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_full_scan_with_esplora(
+                    uniffiTypeWalletObjectFactory.clonePointer(this),FfiConverterTypeEsploraClient.lower(client, nativeModule().rustbuffer_alloc),FfiConverterUInt64.lower(stopGap, nativeModule().rustbuffer_alloc),FfiConverterOptionalTypeFullScanProgressInspector.lower(inspector, nativeModule().rustbuffer_alloc)
+                );
+            },
+            /*pollFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_poll_void,
+            /*cancelFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_cancel_void,
+            /*completeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_complete_void,
+            /*freeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_free_void,
+            /*liftFunc:*/ (_v) => {},
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+            /*asyncOpts:*/ asyncOpts_,
+            /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError)
+        );
     } catch (__error: any) {
-      if (uniffiIsDebug && __error instanceof Error) {
-        __error.stack = __stack;
-      }
-      throw __error;
+        if (uniffiIsDebug && __error instanceof Error) {
+            __error.stack = __stack;
+        }
+        throw __error;
     }
-  }
-
-  getBalance(): Balance /*throws*/ {
+    }
+    
+    getBalance(): Balance /*throws*/ {
     const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_get_balance(
-          uniffiTypeWalletObjectFactory.clonePointer(this),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_get_balance(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterTypeBalance.lift(__rb);
+        return FfiConverterTypeBalance.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  getTx(txid: string): string | undefined /*throws*/ {
+    }
+    
+    getTx(txid: string): string | undefined /*throws*/ {
     const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_get_tx(
-          uniffiTypeWalletObjectFactory.clonePointer(this),
-          FfiConverterString.lower(txid, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_get_tx(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+        FfiConverterString.lower(txid, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterOptionalString.lift(__rb);
+        return FfiConverterOptionalString.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  getUtxo(outpoint: OutPoint): LocalOutput | undefined /*throws*/ {
+    }
+    
+    getUtxo(outpoint: OutPoint): LocalOutput | undefined /*throws*/ {
     const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_get_utxo(
-          uniffiTypeWalletObjectFactory.clonePointer(this),
-          FfiConverterTypeOutPoint.lower(
-            outpoint,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_get_utxo(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+        FfiConverterTypeOutPoint.lower(outpoint, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterOptionalTypeLocalOutput.lift(__rb);
+        return FfiConverterOptionalTypeLocalOutput.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  insertTxout(outpoint: OutPoint, txout: TxOut): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_insert_txout(
-          uniffiTypeWalletObjectFactory.clonePointer(this),
-          FfiConverterTypeOutPoint.lower(
-            outpoint,
-            nativeModule().rustbuffer_alloc
-          ),
-          FfiConverterTypeTxOut.lower(txout, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+    }
+    
+    insertTxout(outpoint: OutPoint, txout: TxOut): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_insert_txout(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+        FfiConverterTypeOutPoint.lower(outpoint, nativeModule().rustbuffer_alloc),
+        FfiConverterTypeTxOut.lower(txout, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
-  }
-
-  isMine(scriptHex: string): boolean /*throws*/ {
-    return FfiConverterBool.lift(
-      uniffiCaller.rustCallWithError(
-        /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        ),
-        /*caller:*/ (callStatus) => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_is_mine(
-            uniffiTypeWalletObjectFactory.clonePointer(this),
-            FfiConverterString.lower(
-              scriptHex,
-              nativeModule().rustbuffer_alloc
-            ),
-            callStatus
-          );
-        },
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-      )
-    );
-  }
-
-  keychains(): Array<KeychainInfo> {
+    }
+    
+    isMine(scriptHex: string): boolean /*throws*/ {
+    return FfiConverterBool.lift(uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_is_mine(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+        FfiConverterString.lower(scriptHex, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    ));
+    }
+    
+    keychains(): Array<KeychainInfo> {
     const __rb: Uint8Array = uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_keychains(
-          uniffiTypeWalletObjectFactory.clonePointer(this),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_keychains(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterSequenceTypeKeychainInfo.lift(__rb);
+        return FfiConverterSequenceTypeKeychainInfo.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  latestCheckpoint(): BlockId | undefined {
+    }
+    
+    latestCheckpoint(): BlockId | undefined {
     const __rb: Uint8Array = uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_latest_checkpoint(
-          uniffiTypeWalletObjectFactory.clonePointer(this),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_latest_checkpoint(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterOptionalTypeBlockId.lift(__rb);
+        return FfiConverterOptionalTypeBlockId.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  listOutput(): Array<LocalOutput> /*throws*/ {
+    }
+    
+    listOutput(): Array<LocalOutput> /*throws*/ {
     const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_list_output(
-          uniffiTypeWalletObjectFactory.clonePointer(this),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_list_output(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterSequenceTypeLocalOutput.lift(__rb);
+        return FfiConverterSequenceTypeLocalOutput.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  listUnspent(): Array<LocalOutput> /*throws*/ {
+    }
+    
+    listUnspent(): Array<LocalOutput> /*throws*/ {
     const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_list_unspent(
-          uniffiTypeWalletObjectFactory.clonePointer(this),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_list_unspent(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterSequenceTypeLocalOutput.lift(__rb);
+        return FfiConverterSequenceTypeLocalOutput.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  listUnusedAddresses(keychain: KeychainKind): Array<AddressInfo> /*throws*/ {
+    }
+    
+    listUnusedAddresses(keychain: KeychainKind): Array<AddressInfo> /*throws*/ {
     const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_list_unused_addresses(
-          uniffiTypeWalletObjectFactory.clonePointer(this),
-          FfiConverterTypeKeychainKind.lower(
-            keychain,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_list_unused_addresses(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+        FfiConverterTypeKeychainKind.lower(keychain, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterSequenceTypeAddressInfo.lift(__rb);
+        return FfiConverterSequenceTypeAddressInfo.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  markUsed(keychain: KeychainKind, index: number): boolean {
-    return FfiConverterBool.lift(
-      uniffiCaller.rustCall(
-        /*caller:*/ (callStatus) => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_mark_used(
-            uniffiTypeWalletObjectFactory.clonePointer(this),
-            FfiConverterTypeKeychainKind.lower(
-              keychain,
-              nativeModule().rustbuffer_alloc
-            ),
-            FfiConverterUInt32.lower(index, nativeModule().rustbuffer_alloc),
-            callStatus
-          );
-        },
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-      )
-    );
-  }
-
-  network(): Network {
+    }
+    
+    markUsed(keychain: KeychainKind, index: number): boolean {
+    return FfiConverterBool.lift(uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_mark_used(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+        FfiConverterTypeKeychainKind.lower(keychain, nativeModule().rustbuffer_alloc),
+        FfiConverterUInt32.lower(index, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    ));
+    }
+    
+    network(): Network {
     const __rb: Uint8Array = uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_network(
-          uniffiTypeWalletObjectFactory.clonePointer(this),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_network(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterTypeNetwork.lift(__rb);
+        return FfiConverterTypeNetwork.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  nextDerivationIndex(keychain: KeychainKind): number {
-    return FfiConverterUInt32.lift(
-      uniffiCaller.rustCall(
-        /*caller:*/ (callStatus) => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_next_derivation_index(
-            uniffiTypeWalletObjectFactory.clonePointer(this),
-            FfiConverterTypeKeychainKind.lower(
-              keychain,
-              nativeModule().rustbuffer_alloc
-            ),
-            callStatus
-          );
-        },
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-      )
-    );
-  }
-
-  nextUnusedAddress(keychain: KeychainKind): AddressInfo /*throws*/ {
+    }
+    
+    nextDerivationIndex(keychain: KeychainKind): number {
+    return FfiConverterUInt32.lift(uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_next_derivation_index(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+        FfiConverterTypeKeychainKind.lower(keychain, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    ));
+    }
+    
+    nextUnusedAddress(keychain: KeychainKind): AddressInfo /*throws*/ {
     const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_next_unused_address(
-          uniffiTypeWalletObjectFactory.clonePointer(this),
-          FfiConverterTypeKeychainKind.lower(
-            keychain,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_next_unused_address(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+        FfiConverterTypeKeychainKind.lower(keychain, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterTypeAddressInfo.lift(__rb);
+        return FfiConverterTypeAddressInfo.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  peekAddress(keychain: KeychainKind, index: number): AddressInfo /*throws*/ {
+    }
+    
+    peekAddress(keychain: KeychainKind, index: number): AddressInfo /*throws*/ {
     const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_peek_address(
-          uniffiTypeWalletObjectFactory.clonePointer(this),
-          FfiConverterTypeKeychainKind.lower(
-            keychain,
-            nativeModule().rustbuffer_alloc
-          ),
-          FfiConverterUInt32.lower(index, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_peek_address(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+        FfiConverterTypeKeychainKind.lower(keychain, nativeModule().rustbuffer_alloc),
+        FfiConverterUInt32.lower(index, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterTypeAddressInfo.lift(__rb);
+        return FfiConverterTypeAddressInfo.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  persist(): boolean /*throws*/ {
-    return FfiConverterBool.lift(
-      uniffiCaller.rustCallWithError(
-        /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        ),
-        /*caller:*/ (callStatus) => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_persist(
-            uniffiTypeWalletObjectFactory.clonePointer(this),
-            callStatus
-          );
-        },
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-      )
-    );
-  }
-
-  policies(keychain: KeychainKind): string | undefined /*throws*/ {
+    }
+    
+    persist(): boolean /*throws*/ {
+    return FfiConverterBool.lift(uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_persist(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    ));
+    }
+    
+    policies(keychain: KeychainKind): string | undefined /*throws*/ {
     const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_policies(
-          uniffiTypeWalletObjectFactory.clonePointer(this),
-          FfiConverterTypeKeychainKind.lower(
-            keychain,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_policies(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+        FfiConverterTypeKeychainKind.lower(keychain, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterOptionalString.lift(__rb);
+        return FfiConverterOptionalString.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  /**
-   * Timelock requirements of a spending path, for `TxBuilder.set_condition`.
-   * `path_map_json` maps policy item ids to the chosen child indexes, e.g.
-   * `{"abcd1234": [1]}`. Returns an empty condition for descriptors without
-   * a policy.
-   */
-  policyCondition(
-    pathMapJson: string,
-    keychain: KeychainKind
-  ): Condition /*throws*/ {
+    }
+    
+/**
+ * Timelock requirements of a spending path, for `TxBuilder.set_condition`.
+ * `path_map_json` maps policy item ids to the chosen child indexes, e.g.
+ * `{"abcd1234": [1]}`. Returns an empty condition for descriptors without
+ * a policy.
+ */
+    policyCondition(pathMapJson: string, keychain: KeychainKind): Condition /*throws*/ {
     const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_policy_condition(
-          uniffiTypeWalletObjectFactory.clonePointer(this),
-          FfiConverterString.lower(
-            pathMapJson,
-            nativeModule().rustbuffer_alloc
-          ),
-          FfiConverterTypeKeychainKind.lower(
-            keychain,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_policy_condition(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+        FfiConverterString.lower(pathMapJson, nativeModule().rustbuffer_alloc),
+        FfiConverterTypeKeychainKind.lower(keychain, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterTypeCondition.lift(__rb);
+        return FfiConverterTypeCondition.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  publicDescriptor(keychain: KeychainKind): string /*throws*/ {
+    }
+    
+    publicDescriptor(keychain: KeychainKind): string /*throws*/ {
     const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_public_descriptor(
-          uniffiTypeWalletObjectFactory.clonePointer(this),
-          FfiConverterTypeKeychainKind.lower(
-            keychain,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_public_descriptor(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+        FfiConverterTypeKeychainKind.lower(keychain, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterString.lift(__rb);
+        return FfiConverterString.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  /**
-   * **Experimental.** Replace one or more unconfirmed wallet transactions
-   * (RBF) with bdk_wallet's unstable bdk-tx API. The replacement spends the
-   * inputs of the originals, so `PsbtParams.add_utxo(s)` is ignored; add
-   * recipients again (they are not copied from the originals).
-   * Persists the wallet afterwards.
-   */
-  async replaceByFee(
-    params: PsbtParamsLike,
-    txids: Array<string>,
-    asyncOpts_?: { signal: AbortSignal }
-  ): Promise<CreatePsbtResult> /*throws*/ {
+    }
+    
+/**
+ * **Experimental.** Replace one or more unconfirmed wallet transactions
+ * (RBF) with bdk_wallet's unstable bdk-tx API. The replacement spends the
+ * inputs of the originals, so `PsbtParams.add_utxo(s)` is ignored; add
+ * recipients again (they are not copied from the originals).
+ * Persists the wallet afterwards.
+ */
+    async replaceByFee(params: PsbtParamsLike, txids: Array<string>, asyncOpts_?: { signal: AbortSignal }): Promise<CreatePsbtResult> /*throws*/ {
     const __stack = uniffiIsDebug ? new Error().stack : undefined;
     try {
-      return await uniffiRustCallAsync(
-        /*rustCaller:*/ uniffiCaller,
-        /*rustFutureFunc:*/ () => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_replace_by_fee(
-            uniffiTypeWalletObjectFactory.clonePointer(this),
-            FfiConverterTypePsbtParams.lower(
-              params,
-              nativeModule().rustbuffer_alloc
-            ),
-            FfiConverterSequenceString.lower(
-              txids,
-              nativeModule().rustbuffer_alloc
-            )
-          );
-        },
-        /*pollFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_poll_rust_buffer,
-        /*cancelFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_cancel_rust_buffer,
-        /*completeFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_complete_rust_buffer,
-        /*freeFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_free_rust_buffer,
-        // Async returns always go through the JS-side converter: the
-        // FFI symbol returns the future handle (u64), and the user-level
-        // RustBuffer comes back via the shared `rust_future_complete_*`
-        // export. The bytes the runtime hands back must be deserialized
-        // here using the per-callable return-type converter.
-        // Borrowed view over foreign memory: the call site owns the free,
-        // as on the sync paths. Unconditional — a no-op where buffers are
-        // already JS-owned.
-        /*liftFunc:*/ (__rb) => {
-          try {
-            return FfiConverterTypeCreatePsbtResult.lift(__rb);
-          } finally {
-            nativeModule().rustbuffer_free(__rb);
-          }
-        },
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
-        /*asyncOpts:*/ asyncOpts_,
-        /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        )
-      );
+        return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller,
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_replace_by_fee(
+                    uniffiTypeWalletObjectFactory.clonePointer(this),FfiConverterTypePsbtParams.lower(params, nativeModule().rustbuffer_alloc),FfiConverterSequenceString.lower(txids, nativeModule().rustbuffer_alloc)
+                );
+            },
+            /*pollFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_poll_rust_buffer,
+            /*cancelFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_cancel_rust_buffer,
+            /*completeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_complete_rust_buffer,
+            /*freeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_free_rust_buffer,
+            // Async returns always go through the JS-side converter: the
+            // FFI symbol returns the future handle (u64), and the user-level
+            // RustBuffer comes back via the shared `rust_future_complete_*`
+            // export. The bytes the runtime hands back must be deserialized
+            // here using the per-callable return-type converter.
+            // Borrowed view over foreign memory: the call site owns the free,
+            // as on the sync paths. Unconditional — a no-op where buffers are
+            // already JS-owned.
+            /*liftFunc:*/ (__rb) => {
+                try {
+                    return FfiConverterTypeCreatePsbtResult.lift(__rb);
+                } finally {
+                    nativeModule().rustbuffer_free(__rb);
+                }
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+            /*asyncOpts:*/ asyncOpts_,
+            /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError)
+        );
     } catch (__error: any) {
-      if (uniffiIsDebug && __error instanceof Error) {
-        __error.stack = __stack;
-      }
-      throw __error;
+        if (uniffiIsDebug && __error instanceof Error) {
+            __error.stack = __stack;
+        }
+        throw __error;
     }
-  }
-
-  revealAddressesTo(
-    keychain: KeychainKind,
-    index: number
-  ): Array<AddressInfo> /*throws*/ {
+    }
+    
+    revealAddressesTo(keychain: KeychainKind, index: number): Array<AddressInfo> /*throws*/ {
     const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_reveal_addresses_to(
-          uniffiTypeWalletObjectFactory.clonePointer(this),
-          FfiConverterTypeKeychainKind.lower(
-            keychain,
-            nativeModule().rustbuffer_alloc
-          ),
-          FfiConverterUInt32.lower(index, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_reveal_addresses_to(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+        FfiConverterTypeKeychainKind.lower(keychain, nativeModule().rustbuffer_alloc),
+        FfiConverterUInt32.lower(index, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterSequenceTypeAddressInfo.lift(__rb);
+        return FfiConverterSequenceTypeAddressInfo.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  revealNextAddress(keychain: KeychainKind): AddressInfo /*throws*/ {
+    }
+    
+    revealNextAddress(keychain: KeychainKind): AddressInfo /*throws*/ {
     const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_reveal_next_address(
-          uniffiTypeWalletObjectFactory.clonePointer(this),
-          FfiConverterTypeKeychainKind.lower(
-            keychain,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_reveal_next_address(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+        FfiConverterTypeKeychainKind.lower(keychain, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterTypeAddressInfo.lift(__rb);
+        return FfiConverterTypeAddressInfo.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  /**
-   * The revealed scripts of `keychain`, in index order, with whether a
-   * transaction has used each one. Lets the caller pick which scripts a
-   * partial sync should check.
-   */
-  revealedScripts(keychain: KeychainKind): Array<RevealedScript> {
+    }
+    
+/**
+ * The revealed scripts of `keychain`, in index order, with whether a
+ * transaction has used each one. Lets the caller pick which scripts a
+ * partial sync should check.
+ */
+    revealedScripts(keychain: KeychainKind): Array<RevealedScript> {
     const __rb: Uint8Array = uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_revealed_scripts(
-          uniffiTypeWalletObjectFactory.clonePointer(this),
-          FfiConverterTypeKeychainKind.lower(
-            keychain,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_revealed_scripts(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+        FfiConverterTypeKeychainKind.lower(keychain, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterSequenceTypeRevealedScript.lift(__rb);
+        return FfiConverterSequenceTypeRevealedScript.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  async send(
-    address: string,
-    amountSats: bigint,
-    feeRate: number,
-    client: EsploraClientLike,
-    asyncOpts_?: { signal: AbortSignal }
-  ): Promise<string> /*throws*/ {
+    }
+    
+    async send(address: string, amountSats: bigint, feeRate: number, client: EsploraClientLike, asyncOpts_?: { signal: AbortSignal }): Promise<string> /*throws*/ {
     const __stack = uniffiIsDebug ? new Error().stack : undefined;
     try {
-      return await uniffiRustCallAsync(
-        /*rustCaller:*/ uniffiCaller,
-        /*rustFutureFunc:*/ () => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_send(
-            uniffiTypeWalletObjectFactory.clonePointer(this),
-            FfiConverterString.lower(address, nativeModule().rustbuffer_alloc),
-            FfiConverterUInt64.lower(
-              amountSats,
-              nativeModule().rustbuffer_alloc
-            ),
-            FfiConverterFloat64.lower(feeRate, nativeModule().rustbuffer_alloc),
-            FfiConverterTypeEsploraClient.lower(
-              client,
-              nativeModule().rustbuffer_alloc
-            )
-          );
-        },
-        /*pollFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_poll_rust_buffer,
-        /*cancelFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_cancel_rust_buffer,
-        /*completeFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_complete_rust_buffer,
-        /*freeFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_free_rust_buffer,
-        // Async returns always go through the JS-side converter: the
-        // FFI symbol returns the future handle (u64), and the user-level
-        // RustBuffer comes back via the shared `rust_future_complete_*`
-        // export. The bytes the runtime hands back must be deserialized
-        // here using the per-callable return-type converter.
-        // Borrowed view over foreign memory: the call site owns the free,
-        // as on the sync paths. Unconditional — a no-op where buffers are
-        // already JS-owned.
-        /*liftFunc:*/ (__rb) => {
-          try {
-            return FfiConverterString.lift(__rb);
-          } finally {
-            nativeModule().rustbuffer_free(__rb);
-          }
-        },
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
-        /*asyncOpts:*/ asyncOpts_,
-        /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        )
-      );
+        return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller,
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_send(
+                    uniffiTypeWalletObjectFactory.clonePointer(this),FfiConverterString.lower(address, nativeModule().rustbuffer_alloc),FfiConverterUInt64.lower(amountSats, nativeModule().rustbuffer_alloc),FfiConverterFloat64.lower(feeRate, nativeModule().rustbuffer_alloc),FfiConverterTypeEsploraClient.lower(client, nativeModule().rustbuffer_alloc)
+                );
+            },
+            /*pollFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_poll_rust_buffer,
+            /*cancelFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_cancel_rust_buffer,
+            /*completeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_complete_rust_buffer,
+            /*freeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_free_rust_buffer,
+            // Async returns always go through the JS-side converter: the
+            // FFI symbol returns the future handle (u64), and the user-level
+            // RustBuffer comes back via the shared `rust_future_complete_*`
+            // export. The bytes the runtime hands back must be deserialized
+            // here using the per-callable return-type converter.
+            // Borrowed view over foreign memory: the call site owns the free,
+            // as on the sync paths. Unconditional — a no-op where buffers are
+            // already JS-owned.
+            /*liftFunc:*/ (__rb) => {
+                try {
+                    return FfiConverterString.lift(__rb);
+                } finally {
+                    nativeModule().rustbuffer_free(__rb);
+                }
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+            /*asyncOpts:*/ asyncOpts_,
+            /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError)
+        );
     } catch (__error: any) {
-      if (uniffiIsDebug && __error instanceof Error) {
-        __error.stack = __stack;
-      }
-      throw __error;
+        if (uniffiIsDebug && __error instanceof Error) {
+            __error.stack = __stack;
+        }
+        throw __error;
     }
-  }
-
-  async sendWithElectrum(
-    address: string,
-    amountSats: bigint,
-    feeRate: number,
-    client: ElectrumClientLike,
-    asyncOpts_?: { signal: AbortSignal }
-  ): Promise<string> /*throws*/ {
+    }
+    
+    async sendWithElectrum(address: string, amountSats: bigint, feeRate: number, client: ElectrumClientLike, asyncOpts_?: { signal: AbortSignal }): Promise<string> /*throws*/ {
     const __stack = uniffiIsDebug ? new Error().stack : undefined;
     try {
-      return await uniffiRustCallAsync(
-        /*rustCaller:*/ uniffiCaller,
-        /*rustFutureFunc:*/ () => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_send_with_electrum(
-            uniffiTypeWalletObjectFactory.clonePointer(this),
-            FfiConverterString.lower(address, nativeModule().rustbuffer_alloc),
-            FfiConverterUInt64.lower(
-              amountSats,
-              nativeModule().rustbuffer_alloc
-            ),
-            FfiConverterFloat64.lower(feeRate, nativeModule().rustbuffer_alloc),
-            FfiConverterTypeElectrumClient.lower(
-              client,
-              nativeModule().rustbuffer_alloc
-            )
-          );
-        },
-        /*pollFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_poll_rust_buffer,
-        /*cancelFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_cancel_rust_buffer,
-        /*completeFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_complete_rust_buffer,
-        /*freeFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_free_rust_buffer,
-        // Async returns always go through the JS-side converter: the
-        // FFI symbol returns the future handle (u64), and the user-level
-        // RustBuffer comes back via the shared `rust_future_complete_*`
-        // export. The bytes the runtime hands back must be deserialized
-        // here using the per-callable return-type converter.
-        // Borrowed view over foreign memory: the call site owns the free,
-        // as on the sync paths. Unconditional — a no-op where buffers are
-        // already JS-owned.
-        /*liftFunc:*/ (__rb) => {
-          try {
-            return FfiConverterString.lift(__rb);
-          } finally {
-            nativeModule().rustbuffer_free(__rb);
-          }
-        },
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
-        /*asyncOpts:*/ asyncOpts_,
-        /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        )
-      );
+        return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller,
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_send_with_electrum(
+                    uniffiTypeWalletObjectFactory.clonePointer(this),FfiConverterString.lower(address, nativeModule().rustbuffer_alloc),FfiConverterUInt64.lower(amountSats, nativeModule().rustbuffer_alloc),FfiConverterFloat64.lower(feeRate, nativeModule().rustbuffer_alloc),FfiConverterTypeElectrumClient.lower(client, nativeModule().rustbuffer_alloc)
+                );
+            },
+            /*pollFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_poll_rust_buffer,
+            /*cancelFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_cancel_rust_buffer,
+            /*completeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_complete_rust_buffer,
+            /*freeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_free_rust_buffer,
+            // Async returns always go through the JS-side converter: the
+            // FFI symbol returns the future handle (u64), and the user-level
+            // RustBuffer comes back via the shared `rust_future_complete_*`
+            // export. The bytes the runtime hands back must be deserialized
+            // here using the per-callable return-type converter.
+            // Borrowed view over foreign memory: the call site owns the free,
+            // as on the sync paths. Unconditional — a no-op where buffers are
+            // already JS-owned.
+            /*liftFunc:*/ (__rb) => {
+                try {
+                    return FfiConverterString.lift(__rb);
+                } finally {
+                    nativeModule().rustbuffer_free(__rb);
+                }
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+            /*asyncOpts:*/ asyncOpts_,
+            /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError)
+        );
     } catch (__error: any) {
-      if (uniffiIsDebug && __error instanceof Error) {
-        __error.stack = __stack;
-      }
-      throw __error;
+        if (uniffiIsDebug && __error instanceof Error) {
+            __error.stack = __stack;
+        }
+        throw __error;
     }
-  }
-
-  sentAndReceived(txHex: string): SentAndReceived /*throws*/ {
+    }
+    
+    sentAndReceived(txHex: string): SentAndReceived /*throws*/ {
     const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_sent_and_received(
-          uniffiTypeWalletObjectFactory.clonePointer(this),
-          FfiConverterString.lower(txHex, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_sent_and_received(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+        FfiConverterString.lower(txHex, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterTypeSentAndReceived.lift(__rb);
+        return FfiConverterTypeSentAndReceived.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  sign(psbt: PsbtLike): boolean /*throws*/ {
-    return FfiConverterBool.lift(
-      uniffiCaller.rustCallWithError(
-        /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        ),
-        /*caller:*/ (callStatus) => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_sign(
-            uniffiTypeWalletObjectFactory.clonePointer(this),
-            FfiConverterTypePsbt.lower(psbt, nativeModule().rustbuffer_alloc),
-            callStatus
-          );
-        },
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-      )
-    );
-  }
-
-  /**
-   * Sign with private keys from the given descriptors instead of keys held
-   * by the wallet (the non-deprecated signing path in bdk_wallet 3.2).
-   * Pass the wallet's private descriptor(s), or any descriptor containing
-   * keys that should sign. Multipath (`<0;1>`) private descriptors are not
-   * supported by miniscript; pass one descriptor per path instead.
-   * Returns whether the PSBT was finalized.
-   */
-  signWithDescriptors(
-    psbt: PsbtLike,
-    descriptors: Array<string>
-  ): boolean /*throws*/ {
-    return FfiConverterBool.lift(
-      uniffiCaller.rustCallWithError(
-        /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        ),
-        /*caller:*/ (callStatus) => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_sign_with_descriptors(
-            uniffiTypeWalletObjectFactory.clonePointer(this),
-            FfiConverterTypePsbt.lower(psbt, nativeModule().rustbuffer_alloc),
-            FfiConverterSequenceString.lower(
-              descriptors,
-              nativeModule().rustbuffer_alloc
-            ),
-            callStatus
-          );
-        },
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-      )
-    );
-  }
-
-  /**
-   * Spending policy of the keychain's descriptor as JSON (`null` for a
-   * plain single-key descriptor). Use the policy item `id`s to build a
-   * path map for `policy_condition`. Ids may differ from the deprecated
-   * `policies()` output when the wallet holds private keys, so don't mix
-   * them with `TxBuilder.policy_path`.
-   */
-  spendingPolicy(keychain: KeychainKind): string | undefined /*throws*/ {
+    }
+    
+    sign(psbt: PsbtLike): boolean /*throws*/ {
+    return FfiConverterBool.lift(uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_sign(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+        FfiConverterTypePsbt.lower(psbt, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    ));
+    }
+    
+/**
+ * Sign with private keys from the given descriptors instead of keys held
+ * by the wallet (the non-deprecated signing path in bdk_wallet 3.2).
+ * Pass the wallet's private descriptor(s), or any descriptor containing
+ * keys that should sign. Multipath (`<0;1>`) private descriptors are not
+ * supported by miniscript; pass one descriptor per path instead.
+ * Returns whether the PSBT was finalized.
+ */
+    signWithDescriptors(psbt: PsbtLike, descriptors: Array<string>): boolean /*throws*/ {
+    return FfiConverterBool.lift(uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_sign_with_descriptors(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+        FfiConverterTypePsbt.lower(psbt, nativeModule().rustbuffer_alloc),
+        FfiConverterSequenceString.lower(descriptors, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    ));
+    }
+    
+/**
+ * Spending policy of the keychain's descriptor as JSON (`null` for a
+ * plain single-key descriptor). Use the policy item `id`s to build a
+ * path map for `policy_condition`. Ids may differ from the deprecated
+ * `policies()` output when the wallet holds private keys, so don't mix
+ * them with `TxBuilder.policy_path`.
+ */
+    spendingPolicy(keychain: KeychainKind): string | undefined /*throws*/ {
     const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_spending_policy(
-          uniffiTypeWalletObjectFactory.clonePointer(this),
-          FfiConverterTypeKeychainKind.lower(
-            keychain,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_spending_policy(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+        FfiConverterTypeKeychainKind.lower(keychain, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterOptionalString.lift(__rb);
+        return FfiConverterOptionalString.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  /**
-   * Sync only the given scripts, outpoints and txids against Electrum.
-   * Scripts are named by keychain position and must already be revealed.
-   * Use [`Wallet::sync_with_electrum`] to check every revealed script.
-   *
-   * Only the chosen scripts are checked for transactions that left the
-   * mempool: a txid given on its own is updated if the server knows it,
-   * and left as is if not. To notice a dropped or replaced unconfirmed
-   * transaction, include a script it pays to or spends from. After a
-   * reorg, confirmed transactions of other scripts may show as unconfirmed
-   * or go missing until a full sync.
-   */
-  async syncScriptsWithElectrum(
-    client: ElectrumClientLike,
-    request: SyncScriptsRequest,
-    inspector: SyncProgressInspector | undefined,
-    asyncOpts_?: { signal: AbortSignal }
-  ): Promise<void> /*throws*/ {
+    }
+    
+/**
+ * Sync only the given scripts, outpoints and txids against Electrum.
+ * Scripts are named by keychain position and must already be revealed.
+ * Use [`Wallet::sync_with_electrum`] to check every revealed script.
+ *
+ * Only the chosen scripts are checked for transactions that left the
+ * mempool: a txid given on its own is updated if the server knows it,
+ * and left as is if not. To notice a dropped or replaced unconfirmed
+ * transaction, include a script it pays to or spends from. After a
+ * reorg, confirmed transactions of other scripts may show as unconfirmed
+ * or go missing until a full sync.
+ */
+    async syncScriptsWithElectrum(client: ElectrumClientLike, request: SyncScriptsRequest, inspector: SyncProgressInspector | undefined, asyncOpts_?: { signal: AbortSignal }): Promise<void> /*throws*/ {
     const __stack = uniffiIsDebug ? new Error().stack : undefined;
     try {
-      return await uniffiRustCallAsync(
-        /*rustCaller:*/ uniffiCaller,
-        /*rustFutureFunc:*/ () => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_sync_scripts_with_electrum(
-            uniffiTypeWalletObjectFactory.clonePointer(this),
-            FfiConverterTypeElectrumClient.lower(
-              client,
-              nativeModule().rustbuffer_alloc
-            ),
-            FfiConverterTypeSyncScriptsRequest.lower(
-              request,
-              nativeModule().rustbuffer_alloc
-            ),
-            FfiConverterOptionalTypeSyncProgressInspector.lower(
-              inspector,
-              nativeModule().rustbuffer_alloc
-            )
-          );
-        },
-        /*pollFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_poll_void,
-        /*cancelFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_cancel_void,
-        /*completeFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_complete_void,
-        /*freeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_free_void,
-        /*liftFunc:*/ (_v) => {},
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
-        /*asyncOpts:*/ asyncOpts_,
-        /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        )
-      );
+        return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller,
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_sync_scripts_with_electrum(
+                    uniffiTypeWalletObjectFactory.clonePointer(this),FfiConverterTypeElectrumClient.lower(client, nativeModule().rustbuffer_alloc),FfiConverterTypeSyncScriptsRequest.lower(request, nativeModule().rustbuffer_alloc),FfiConverterOptionalTypeSyncProgressInspector.lower(inspector, nativeModule().rustbuffer_alloc)
+                );
+            },
+            /*pollFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_poll_void,
+            /*cancelFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_cancel_void,
+            /*completeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_complete_void,
+            /*freeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_free_void,
+            /*liftFunc:*/ (_v) => {},
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+            /*asyncOpts:*/ asyncOpts_,
+            /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError)
+        );
     } catch (__error: any) {
-      if (uniffiIsDebug && __error instanceof Error) {
-        __error.stack = __stack;
-      }
-      throw __error;
+        if (uniffiIsDebug && __error instanceof Error) {
+            __error.stack = __stack;
+        }
+        throw __error;
     }
-  }
-
-  /**
-   * Sync only the given scripts, outpoints and txids against Esplora.
-   * Scripts are named by keychain position and must already be revealed.
-   * Use [`Wallet::sync_with_esplora`] to check every revealed script.
-   *
-   * Only the chosen scripts are checked for transactions that left the
-   * mempool: a txid given on its own is updated if the server knows it,
-   * and left as is if not. To notice a dropped or replaced unconfirmed
-   * transaction, include a script it pays to or spends from. After a
-   * reorg, confirmed transactions of other scripts may show as unconfirmed
-   * or go missing until a full sync.
-   */
-  async syncScriptsWithEsplora(
-    client: EsploraClientLike,
-    request: SyncScriptsRequest,
-    inspector: SyncProgressInspector | undefined,
-    asyncOpts_?: { signal: AbortSignal }
-  ): Promise<void> /*throws*/ {
+    }
+    
+/**
+ * Sync only the given scripts, outpoints and txids against Esplora.
+ * Scripts are named by keychain position and must already be revealed.
+ * Use [`Wallet::sync_with_esplora`] to check every revealed script.
+ *
+ * Only the chosen scripts are checked for transactions that left the
+ * mempool: a txid given on its own is updated if the server knows it,
+ * and left as is if not. To notice a dropped or replaced unconfirmed
+ * transaction, include a script it pays to or spends from. After a
+ * reorg, confirmed transactions of other scripts may show as unconfirmed
+ * or go missing until a full sync.
+ */
+    async syncScriptsWithEsplora(client: EsploraClientLike, request: SyncScriptsRequest, inspector: SyncProgressInspector | undefined, asyncOpts_?: { signal: AbortSignal }): Promise<void> /*throws*/ {
     const __stack = uniffiIsDebug ? new Error().stack : undefined;
     try {
-      return await uniffiRustCallAsync(
-        /*rustCaller:*/ uniffiCaller,
-        /*rustFutureFunc:*/ () => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_sync_scripts_with_esplora(
-            uniffiTypeWalletObjectFactory.clonePointer(this),
-            FfiConverterTypeEsploraClient.lower(
-              client,
-              nativeModule().rustbuffer_alloc
-            ),
-            FfiConverterTypeSyncScriptsRequest.lower(
-              request,
-              nativeModule().rustbuffer_alloc
-            ),
-            FfiConverterOptionalTypeSyncProgressInspector.lower(
-              inspector,
-              nativeModule().rustbuffer_alloc
-            )
-          );
-        },
-        /*pollFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_poll_void,
-        /*cancelFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_cancel_void,
-        /*completeFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_complete_void,
-        /*freeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_free_void,
-        /*liftFunc:*/ (_v) => {},
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
-        /*asyncOpts:*/ asyncOpts_,
-        /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        )
-      );
+        return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller,
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_sync_scripts_with_esplora(
+                    uniffiTypeWalletObjectFactory.clonePointer(this),FfiConverterTypeEsploraClient.lower(client, nativeModule().rustbuffer_alloc),FfiConverterTypeSyncScriptsRequest.lower(request, nativeModule().rustbuffer_alloc),FfiConverterOptionalTypeSyncProgressInspector.lower(inspector, nativeModule().rustbuffer_alloc)
+                );
+            },
+            /*pollFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_poll_void,
+            /*cancelFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_cancel_void,
+            /*completeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_complete_void,
+            /*freeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_free_void,
+            /*liftFunc:*/ (_v) => {},
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+            /*asyncOpts:*/ asyncOpts_,
+            /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError)
+        );
     } catch (__error: any) {
-      if (uniffiIsDebug && __error instanceof Error) {
-        __error.stack = __stack;
-      }
-      throw __error;
+        if (uniffiIsDebug && __error instanceof Error) {
+            __error.stack = __stack;
+        }
+        throw __error;
     }
-  }
-
-  async syncWithElectrum(
-    client: ElectrumClientLike,
-    stopGap: bigint,
-    inspector: SyncProgressInspector | undefined,
-    asyncOpts_?: { signal: AbortSignal }
-  ): Promise<void> /*throws*/ {
+    }
+    
+    async syncWithElectrum(client: ElectrumClientLike, stopGap: bigint, inspector: SyncProgressInspector | undefined, asyncOpts_?: { signal: AbortSignal }): Promise<void> /*throws*/ {
     const __stack = uniffiIsDebug ? new Error().stack : undefined;
     try {
-      return await uniffiRustCallAsync(
-        /*rustCaller:*/ uniffiCaller,
-        /*rustFutureFunc:*/ () => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_sync_with_electrum(
-            uniffiTypeWalletObjectFactory.clonePointer(this),
-            FfiConverterTypeElectrumClient.lower(
-              client,
-              nativeModule().rustbuffer_alloc
-            ),
-            FfiConverterUInt64.lower(stopGap, nativeModule().rustbuffer_alloc),
-            FfiConverterOptionalTypeSyncProgressInspector.lower(
-              inspector,
-              nativeModule().rustbuffer_alloc
-            )
-          );
-        },
-        /*pollFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_poll_void,
-        /*cancelFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_cancel_void,
-        /*completeFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_complete_void,
-        /*freeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_free_void,
-        /*liftFunc:*/ (_v) => {},
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
-        /*asyncOpts:*/ asyncOpts_,
-        /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        )
-      );
+        return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller,
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_sync_with_electrum(
+                    uniffiTypeWalletObjectFactory.clonePointer(this),FfiConverterTypeElectrumClient.lower(client, nativeModule().rustbuffer_alloc),FfiConverterUInt64.lower(stopGap, nativeModule().rustbuffer_alloc),FfiConverterOptionalTypeSyncProgressInspector.lower(inspector, nativeModule().rustbuffer_alloc)
+                );
+            },
+            /*pollFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_poll_void,
+            /*cancelFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_cancel_void,
+            /*completeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_complete_void,
+            /*freeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_free_void,
+            /*liftFunc:*/ (_v) => {},
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+            /*asyncOpts:*/ asyncOpts_,
+            /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError)
+        );
     } catch (__error: any) {
-      if (uniffiIsDebug && __error instanceof Error) {
-        __error.stack = __stack;
-      }
-      throw __error;
+        if (uniffiIsDebug && __error instanceof Error) {
+            __error.stack = __stack;
+        }
+        throw __error;
     }
-  }
-
-  async syncWithEsplora(
-    client: EsploraClientLike,
-    stopGap: bigint,
-    inspector: SyncProgressInspector | undefined,
-    asyncOpts_?: { signal: AbortSignal }
-  ): Promise<void> /*throws*/ {
+    }
+    
+    async syncWithEsplora(client: EsploraClientLike, stopGap: bigint, inspector: SyncProgressInspector | undefined, asyncOpts_?: { signal: AbortSignal }): Promise<void> /*throws*/ {
     const __stack = uniffiIsDebug ? new Error().stack : undefined;
     try {
-      return await uniffiRustCallAsync(
-        /*rustCaller:*/ uniffiCaller,
-        /*rustFutureFunc:*/ () => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_sync_with_esplora(
-            uniffiTypeWalletObjectFactory.clonePointer(this),
-            FfiConverterTypeEsploraClient.lower(
-              client,
-              nativeModule().rustbuffer_alloc
-            ),
-            FfiConverterUInt64.lower(stopGap, nativeModule().rustbuffer_alloc),
-            FfiConverterOptionalTypeSyncProgressInspector.lower(
-              inspector,
-              nativeModule().rustbuffer_alloc
-            )
-          );
-        },
-        /*pollFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_poll_void,
-        /*cancelFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_cancel_void,
-        /*completeFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_complete_void,
-        /*freeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_free_void,
-        /*liftFunc:*/ (_v) => {},
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
-        /*asyncOpts:*/ asyncOpts_,
-        /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        )
-      );
+        return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller,
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_sync_with_esplora(
+                    uniffiTypeWalletObjectFactory.clonePointer(this),FfiConverterTypeEsploraClient.lower(client, nativeModule().rustbuffer_alloc),FfiConverterUInt64.lower(stopGap, nativeModule().rustbuffer_alloc),FfiConverterOptionalTypeSyncProgressInspector.lower(inspector, nativeModule().rustbuffer_alloc)
+                );
+            },
+            /*pollFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_poll_void,
+            /*cancelFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_cancel_void,
+            /*completeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_complete_void,
+            /*freeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_free_void,
+            /*liftFunc:*/ (_v) => {},
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+            /*asyncOpts:*/ asyncOpts_,
+            /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError)
+        );
     } catch (__error: any) {
-      if (uniffiIsDebug && __error instanceof Error) {
-        __error.stack = __stack;
-      }
-      throw __error;
+        if (uniffiIsDebug && __error instanceof Error) {
+            __error.stack = __stack;
+        }
+        throw __error;
     }
-  }
-
-  /**
-   * Drive a single sync against the Kyoto light client. Awaits until the node
-   * reports it has caught up to the chain tip, applies the resulting update,
-   * and persists. The scan strategy (incremental vs recovery) is fixed when the
-   * `KyotoClient` is built. Safe to call repeatedly while the node is running.
-   */
-  async syncWithKyoto(
-    client: KyotoClientLike,
-    asyncOpts_?: { signal: AbortSignal }
-  ): Promise<void> /*throws*/ {
+    }
+    
+/**
+ * Drive a single sync against the Kyoto light client. Awaits until the node
+ * reports it has caught up to the chain tip, applies the resulting update,
+ * and persists. The scan strategy (incremental vs recovery) is fixed when the
+ * `KyotoClient` is built. Safe to call repeatedly while the node is running.
+ */
+    async syncWithKyoto(client: KyotoClientLike, asyncOpts_?: { signal: AbortSignal }): Promise<void> /*throws*/ {
     const __stack = uniffiIsDebug ? new Error().stack : undefined;
     try {
-      return await uniffiRustCallAsync(
-        /*rustCaller:*/ uniffiCaller,
-        /*rustFutureFunc:*/ () => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_sync_with_kyoto(
-            uniffiTypeWalletObjectFactory.clonePointer(this),
-            FfiConverterTypeKyotoClient.lower(
-              client,
-              nativeModule().rustbuffer_alloc
-            )
-          );
-        },
-        /*pollFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_poll_void,
-        /*cancelFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_cancel_void,
-        /*completeFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_complete_void,
-        /*freeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_free_void,
-        /*liftFunc:*/ (_v) => {},
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
-        /*asyncOpts:*/ asyncOpts_,
-        /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        )
-      );
+        return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller,
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_sync_with_kyoto(
+                    uniffiTypeWalletObjectFactory.clonePointer(this),FfiConverterTypeKyotoClient.lower(client, nativeModule().rustbuffer_alloc)
+                );
+            },
+            /*pollFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_poll_void,
+            /*cancelFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_cancel_void,
+            /*completeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_complete_void,
+            /*freeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_free_void,
+            /*liftFunc:*/ (_v) => {},
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+            /*asyncOpts:*/ asyncOpts_,
+            /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError)
+        );
     } catch (__error: any) {
-      if (uniffiIsDebug && __error instanceof Error) {
-        __error.stack = __stack;
-      }
-      throw __error;
+        if (uniffiIsDebug && __error instanceof Error) {
+            __error.stack = __stack;
+        }
+        throw __error;
     }
-  }
-
-  /**
-   * Sync by downloading full blocks from a Bitcoin Core node.
-   *
-   * Walks blocks from `start_height` up to the node's chain tip, applying each
-   * to the wallet. `start_height` only matters on a wallet with no history yet
-   * (use the wallet's birthday height); once the wallet has a checkpoint, the
-   * emitter resumes from there and `start_height` is effectively a floor.
-   *
-   * If `fetch_mempool` is true, unconfirmed mempool transactions are applied
-   * after the chain is caught up, and txs that dropped out of the mempool are
-   * marked evicted.
-   *
-   * Takes `Arc<Self>` (not `&self`) because the block-apply loop runs inside a
-   * blocking task that owns the wallet across many RPC round-trips, rather than
-   * collecting every block into memory first.
-   */
-  async syncWithRpc(
-    client: RpcClientLike,
-    startHeight: number,
-    fetchMempool: boolean,
-    inspector: RpcSyncProgressInspector | undefined,
-    asyncOpts_?: { signal: AbortSignal }
-  ): Promise<void> /*throws*/ {
+    }
+    
+/**
+ * Sync by downloading full blocks from a Bitcoin Core node.
+ *
+ * Walks blocks from `start_height` up to the node's chain tip, applying each
+ * to the wallet. `start_height` only matters on a wallet with no history yet
+ * (use the wallet's birthday height); once the wallet has a checkpoint, the
+ * emitter resumes from there and `start_height` is effectively a floor.
+ *
+ * If `fetch_mempool` is true, unconfirmed mempool transactions are applied
+ * after the chain is caught up, and txs that dropped out of the mempool are
+ * marked evicted.
+ *
+ * Takes `Arc<Self>` (not `&self`) because the block-apply loop runs inside a
+ * blocking task that owns the wallet across many RPC round-trips, rather than
+ * collecting every block into memory first.
+ */
+    async syncWithRpc(client: RpcClientLike, startHeight: number, fetchMempool: boolean, inspector: RpcSyncProgressInspector | undefined, asyncOpts_?: { signal: AbortSignal }): Promise<void> /*throws*/ {
     const __stack = uniffiIsDebug ? new Error().stack : undefined;
     try {
-      return await uniffiRustCallAsync(
-        /*rustCaller:*/ uniffiCaller,
-        /*rustFutureFunc:*/ () => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_sync_with_rpc(
-            uniffiTypeWalletObjectFactory.clonePointer(this),
-            FfiConverterTypeRpcClient.lower(
-              client,
-              nativeModule().rustbuffer_alloc
-            ),
-            FfiConverterUInt32.lower(
-              startHeight,
-              nativeModule().rustbuffer_alloc
-            ),
-            FfiConverterBool.lower(
-              fetchMempool,
-              nativeModule().rustbuffer_alloc
-            ),
-            FfiConverterOptionalTypeRpcSyncProgressInspector.lower(
-              inspector,
-              nativeModule().rustbuffer_alloc
-            )
-          );
-        },
-        /*pollFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_poll_void,
-        /*cancelFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_cancel_void,
-        /*completeFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_complete_void,
-        /*freeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_free_void,
-        /*liftFunc:*/ (_v) => {},
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
-        /*asyncOpts:*/ asyncOpts_,
-        /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        )
-      );
+        return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller,
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_sync_with_rpc(
+                    uniffiTypeWalletObjectFactory.clonePointer(this),FfiConverterTypeRpcClient.lower(client, nativeModule().rustbuffer_alloc),FfiConverterUInt32.lower(startHeight, nativeModule().rustbuffer_alloc),FfiConverterBool.lower(fetchMempool, nativeModule().rustbuffer_alloc),FfiConverterOptionalTypeRpcSyncProgressInspector.lower(inspector, nativeModule().rustbuffer_alloc)
+                );
+            },
+            /*pollFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_poll_void,
+            /*cancelFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_cancel_void,
+            /*completeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_complete_void,
+            /*freeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_free_void,
+            /*liftFunc:*/ (_v) => {},
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+            /*asyncOpts:*/ asyncOpts_,
+            /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError)
+        );
     } catch (__error: any) {
-      if (uniffiIsDebug && __error instanceof Error) {
-        __error.stack = __stack;
-      }
-      throw __error;
+        if (uniffiIsDebug && __error instanceof Error) {
+            __error.stack = __stack;
+        }
+        throw __error;
     }
-  }
-
-  transactions(): Array<TxDetails> /*throws*/ {
+    }
+    
+    transactions(): Array<TxDetails> /*throws*/ {
     const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_transactions(
-          uniffiTypeWalletObjectFactory.clonePointer(this),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_transactions(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterSequenceTypeTxDetails.lift(__rb);
+        return FfiConverterSequenceTypeTxDetails.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  /**
-   * Finalize the PSBT and report the outcome of every input (finalized,
-   * already final, foreign input, or unsatisfied with the reason).
-   */
-  tryFinalizePsbt(psbt: PsbtLike): FinalizePsbtOutcome /*throws*/ {
+    }
+    
+/**
+ * Finalize the PSBT and report the outcome of every input (finalized,
+ * already final, foreign input, or unsatisfied with the reason).
+ */
+    tryFinalizePsbt(psbt: PsbtLike): FinalizePsbtOutcome /*throws*/ {
     const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_try_finalize_psbt(
-          uniffiTypeWalletObjectFactory.clonePointer(this),
-          FfiConverterTypePsbt.lower(psbt, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_try_finalize_psbt(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+        FfiConverterTypePsbt.lower(psbt, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterTypeFinalizePsbtOutcome.lift(__rb);
+        return FfiConverterTypeFinalizePsbtOutcome.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  txDetails(txid: string): TxDetails | undefined /*throws*/ {
+    }
+    
+    txDetails(txid: string): TxDetails | undefined /*throws*/ {
     const __rb: Uint8Array = uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_tx_details(
-          uniffiTypeWalletObjectFactory.clonePointer(this),
-          FfiConverterString.lower(txid, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_tx_details(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+        FfiConverterString.lower(txid, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
     try {
-      return FfiConverterOptionalTypeTxDetails.lift(__rb);
+        return FfiConverterOptionalTypeTxDetails.lift(__rb);
     } finally {
-      nativeModule().rustbuffer_free(__rb);
+        nativeModule().rustbuffer_free(__rb);
     }
-  }
-
-  unmarkUsed(keychain: KeychainKind, index: number): boolean {
-    return FfiConverterBool.lift(
-      uniffiCaller.rustCall(
-        /*caller:*/ (callStatus) => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_unmark_used(
-            uniffiTypeWalletObjectFactory.clonePointer(this),
-            FfiConverterTypeKeychainKind.lower(
-              keychain,
-              nativeModule().rustbuffer_alloc
-            ),
-            FfiConverterUInt32.lower(index, nativeModule().rustbuffer_alloc),
-            callStatus
-          );
-        },
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-      )
-    );
-  }
-
-  uniffiDestroy(): void {
-    const ptr = (this as any)[destructorGuardSymbol];
-    if (ptr !== undefined) {
-      const pointer = uniffiTypeWalletObjectFactory.pointer(this);
-      uniffiTypeWalletObjectFactory.freePointer(pointer);
-      uniffiTypeWalletObjectFactory.unbless(ptr);
-      delete (this as any)[destructorGuardSymbol];
     }
-  }
+    
+    unmarkUsed(keychain: KeychainKind, index: number): boolean {
+    return FfiConverterBool.lift(uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_wallet_unmark_used(
+                uniffiTypeWalletObjectFactory.clonePointer(this),
+        FfiConverterTypeKeychainKind.lower(keychain, nativeModule().rustbuffer_alloc),
+        FfiConverterUInt32.lower(index, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    ));
+    }
+    
 
-  static instanceOf(obj_: any): obj_ is Wallet {
-    return uniffiTypeWalletObjectFactory.isConcreteType(obj_);
-  }
+    uniffiDestroy(): void {
+        const ptr = (this as any)[destructorGuardSymbol];
+        if (ptr !== undefined) {
+            const pointer = uniffiTypeWalletObjectFactory.pointer(this);
+            uniffiTypeWalletObjectFactory.freePointer(pointer);
+            uniffiTypeWalletObjectFactory.unbless(ptr);
+            delete (this as any)[destructorGuardSymbol];
+        }
+    }
+
+    static instanceOf(obj_: any): obj_ is Wallet {
+        return uniffiTypeWalletObjectFactory.isConcreteType(obj_);
+    }
+
+    
 }
 
 const uniffiTypeWalletObjectFactory: UniffiObjectFactory<WalletLike> = (() => {
-  return {
+    
+    return {
     create(pointer: UniffiHandle): WalletLike {
-      const instance = Object.create(Wallet.prototype);
-      instance[pointerLiteralSymbol] = pointer;
-      instance[destructorGuardSymbol] = this.bless(pointer);
-      instance[uniffiTypeNameSymbol] = "Wallet";
-      return instance;
+        const instance = Object.create(Wallet.prototype);
+        instance[pointerLiteralSymbol] = pointer;
+        instance[destructorGuardSymbol] = this.bless(pointer);
+        instance[uniffiTypeNameSymbol] = "Wallet";
+        return instance;
     },
 
+    
     bless(p: UniffiHandle): UniffiGcObject {
-      return uniffiCaller.rustCall(
-        /*caller:*/ (status) =>
-          nativeModule().ubrn_uniffi_internal_fn_method_wallet_ffi__bless_pointer(
-            p,
-            status
-          ),
-        /*liftString:*/ FfiConverterString.lift
-      );
+        return uniffiCaller.rustCall(
+            /*caller:*/ (status) =>
+                nativeModule().ubrn_uniffi_internal_fn_method_wallet_ffi__bless_pointer(p, status),
+            /*liftString:*/ FfiConverterString.lift
+        );
     },
 
     unbless(ptr_: UniffiGcObject) {
-      ptr_.markDestroyed();
+        ptr_.markDestroyed();
     },
 
     pointer(obj_: WalletLike): UniffiHandle {
-      if ((obj_ as any)[destructorGuardSymbol] === undefined) {
-        throw new UniffiInternalError.UnexpectedNullPointer();
-      }
-      return (obj_ as any)[pointerLiteralSymbol];
+        if ((obj_ as any)[destructorGuardSymbol] === undefined) {
+            throw new UniffiInternalError.UnexpectedNullPointer();
+        }
+        return (obj_ as any)[pointerLiteralSymbol];
     },
 
     clonePointer(obj_: WalletLike): UniffiHandle {
-      const pointer = this.pointer(obj_);
-      return uniffiCaller.rustCall(
-        /*caller:*/ (callStatus) =>
-          nativeModule().ubrn_uniffi_bdk_ffi_fn_clone_wallet(
-            pointer,
-            callStatus
-          ),
-        /*liftString:*/ FfiConverterString.lift
-      );
+        const pointer = this.pointer(obj_);
+        return uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => nativeModule().ubrn_uniffi_bdk_ffi_fn_clone_wallet(pointer, callStatus),
+            /*liftString:*/ FfiConverterString.lift
+        );
     },
 
     freePointer(pointer: UniffiHandle): void {
-      uniffiCaller.rustCall(
-        /*caller:*/ (callStatus) =>
-          nativeModule().ubrn_uniffi_bdk_ffi_fn_free_wallet(
-            pointer,
-            callStatus
-          ),
-        /*liftString:*/ FfiConverterString.lift
-      );
+        uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => nativeModule().ubrn_uniffi_bdk_ffi_fn_free_wallet(pointer, callStatus),
+            /*liftString:*/ FfiConverterString.lift
+        );
     },
 
     isConcreteType(obj_: any): obj_ is WalletLike {
-      return (
-        obj_[destructorGuardSymbol] && obj_[uniffiTypeNameSymbol] === "Wallet"
-      );
+        return obj_[destructorGuardSymbol] && obj_[uniffiTypeNameSymbol] === "Wallet";
     },
-  };
-})();
-const FfiConverterTypeWallet = new FfiConverterObject(
-  uniffiTypeWalletObjectFactory
-);
+}})();
+const FfiConverterTypeWallet = new FfiConverterObject(uniffiTypeWalletObjectFactory);
 
 export interface TxBuilderLike {
-  addData(data: ArrayBuffer): void;
-  addGlobalXpubs(): void;
-  addRecipient(address: string, amountSats: bigint): void;
-  addUnspendable(outpoint: OutPoint): void;
-  addUtxo(outpoint: OutPoint) /*throws*/ : void;
-  addUtxos(outpoints: Array<OutPoint>) /*throws*/ : void;
-  allowDust(allow: boolean): void;
-  changePolicy(policy: ChangeSpendPolicy): void;
-  currentHeight(height: number): void;
-  doNotSpendChange(): void;
-  drainTo(address: string) /*throws*/ : void;
-  drainWallet(): void;
-  enableRbf(): void;
-  enableRbfWithSequence(nsequence: number): void;
-  excludeBelowConfirmations(minConfirms: number): void;
-  excludeUnconfirmed(): void;
-  feeAbsolute(feeSats: bigint): void;
-  feeRate(satPerVbyte: number): void;
-  /**
-   * Build the transaction into a PSBT using the wallet.
-   * Runs on a background thread to avoid blocking the JS thread.
-   */
-  finish(
-    wallet: WalletLike,
-    asyncOpts_?: { signal: AbortSignal }
-  ) /*throws*/ : Promise<PsbtLike>;
-  manuallySelectedOnly(): void;
-  nlocktime(lockHeight: number): void;
-  onlySpendChange(): void;
-  onlyWitnessUtxo(): void;
-  ordering(ordering: TxOrdering): void;
-  policyPath(pathMapJson: string, keychain: KeychainKind): void;
-  /**
-   * Apply the timelocks of a spending path (nLockTime / nSequence) without a
-   * policy path. Get one from `Wallet::policy_condition`, or build it
-   * directly. Takes precedence over `policy_path` when both are set.
-   */
-  setCondition(condition: Condition): void;
-  setExactSequence(nsequence: number): void;
-  setRecipients(recipients: Array<Recipient>): void;
-  sighash(sighashType: number): void;
-  txVersion(version: number): void;
-  unspendable(outpoints: Array<OutPoint>): void;
+    
+    addData(data: ArrayBuffer): void;
+    addGlobalXpubs(): void;
+    addRecipient(address: string, amountSats: bigint): void;
+    addUnspendable(outpoint: OutPoint): void;
+    addUtxo(outpoint: OutPoint) /*throws*/: void;
+    addUtxos(outpoints: Array<OutPoint>) /*throws*/: void;
+    allowDust(allow: boolean): void;
+    changePolicy(policy: ChangeSpendPolicy): void;
+    currentHeight(height: number): void;
+    doNotSpendChange(): void;
+    drainTo(address: string) /*throws*/: void;
+    drainWallet(): void;
+    enableRbf(): void;
+    enableRbfWithSequence(nsequence: number): void;
+    excludeBelowConfirmations(minConfirms: number): void;
+    excludeUnconfirmed(): void;
+    feeAbsolute(feeSats: bigint): void;
+    feeRate(satPerVbyte: number): void;
+/**
+ * Build the transaction into a PSBT using the wallet.
+ * Runs on a background thread to avoid blocking the JS thread.
+ */
+    finish(wallet: WalletLike, asyncOpts_?: { signal: AbortSignal }) /*throws*/: Promise<PsbtLike>;
+    manuallySelectedOnly(): void;
+    nlocktime(lockHeight: number): void;
+    onlySpendChange(): void;
+    onlyWitnessUtxo(): void;
+    ordering(ordering: TxOrdering): void;
+    policyPath(pathMapJson: string, keychain: KeychainKind): void;
+/**
+ * Apply the timelocks of a spending path (nLockTime / nSequence) without a
+ * policy path. Get one from `Wallet::policy_condition`, or build it
+ * directly. Takes precedence over `policy_path` when both are set.
+ */
+    setCondition(condition: Condition): void;
+    setExactSequence(nsequence: number): void;
+    setRecipients(recipients: Array<Recipient>): void;
+    sighash(sighashType: number): void;
+    txVersion(version: number): void;
+    unspendable(outpoints: Array<OutPoint>): void;
 }
 /**
  * @deprecated Use `TxBuilderLike` instead.
  */
 export type TxBuilderInterface = TxBuilderLike;
 
+
 export class TxBuilder extends UniffiAbstractObject implements TxBuilderLike {
-  readonly [uniffiTypeNameSymbol] = "TxBuilder";
-  readonly [destructorGuardSymbol]: UniffiGcObject;
-  readonly [pointerLiteralSymbol]: UniffiHandle;
-  constructor() {
-    super();
-    const pointer = uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_txbuilder_new(
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-    this[pointerLiteralSymbol] = pointer;
-    this[destructorGuardSymbol] =
-      uniffiTypeTxBuilderObjectFactory.bless(pointer);
-  }
 
-  addData(data: ArrayBuffer): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_add_data(
-          uniffiTypeTxBuilderObjectFactory.clonePointer(this),
-          FfiConverterArrayBuffer.lower(data, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+    readonly [uniffiTypeNameSymbol] = "TxBuilder";
+    readonly [destructorGuardSymbol]: UniffiGcObject;
+    readonly [pointerLiteralSymbol]: UniffiHandle;
+    constructor() {
+        super();
+        const pointer =
+            uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_constructor_txbuilder_new(
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
-  }
+        this[pointerLiteralSymbol] = pointer;
+        this[destructorGuardSymbol] = uniffiTypeTxBuilderObjectFactory.bless(pointer);
+    }
 
-  addGlobalXpubs(): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_add_global_xpubs(
-          uniffiTypeTxBuilderObjectFactory.clonePointer(this),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+    
+
+    
+    addData(data: ArrayBuffer): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_add_data(
+                uniffiTypeTxBuilderObjectFactory.clonePointer(this),
+        FfiConverterArrayBuffer.lower(data, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
-  }
-
-  addRecipient(address: string, amountSats: bigint): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_add_recipient(
-          uniffiTypeTxBuilderObjectFactory.clonePointer(this),
-          FfiConverterString.lower(address, nativeModule().rustbuffer_alloc),
-          FfiConverterUInt64.lower(amountSats, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+    }
+    
+    addGlobalXpubs(): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_add_global_xpubs(
+                uniffiTypeTxBuilderObjectFactory.clonePointer(this),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
-  }
-
-  addUnspendable(outpoint: OutPoint): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_add_unspendable(
-          uniffiTypeTxBuilderObjectFactory.clonePointer(this),
-          FfiConverterTypeOutPoint.lower(
-            outpoint,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+    }
+    
+    addRecipient(address: string, amountSats: bigint): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_add_recipient(
+                uniffiTypeTxBuilderObjectFactory.clonePointer(this),
+        FfiConverterString.lower(address, nativeModule().rustbuffer_alloc),
+        FfiConverterUInt64.lower(amountSats, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
-  }
-
-  addUtxo(outpoint: OutPoint): void /*throws*/ {
-    uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_add_utxo(
-          uniffiTypeTxBuilderObjectFactory.clonePointer(this),
-          FfiConverterTypeOutPoint.lower(
-            outpoint,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+    }
+    
+    addUnspendable(outpoint: OutPoint): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_add_unspendable(
+                uniffiTypeTxBuilderObjectFactory.clonePointer(this),
+        FfiConverterTypeOutPoint.lower(outpoint, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
-  }
-
-  addUtxos(outpoints: Array<OutPoint>): void /*throws*/ {
-    uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_add_utxos(
-          uniffiTypeTxBuilderObjectFactory.clonePointer(this),
-          FfiConverterSequenceTypeOutPoint.lower(
-            outpoints,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+    }
+    
+    addUtxo(outpoint: OutPoint): void /*throws*/ {uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_add_utxo(
+                uniffiTypeTxBuilderObjectFactory.clonePointer(this),
+        FfiConverterTypeOutPoint.lower(outpoint, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
-  }
-
-  allowDust(allow: boolean): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_allow_dust(
-          uniffiTypeTxBuilderObjectFactory.clonePointer(this),
-          FfiConverterBool.lower(allow, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+    }
+    
+    addUtxos(outpoints: Array<OutPoint>): void /*throws*/ {uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_add_utxos(
+                uniffiTypeTxBuilderObjectFactory.clonePointer(this),
+        FfiConverterSequenceTypeOutPoint.lower(outpoints, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
-  }
-
-  changePolicy(policy: ChangeSpendPolicy): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_change_policy(
-          uniffiTypeTxBuilderObjectFactory.clonePointer(this),
-          FfiConverterTypeChangeSpendPolicy.lower(
-            policy,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+    }
+    
+    allowDust(allow: boolean): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_allow_dust(
+                uniffiTypeTxBuilderObjectFactory.clonePointer(this),
+        FfiConverterBool.lower(allow, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
-  }
-
-  currentHeight(height: number): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_current_height(
-          uniffiTypeTxBuilderObjectFactory.clonePointer(this),
-          FfiConverterUInt32.lower(height, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+    }
+    
+    changePolicy(policy: ChangeSpendPolicy): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_change_policy(
+                uniffiTypeTxBuilderObjectFactory.clonePointer(this),
+        FfiConverterTypeChangeSpendPolicy.lower(policy, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
-  }
-
-  doNotSpendChange(): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_do_not_spend_change(
-          uniffiTypeTxBuilderObjectFactory.clonePointer(this),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+    }
+    
+    currentHeight(height: number): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_current_height(
+                uniffiTypeTxBuilderObjectFactory.clonePointer(this),
+        FfiConverterUInt32.lower(height, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
-  }
-
-  drainTo(address: string): void /*throws*/ {
-    uniffiCaller.rustCallWithError(
-      /*liftError:*/ FfiConverterTypeBdkError.lift.bind(
-        FfiConverterTypeBdkError
-      ),
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_drain_to(
-          uniffiTypeTxBuilderObjectFactory.clonePointer(this),
-          FfiConverterString.lower(address, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+    }
+    
+    doNotSpendChange(): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_do_not_spend_change(
+                uniffiTypeTxBuilderObjectFactory.clonePointer(this),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
-  }
-
-  drainWallet(): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_drain_wallet(
-          uniffiTypeTxBuilderObjectFactory.clonePointer(this),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+    }
+    
+    drainTo(address: string): void /*throws*/ {uniffiCaller.rustCallWithError(
+            /*liftError:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError),
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_drain_to(
+                uniffiTypeTxBuilderObjectFactory.clonePointer(this),
+        FfiConverterString.lower(address, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
-  }
-
-  enableRbf(): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_enable_rbf(
-          uniffiTypeTxBuilderObjectFactory.clonePointer(this),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+    }
+    
+    drainWallet(): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_drain_wallet(
+                uniffiTypeTxBuilderObjectFactory.clonePointer(this),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
-  }
-
-  enableRbfWithSequence(nsequence: number): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_enable_rbf_with_sequence(
-          uniffiTypeTxBuilderObjectFactory.clonePointer(this),
-          FfiConverterUInt32.lower(nsequence, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+    }
+    
+    enableRbf(): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_enable_rbf(
+                uniffiTypeTxBuilderObjectFactory.clonePointer(this),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
-  }
-
-  excludeBelowConfirmations(minConfirms: number): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_exclude_below_confirmations(
-          uniffiTypeTxBuilderObjectFactory.clonePointer(this),
-          FfiConverterUInt32.lower(
-            minConfirms,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+    }
+    
+    enableRbfWithSequence(nsequence: number): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_enable_rbf_with_sequence(
+                uniffiTypeTxBuilderObjectFactory.clonePointer(this),
+        FfiConverterUInt32.lower(nsequence, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
-  }
-
-  excludeUnconfirmed(): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_exclude_unconfirmed(
-          uniffiTypeTxBuilderObjectFactory.clonePointer(this),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+    }
+    
+    excludeBelowConfirmations(minConfirms: number): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_exclude_below_confirmations(
+                uniffiTypeTxBuilderObjectFactory.clonePointer(this),
+        FfiConverterUInt32.lower(minConfirms, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
-  }
-
-  feeAbsolute(feeSats: bigint): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_fee_absolute(
-          uniffiTypeTxBuilderObjectFactory.clonePointer(this),
-          FfiConverterUInt64.lower(feeSats, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+    }
+    
+    excludeUnconfirmed(): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_exclude_unconfirmed(
+                uniffiTypeTxBuilderObjectFactory.clonePointer(this),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
-  }
-
-  feeRate(satPerVbyte: number): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_fee_rate(
-          uniffiTypeTxBuilderObjectFactory.clonePointer(this),
-          FfiConverterFloat64.lower(
-            satPerVbyte,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
+    }
+    
+    feeAbsolute(feeSats: bigint): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_fee_absolute(
+                uniffiTypeTxBuilderObjectFactory.clonePointer(this),
+        FfiConverterUInt64.lower(feeSats, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
     );
-  }
-
-  /**
-   * Build the transaction into a PSBT using the wallet.
-   * Runs on a background thread to avoid blocking the JS thread.
-   */
-  async finish(
-    wallet: WalletLike,
-    asyncOpts_?: { signal: AbortSignal }
-  ): Promise<PsbtLike> /*throws*/ {
+    }
+    
+    feeRate(satPerVbyte: number): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_fee_rate(
+                uniffiTypeTxBuilderObjectFactory.clonePointer(this),
+        FfiConverterFloat64.lower(satPerVbyte, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+/**
+ * Build the transaction into a PSBT using the wallet.
+ * Runs on a background thread to avoid blocking the JS thread.
+ */
+    async finish(wallet: WalletLike, asyncOpts_?: { signal: AbortSignal }): Promise<PsbtLike> /*throws*/ {
     const __stack = uniffiIsDebug ? new Error().stack : undefined;
     try {
-      return await uniffiRustCallAsync(
-        /*rustCaller:*/ uniffiCaller,
-        /*rustFutureFunc:*/ () => {
-          return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_finish(
-            uniffiTypeTxBuilderObjectFactory.clonePointer(this),
-            FfiConverterTypeWallet.lower(
-              wallet,
-              nativeModule().rustbuffer_alloc
-            )
-          );
-        },
-        /*pollFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_poll_u64,
-        /*cancelFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_cancel_u64,
-        /*completeFunc:*/ nativeModule()
-          .ubrn_ffi_bdk_ffi_rust_future_complete_u64,
-        /*freeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_free_u64,
-        // Async returns always go through the JS-side converter: the
-        // FFI symbol returns the future handle (u64), and the user-level
-        // RustBuffer comes back via the shared `rust_future_complete_*`
-        // export. The bytes the runtime hands back must be deserialized
-        // here using the per-callable return-type converter.
-        /*liftFunc:*/ FfiConverterTypePsbt.lift.bind(FfiConverterTypePsbt),
-        /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
-        /*asyncOpts:*/ asyncOpts_,
-        /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(
-          FfiConverterTypeBdkError
-        )
-      );
+        return await uniffiRustCallAsync(
+            /*rustCaller:*/ uniffiCaller,
+            /*rustFutureFunc:*/ () => {
+                return nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_finish(
+                    uniffiTypeTxBuilderObjectFactory.clonePointer(this),FfiConverterTypeWallet.lower(wallet, nativeModule().rustbuffer_alloc)
+                );
+            },
+            /*pollFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_poll_u64,
+            /*cancelFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_cancel_u64,
+            /*completeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_complete_u64,
+            /*freeFunc:*/ nativeModule().ubrn_ffi_bdk_ffi_rust_future_free_u64,
+            // Async returns always go through the JS-side converter: the
+            // FFI symbol returns the future handle (u64), and the user-level
+            // RustBuffer comes back via the shared `rust_future_complete_*`
+            // export. The bytes the runtime hands back must be deserialized
+            // here using the per-callable return-type converter.
+            /*liftFunc:*/ FfiConverterTypePsbt.lift.bind(FfiConverterTypePsbt),
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+            /*asyncOpts:*/ asyncOpts_,
+            /*errorHandler:*/ FfiConverterTypeBdkError.lift.bind(FfiConverterTypeBdkError)
+        );
     } catch (__error: any) {
-      if (uniffiIsDebug && __error instanceof Error) {
-        __error.stack = __stack;
-      }
-      throw __error;
+        if (uniffiIsDebug && __error instanceof Error) {
+            __error.stack = __stack;
+        }
+        throw __error;
     }
-  }
-
-  manuallySelectedOnly(): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_manually_selected_only(
-          uniffiTypeTxBuilderObjectFactory.clonePointer(this),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  nlocktime(lockHeight: number): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_nlocktime(
-          uniffiTypeTxBuilderObjectFactory.clonePointer(this),
-          FfiConverterUInt32.lower(lockHeight, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  onlySpendChange(): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_only_spend_change(
-          uniffiTypeTxBuilderObjectFactory.clonePointer(this),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  onlyWitnessUtxo(): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_only_witness_utxo(
-          uniffiTypeTxBuilderObjectFactory.clonePointer(this),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  ordering(ordering: TxOrdering): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_ordering(
-          uniffiTypeTxBuilderObjectFactory.clonePointer(this),
-          FfiConverterTypeTxOrdering.lower(
-            ordering,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  policyPath(pathMapJson: string, keychain: KeychainKind): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_policy_path(
-          uniffiTypeTxBuilderObjectFactory.clonePointer(this),
-          FfiConverterString.lower(
-            pathMapJson,
-            nativeModule().rustbuffer_alloc
-          ),
-          FfiConverterTypeKeychainKind.lower(
-            keychain,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  /**
-   * Apply the timelocks of a spending path (nLockTime / nSequence) without a
-   * policy path. Get one from `Wallet::policy_condition`, or build it
-   * directly. Takes precedence over `policy_path` when both are set.
-   */
-  setCondition(condition: Condition): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_set_condition(
-          uniffiTypeTxBuilderObjectFactory.clonePointer(this),
-          FfiConverterTypeCondition.lower(
-            condition,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  setExactSequence(nsequence: number): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_set_exact_sequence(
-          uniffiTypeTxBuilderObjectFactory.clonePointer(this),
-          FfiConverterUInt32.lower(nsequence, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  setRecipients(recipients: Array<Recipient>): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_set_recipients(
-          uniffiTypeTxBuilderObjectFactory.clonePointer(this),
-          FfiConverterSequenceTypeRecipient.lower(
-            recipients,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  sighash(sighashType: number): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_sighash(
-          uniffiTypeTxBuilderObjectFactory.clonePointer(this),
-          FfiConverterUInt32.lower(
-            sighashType,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  txVersion(version: number): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_tx_version(
-          uniffiTypeTxBuilderObjectFactory.clonePointer(this),
-          FfiConverterInt32.lower(version, nativeModule().rustbuffer_alloc),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  unspendable(outpoints: Array<OutPoint>): void {
-    uniffiCaller.rustCall(
-      /*caller:*/ (callStatus) => {
-        nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_unspendable(
-          uniffiTypeTxBuilderObjectFactory.clonePointer(this),
-          FfiConverterSequenceTypeOutPoint.lower(
-            outpoints,
-            nativeModule().rustbuffer_alloc
-          ),
-          callStatus
-        );
-      },
-      /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString)
-    );
-  }
-
-  uniffiDestroy(): void {
-    const ptr = (this as any)[destructorGuardSymbol];
-    if (ptr !== undefined) {
-      const pointer = uniffiTypeTxBuilderObjectFactory.pointer(this);
-      uniffiTypeTxBuilderObjectFactory.freePointer(pointer);
-      uniffiTypeTxBuilderObjectFactory.unbless(ptr);
-      delete (this as any)[destructorGuardSymbol];
     }
-  }
+    
+    manuallySelectedOnly(): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_manually_selected_only(
+                uniffiTypeTxBuilderObjectFactory.clonePointer(this),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+    nlocktime(lockHeight: number): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_nlocktime(
+                uniffiTypeTxBuilderObjectFactory.clonePointer(this),
+        FfiConverterUInt32.lower(lockHeight, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+    onlySpendChange(): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_only_spend_change(
+                uniffiTypeTxBuilderObjectFactory.clonePointer(this),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+    onlyWitnessUtxo(): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_only_witness_utxo(
+                uniffiTypeTxBuilderObjectFactory.clonePointer(this),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+    ordering(ordering: TxOrdering): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_ordering(
+                uniffiTypeTxBuilderObjectFactory.clonePointer(this),
+        FfiConverterTypeTxOrdering.lower(ordering, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+    policyPath(pathMapJson: string, keychain: KeychainKind): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_policy_path(
+                uniffiTypeTxBuilderObjectFactory.clonePointer(this),
+        FfiConverterString.lower(pathMapJson, nativeModule().rustbuffer_alloc),
+        FfiConverterTypeKeychainKind.lower(keychain, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+/**
+ * Apply the timelocks of a spending path (nLockTime / nSequence) without a
+ * policy path. Get one from `Wallet::policy_condition`, or build it
+ * directly. Takes precedence over `policy_path` when both are set.
+ */
+    setCondition(condition: Condition): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_set_condition(
+                uniffiTypeTxBuilderObjectFactory.clonePointer(this),
+        FfiConverterTypeCondition.lower(condition, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+    setExactSequence(nsequence: number): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_set_exact_sequence(
+                uniffiTypeTxBuilderObjectFactory.clonePointer(this),
+        FfiConverterUInt32.lower(nsequence, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+    setRecipients(recipients: Array<Recipient>): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_set_recipients(
+                uniffiTypeTxBuilderObjectFactory.clonePointer(this),
+        FfiConverterSequenceTypeRecipient.lower(recipients, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+    sighash(sighashType: number): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_sighash(
+                uniffiTypeTxBuilderObjectFactory.clonePointer(this),
+        FfiConverterUInt32.lower(sighashType, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+    txVersion(version: number): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_tx_version(
+                uniffiTypeTxBuilderObjectFactory.clonePointer(this),
+        FfiConverterInt32.lower(version, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
+    unspendable(outpoints: Array<OutPoint>): void {uniffiCaller.rustCall(
+            /*caller:*/ (callStatus) => { nativeModule().ubrn_uniffi_bdk_ffi_fn_method_txbuilder_unspendable(
+                uniffiTypeTxBuilderObjectFactory.clonePointer(this),
+        FfiConverterSequenceTypeOutPoint.lower(outpoints, nativeModule().rustbuffer_alloc),
+                callStatus);
+            },
+            /*liftString:*/ FfiConverterString.lift.bind(FfiConverterString),
+    );
+    }
+    
 
-  static instanceOf(obj_: any): obj_ is TxBuilder {
-    return uniffiTypeTxBuilderObjectFactory.isConcreteType(obj_);
-  }
+    uniffiDestroy(): void {
+        const ptr = (this as any)[destructorGuardSymbol];
+        if (ptr !== undefined) {
+            const pointer = uniffiTypeTxBuilderObjectFactory.pointer(this);
+            uniffiTypeTxBuilderObjectFactory.freePointer(pointer);
+            uniffiTypeTxBuilderObjectFactory.unbless(ptr);
+            delete (this as any)[destructorGuardSymbol];
+        }
+    }
+
+    static instanceOf(obj_: any): obj_ is TxBuilder {
+        return uniffiTypeTxBuilderObjectFactory.isConcreteType(obj_);
+    }
+
+    
 }
 
-const uniffiTypeTxBuilderObjectFactory: UniffiObjectFactory<TxBuilderLike> =
-  (() => {
+const uniffiTypeTxBuilderObjectFactory: UniffiObjectFactory<TxBuilderLike> = (() => {
+    
     return {
-      create(pointer: UniffiHandle): TxBuilderLike {
+    create(pointer: UniffiHandle): TxBuilderLike {
         const instance = Object.create(TxBuilder.prototype);
         instance[pointerLiteralSymbol] = pointer;
         instance[destructorGuardSymbol] = this.bless(pointer);
         instance[uniffiTypeNameSymbol] = "TxBuilder";
         return instance;
-      },
+    },
 
-      bless(p: UniffiHandle): UniffiGcObject {
+    
+    bless(p: UniffiHandle): UniffiGcObject {
         return uniffiCaller.rustCall(
-          /*caller:*/ (status) =>
-            nativeModule().ubrn_uniffi_internal_fn_method_txbuilder_ffi__bless_pointer(
-              p,
-              status
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (status) =>
+                nativeModule().ubrn_uniffi_internal_fn_method_txbuilder_ffi__bless_pointer(p, status),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      unbless(ptr_: UniffiGcObject) {
+    unbless(ptr_: UniffiGcObject) {
         ptr_.markDestroyed();
-      },
+    },
 
-      pointer(obj_: TxBuilderLike): UniffiHandle {
+    pointer(obj_: TxBuilderLike): UniffiHandle {
         if ((obj_ as any)[destructorGuardSymbol] === undefined) {
-          throw new UniffiInternalError.UnexpectedNullPointer();
+            throw new UniffiInternalError.UnexpectedNullPointer();
         }
         return (obj_ as any)[pointerLiteralSymbol];
-      },
+    },
 
-      clonePointer(obj_: TxBuilderLike): UniffiHandle {
+    clonePointer(obj_: TxBuilderLike): UniffiHandle {
         const pointer = this.pointer(obj_);
         return uniffiCaller.rustCall(
-          /*caller:*/ (callStatus) =>
-            nativeModule().ubrn_uniffi_bdk_ffi_fn_clone_txbuilder(
-              pointer,
-              callStatus
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (callStatus) => nativeModule().ubrn_uniffi_bdk_ffi_fn_clone_txbuilder(pointer, callStatus),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      freePointer(pointer: UniffiHandle): void {
+    freePointer(pointer: UniffiHandle): void {
         uniffiCaller.rustCall(
-          /*caller:*/ (callStatus) =>
-            nativeModule().ubrn_uniffi_bdk_ffi_fn_free_txbuilder(
-              pointer,
-              callStatus
-            ),
-          /*liftString:*/ FfiConverterString.lift
+            /*caller:*/ (callStatus) => nativeModule().ubrn_uniffi_bdk_ffi_fn_free_txbuilder(pointer, callStatus),
+            /*liftString:*/ FfiConverterString.lift
         );
-      },
+    },
 
-      isConcreteType(obj_: any): obj_ is TxBuilderLike {
-        return (
-          obj_[destructorGuardSymbol] &&
-          obj_[uniffiTypeNameSymbol] === "TxBuilder"
-        );
-      },
-    };
-  })();
-const FfiConverterTypeTxBuilder = new FfiConverterObject(
-  uniffiTypeTxBuilderObjectFactory
-);
+    isConcreteType(obj_: any): obj_ is TxBuilderLike {
+        return obj_[destructorGuardSymbol] && obj_[uniffiTypeNameSymbol] === "TxBuilder";
+    },
+}})();
+const FfiConverterTypeTxBuilder = new FfiConverterObject(uniffiTypeTxBuilderObjectFactory);
 
 // FfiConverter for number | undefined
 const FfiConverterOptionalUInt32 = new FfiConverterOptional(FfiConverterUInt32);
@@ -11442,118 +9879,77 @@ const FfiConverterOptionalUInt32 = new FfiConverterOptional(FfiConverterUInt32);
 const FfiConverterOptionalUInt64 = new FfiConverterOptional(FfiConverterUInt64);
 
 // FfiConverter for number | undefined
-const FfiConverterOptionalFloat64 = new FfiConverterOptional(
-  FfiConverterFloat64
-);
+const FfiConverterOptionalFloat64 = new FfiConverterOptional(FfiConverterFloat64);
 
 // FfiConverter for TxOut | undefined
-const FfiConverterOptionalTypeTxOut = new FfiConverterOptional(
-  FfiConverterTypeTxOut
-);
+const FfiConverterOptionalTypeTxOut = new FfiConverterOptional(FfiConverterTypeTxOut);
 
 // FfiConverter for Array<FinalizeInputResult>
-const FfiConverterSequenceTypeFinalizeInputResult = new FfiConverterArray(
-  FfiConverterTypeFinalizeInputResult
-);
+const FfiConverterSequenceTypeFinalizeInputResult = new FfiConverterArray(FfiConverterTypeFinalizeInputResult);
 
 // FfiConverter for ConfirmationBlockTime | undefined
-const FfiConverterOptionalTypeConfirmationBlockTime = new FfiConverterOptional(
-  FfiConverterTypeConfirmationBlockTime
-);
+const FfiConverterOptionalTypeConfirmationBlockTime = new FfiConverterOptional(FfiConverterTypeConfirmationBlockTime);
 
 // FfiConverter for Array<string>
 const FfiConverterSequenceString = new FfiConverterArray(FfiConverterString);
 
 // FfiConverter for Array<ScriptPosition>
-const FfiConverterSequenceTypeScriptPosition = new FfiConverterArray(
-  FfiConverterTypeScriptPosition
-);
+const FfiConverterSequenceTypeScriptPosition = new FfiConverterArray(FfiConverterTypeScriptPosition);
 
 // FfiConverter for Array<OutPoint>
-const FfiConverterSequenceTypeOutPoint = new FfiConverterArray(
-  FfiConverterTypeOutPoint
-);
+const FfiConverterSequenceTypeOutPoint = new FfiConverterArray(FfiConverterTypeOutPoint);
 
 // FfiConverter for Array<TxInput>
-const FfiConverterSequenceTypeTxInput = new FfiConverterArray(
-  FfiConverterTypeTxInput
-);
+const FfiConverterSequenceTypeTxInput = new FfiConverterArray(FfiConverterTypeTxInput);
 
 // FfiConverter for string | undefined
 const FfiConverterOptionalString = new FfiConverterOptional(FfiConverterString);
 
 // FfiConverter for Array<TxOutput>
-const FfiConverterSequenceTypeTxOutput = new FfiConverterArray(
-  FfiConverterTypeTxOutput
-);
+const FfiConverterSequenceTypeTxOutput = new FfiConverterArray(FfiConverterTypeTxOutput);
 
 // FfiConverter for Array<Recipient>
-const FfiConverterSequenceTypeRecipient = new FfiConverterArray(
-  FfiConverterTypeRecipient
-);
+const FfiConverterSequenceTypeRecipient = new FfiConverterArray(FfiConverterTypeRecipient);
 
 // FfiConverter for Array<BlockId>
-const FfiConverterSequenceTypeBlockId = new FfiConverterArray(
-  FfiConverterTypeBlockId
-);
+const FfiConverterSequenceTypeBlockId = new FfiConverterArray(FfiConverterTypeBlockId);
 
 // FfiConverter for DerivationInfo | undefined
-const FfiConverterOptionalTypeDerivationInfo = new FfiConverterOptional(
-  FfiConverterTypeDerivationInfo
-);
+const FfiConverterOptionalTypeDerivationInfo = new FfiConverterOptional(FfiConverterTypeDerivationInfo);
 
 // FfiConverter for FullScanProgressInspector | undefined
-const FfiConverterOptionalTypeFullScanProgressInspector =
-  new FfiConverterOptional(FfiConverterTypeFullScanProgressInspector);
+const FfiConverterOptionalTypeFullScanProgressInspector = new FfiConverterOptional(FfiConverterTypeFullScanProgressInspector);
 
 // FfiConverter for LocalOutput | undefined
-const FfiConverterOptionalTypeLocalOutput = new FfiConverterOptional(
-  FfiConverterTypeLocalOutput
-);
+const FfiConverterOptionalTypeLocalOutput = new FfiConverterOptional(FfiConverterTypeLocalOutput);
 
 // FfiConverter for Array<KeychainInfo>
-const FfiConverterSequenceTypeKeychainInfo = new FfiConverterArray(
-  FfiConverterTypeKeychainInfo
-);
+const FfiConverterSequenceTypeKeychainInfo = new FfiConverterArray(FfiConverterTypeKeychainInfo);
 
 // FfiConverter for BlockId | undefined
-const FfiConverterOptionalTypeBlockId = new FfiConverterOptional(
-  FfiConverterTypeBlockId
-);
+const FfiConverterOptionalTypeBlockId = new FfiConverterOptional(FfiConverterTypeBlockId);
 
 // FfiConverter for Array<LocalOutput>
-const FfiConverterSequenceTypeLocalOutput = new FfiConverterArray(
-  FfiConverterTypeLocalOutput
-);
+const FfiConverterSequenceTypeLocalOutput = new FfiConverterArray(FfiConverterTypeLocalOutput);
 
 // FfiConverter for Array<AddressInfo>
-const FfiConverterSequenceTypeAddressInfo = new FfiConverterArray(
-  FfiConverterTypeAddressInfo
-);
+const FfiConverterSequenceTypeAddressInfo = new FfiConverterArray(FfiConverterTypeAddressInfo);
 
 // FfiConverter for Array<RevealedScript>
-const FfiConverterSequenceTypeRevealedScript = new FfiConverterArray(
-  FfiConverterTypeRevealedScript
-);
+const FfiConverterSequenceTypeRevealedScript = new FfiConverterArray(FfiConverterTypeRevealedScript);
 
 // FfiConverter for SyncProgressInspector | undefined
-const FfiConverterOptionalTypeSyncProgressInspector = new FfiConverterOptional(
-  FfiConverterTypeSyncProgressInspector
-);
+const FfiConverterOptionalTypeSyncProgressInspector = new FfiConverterOptional(FfiConverterTypeSyncProgressInspector);
 
 // FfiConverter for RpcSyncProgressInspector | undefined
-const FfiConverterOptionalTypeRpcSyncProgressInspector =
-  new FfiConverterOptional(FfiConverterTypeRpcSyncProgressInspector);
+const FfiConverterOptionalTypeRpcSyncProgressInspector = new FfiConverterOptional(FfiConverterTypeRpcSyncProgressInspector);
 
 // FfiConverter for Array<TxDetails>
-const FfiConverterSequenceTypeTxDetails = new FfiConverterArray(
-  FfiConverterTypeTxDetails
-);
+const FfiConverterSequenceTypeTxDetails = new FfiConverterArray(FfiConverterTypeTxDetails);
 
 // FfiConverter for TxDetails | undefined
-const FfiConverterOptionalTypeTxDetails = new FfiConverterOptional(
-  FfiConverterTypeTxDetails
-);
+const FfiConverterOptionalTypeTxDetails = new FfiConverterOptional(FfiConverterTypeTxDetails);
+
 
 /**
  * This should be called before anything else.
@@ -11566,1307 +9962,505 @@ const FfiConverterOptionalTypeTxDetails = new FfiConverterOptional(
  * It also initializes the machinery to enable Rust to talk back to Javascript.
  */
 function uniffiEnsureInitialized() {
-  // Get the bindings contract version from our ComponentInterface
-  const bindingsContractVersion = 30;
-  // Get the scaffolding contract version by calling the into the dylib
-  const scaffoldingContractVersion =
-    nativeModule().ubrn_ffi_bdk_ffi_uniffi_contract_version();
-  if (bindingsContractVersion !== scaffoldingContractVersion) {
-    throw new UniffiInternalError.ContractVersionMismatch(
-      scaffoldingContractVersion,
-      bindingsContractVersion
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_func_address_from_script() !==
-    39396
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_func_address_from_script"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_func_create_descriptor() !==
-    15263
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_func_create_descriptor"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_func_create_descriptor_from_string() !==
-    1662
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_func_create_descriptor_from_string"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_func_create_public_descriptor() !==
-    9931
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_func_create_public_descriptor"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_func_create_single_key_descriptor() !==
-    61717
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_func_create_single_key_descriptor"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_func_create_wallet() !== 45258
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_func_create_wallet"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_func_create_wallet_from_multipath() !==
-    55216
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_func_create_wallet_from_multipath"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_func_export_wallet() !== 61696
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_func_export_wallet"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_func_is_valid_address() !==
-    31052
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_func_is_valid_address"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_func_merge_conditions() !==
-    62470
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_func_merge_conditions"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_func_validate_descriptor() !==
-    36838
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_func_validate_descriptor"
-    );
-  }
-  if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_func_version() !== 1034) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_func_version"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_func_wallet_name_from_descriptor() !==
-    49703
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_func_wallet_name_from_descriptor"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_electrumclient_new() !==
-    62930
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_constructor_electrumclient_new"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_electrumclient_with_options() !==
-    54404
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_constructor_electrumclient_with_options"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_esploraclient_new() !==
-    22120
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_constructor_esploraclient_new"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_esploraclient_with_options() !==
-    61482
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_constructor_esploraclient_with_options"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_finalizer_finalize() !==
-    29350
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_finalizer_finalize"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_fullscanprogressinspector_inspect() !==
-    49334
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_fullscanprogressinspector_inspect"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_kyotoclient_new() !==
-    29312
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_constructor_kyotoclient_new"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_kyotoclient_is_running() !==
-    33975
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_kyotoclient_is_running"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_kyotoclient_shutdown() !==
-    18283
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_kyotoclient_shutdown"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_kyotonodeeventhandler_on_info() !==
-    29289
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_kyotonodeeventhandler_on_info"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_kyotonodeeventhandler_on_warning() !==
-    46310
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_kyotonodeeventhandler_on_warning"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_mnemonic_from_entropy() !==
-    19558
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_constructor_mnemonic_from_entropy"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_mnemonic_from_entropy_in() !==
-    18300
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_constructor_mnemonic_from_entropy_in"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_mnemonic_from_string() !==
-    42146
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_constructor_mnemonic_from_string"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_mnemonic_from_string_in() !==
-    26390
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_constructor_mnemonic_from_string_in"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_mnemonic_new() !==
-    65002
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_constructor_mnemonic_new"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_mnemonic_language() !==
-    16692
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_mnemonic_language"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_mnemonic_to_seed_hex() !==
-    51397
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_mnemonic_to_seed_hex"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_mnemonic_to_string() !==
-    40512
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_mnemonic_to_string"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_mnemonic_word_count() !==
-    488
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_mnemonic_word_count"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_mnemonic_words() !==
-    51339
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_mnemonic_words"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_psbt_new() !== 45667
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_constructor_psbt_new"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbt_extract_tx_hex() !==
-    64035
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_psbt_extract_tx_hex"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbt_fee_amount() !==
-    47400
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_psbt_fee_amount"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbt_fee_rate() !== 53916
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_psbt_fee_rate"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbt_get_utxo_for() !==
-    51581
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_psbt_get_utxo_for"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbt_to_base64() !==
-    26797
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_psbt_to_base64"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbt_txid() !== 52614
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_psbt_txid"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_psbtparams_new() !==
-    27385
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_constructor_psbtparams_new"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_add_assets() !==
-    15815
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_psbtparams_add_assets"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_add_data() !==
-    45097
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_psbtparams_add_data"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_add_global_xpubs() !==
-    54830
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_psbtparams_add_global_xpubs"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_add_recipient() !==
-    31446
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_psbtparams_add_recipient"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_add_recipients() !==
-    52282
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_psbtparams_add_recipients"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_add_unspendable() !==
-    12895
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_psbtparams_add_unspendable"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_add_utxo() !==
-    27838
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_psbtparams_add_utxo"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_add_utxos() !==
-    24203
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_psbtparams_add_utxos"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_anti_fee_sniping_height() !==
-    52855
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_psbtparams_anti_fee_sniping_height"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_assume_canonical() !==
-    57013
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_psbtparams_assume_canonical"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_change_address() !==
-    15677
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_psbtparams_change_address"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_change_policy() !==
-    25247
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_psbtparams_change_policy"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_coin_selection() !==
-    7165
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_psbtparams_coin_selection"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_exclude_below_confirmations() !==
-    6790
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_psbtparams_exclude_below_confirmations"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_exclude_unconfirmed() !==
-    6614
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_psbtparams_exclude_unconfirmed"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_fallback_sequence() !==
-    29952
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_psbtparams_fallback_sequence"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_fee_rate() !==
-    8503
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_psbtparams_fee_rate"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_locktime() !==
-    16256
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_psbtparams_locktime"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_manually_selected_only() !==
-    23045
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_psbtparams_manually_selected_only"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_maturity_height() !==
-    11898
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_psbtparams_maturity_height"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_only_witness_utxo() !==
-    43778
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_psbtparams_only_witness_utxo"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_ordering() !==
-    51369
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_psbtparams_ordering"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_remove_utxo() !==
-    55652
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_psbtparams_remove_utxo"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_sequence_override() !==
-    58857
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_psbtparams_sequence_override"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_unspendable() !==
-    53893
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_psbtparams_unspendable"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_version() !==
-    31431
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_psbtparams_version"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_rpcclient_new() !==
-    40131
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_constructor_rpcclient_new"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_rpcclient_get_block_height() !==
-    10505
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_rpcclient_get_block_height"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_rpcsyncprogressinspector_inspect() !==
-    55656
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_rpcsyncprogressinspector_inspect"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_syncprogressinspector_inspect() !==
-    21297
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_syncprogressinspector_inspect"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_txbuilder_new() !==
-    63178
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_constructor_txbuilder_new"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_add_data() !==
-    6110
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_txbuilder_add_data"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_add_global_xpubs() !==
-    1787
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_txbuilder_add_global_xpubs"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_add_recipient() !==
-    12594
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_txbuilder_add_recipient"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_add_unspendable() !==
-    52996
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_txbuilder_add_unspendable"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_add_utxo() !==
-    42826
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_txbuilder_add_utxo"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_add_utxos() !==
-    32062
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_txbuilder_add_utxos"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_allow_dust() !==
-    14341
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_txbuilder_allow_dust"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_change_policy() !==
-    65098
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_txbuilder_change_policy"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_current_height() !==
-    4465
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_txbuilder_current_height"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_do_not_spend_change() !==
-    22162
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_txbuilder_do_not_spend_change"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_drain_to() !==
-    46015
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_txbuilder_drain_to"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_drain_wallet() !==
-    16971
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_txbuilder_drain_wallet"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_enable_rbf() !==
-    15080
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_txbuilder_enable_rbf"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_enable_rbf_with_sequence() !==
-    1958
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_txbuilder_enable_rbf_with_sequence"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_exclude_below_confirmations() !==
-    33257
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_txbuilder_exclude_below_confirmations"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_exclude_unconfirmed() !==
-    55927
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_txbuilder_exclude_unconfirmed"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_fee_absolute() !==
-    35900
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_txbuilder_fee_absolute"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_fee_rate() !==
-    30180
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_txbuilder_fee_rate"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_finish() !==
-    19754
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_txbuilder_finish"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_manually_selected_only() !==
-    10522
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_txbuilder_manually_selected_only"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_nlocktime() !==
-    34758
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_txbuilder_nlocktime"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_only_spend_change() !==
-    53841
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_txbuilder_only_spend_change"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_only_witness_utxo() !==
-    21662
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_txbuilder_only_witness_utxo"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_ordering() !==
-    2839
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_txbuilder_ordering"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_policy_path() !==
-    20272
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_txbuilder_policy_path"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_set_condition() !==
-    60786
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_txbuilder_set_condition"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_set_exact_sequence() !==
-    41481
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_txbuilder_set_exact_sequence"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_set_recipients() !==
-    64498
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_txbuilder_set_recipients"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_sighash() !==
-    43131
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_txbuilder_sighash"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_tx_version() !==
-    17694
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_txbuilder_tx_version"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_unspendable() !==
-    14958
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_txbuilder_unspendable"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_wallet_new() !==
-    53332
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_constructor_wallet_new"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_wallet_new_from_multipath() !==
-    35912
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_constructor_wallet_new_from_multipath"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_broadcast_with_electrum() !==
-    32446
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_broadcast_with_electrum"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_broadcast_with_esplora() !==
-    50185
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_broadcast_with_esplora"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_broadcast_with_kyoto() !==
-    18184
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_broadcast_with_kyoto"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_broadcast_with_rpc() !==
-    30693
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_broadcast_with_rpc"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_build_fee_bump() !==
-    25451
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_build_fee_bump"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_calculate_fee() !==
-    23202
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_calculate_fee"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_calculate_fee_rate() !==
-    16774
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_calculate_fee_rate"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_checkpoints() !==
-    8565
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_checkpoints"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_create_psbt() !==
-    2361
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_create_psbt"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_derivation_index() !==
-    62031
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_derivation_index"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_derivation_of_spk() !==
-    54659
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_derivation_of_spk"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_descriptor_checksum() !==
-    26508
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_descriptor_checksum"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_drain() !== 7368
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_drain"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_drain_with_electrum() !==
-    47265
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_drain_with_electrum"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_finalize_psbt() !==
-    36684
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_finalize_psbt"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_full_scan_with_electrum() !==
-    3559
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_full_scan_with_electrum"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_full_scan_with_esplora() !==
-    20702
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_full_scan_with_esplora"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_get_balance() !==
-    15256
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_get_balance"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_get_tx() !== 31223
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_get_tx"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_get_utxo() !==
-    32023
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_get_utxo"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_insert_txout() !==
-    21094
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_insert_txout"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_is_mine() !==
-    43647
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_is_mine"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_keychains() !==
-    61350
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_keychains"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_latest_checkpoint() !==
-    55429
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_latest_checkpoint"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_list_output() !==
-    56339
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_list_output"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_list_unspent() !==
-    34815
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_list_unspent"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_list_unused_addresses() !==
-    62327
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_list_unused_addresses"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_mark_used() !==
-    12674
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_mark_used"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_network() !==
-    22441
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_network"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_next_derivation_index() !==
-    29788
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_next_derivation_index"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_next_unused_address() !==
-    51509
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_next_unused_address"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_peek_address() !==
-    26911
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_peek_address"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_persist() !==
-    32604
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_persist"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_policies() !==
-    38976
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_policies"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_policy_condition() !==
-    32516
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_policy_condition"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_public_descriptor() !==
-    57701
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_public_descriptor"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_replace_by_fee() !==
-    58249
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_replace_by_fee"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_reveal_addresses_to() !==
-    972
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_reveal_addresses_to"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_reveal_next_address() !==
-    38695
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_reveal_next_address"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_revealed_scripts() !==
-    5205
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_revealed_scripts"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_send() !== 30966
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_send"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_send_with_electrum() !==
-    64062
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_send_with_electrum"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_sent_and_received() !==
-    49517
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_sent_and_received"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_sign() !== 16037
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_sign"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_sign_with_descriptors() !==
-    34121
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_sign_with_descriptors"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_spending_policy() !==
-    55920
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_spending_policy"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_sync_scripts_with_electrum() !==
-    44817
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_sync_scripts_with_electrum"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_sync_scripts_with_esplora() !==
-    52509
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_sync_scripts_with_esplora"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_sync_with_electrum() !==
-    47051
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_sync_with_electrum"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_sync_with_esplora() !==
-    46997
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_sync_with_esplora"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_sync_with_kyoto() !==
-    12234
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_sync_with_kyoto"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_sync_with_rpc() !==
-    38475
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_sync_with_rpc"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_transactions() !==
-    4241
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_transactions"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_try_finalize_psbt() !==
-    39879
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_try_finalize_psbt"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_tx_details() !==
-    39307
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_tx_details"
-    );
-  }
-  if (
-    nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_unmark_used() !==
-    63499
-  ) {
-    throw new UniffiInternalError.ApiChecksumMismatch(
-      "uniffi_bdk_ffi_checksum_method_wallet_unmark_used"
-    );
-  }
+    // Get the bindings contract version from our ComponentInterface
+    const bindingsContractVersion = 30;
+    // Get the scaffolding contract version by calling the into the dylib
+    const scaffoldingContractVersion = nativeModule().ubrn_ffi_bdk_ffi_uniffi_contract_version();
+    if (bindingsContractVersion !== scaffoldingContractVersion) {
+        throw new UniffiInternalError.ContractVersionMismatch(scaffoldingContractVersion, bindingsContractVersion);
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_func_address_from_script() !== 39396) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_func_address_from_script");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_func_create_descriptor() !== 15263) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_func_create_descriptor");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_func_create_descriptor_from_string() !== 1662) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_func_create_descriptor_from_string");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_func_create_public_descriptor() !== 9931) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_func_create_public_descriptor");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_func_create_single_key_descriptor() !== 61717) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_func_create_single_key_descriptor");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_func_create_wallet() !== 45258) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_func_create_wallet");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_func_create_wallet_from_multipath() !== 55216) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_func_create_wallet_from_multipath");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_func_export_wallet() !== 61696) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_func_export_wallet");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_func_is_valid_address() !== 31052) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_func_is_valid_address");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_func_merge_conditions() !== 62470) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_func_merge_conditions");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_func_validate_descriptor() !== 36838) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_func_validate_descriptor");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_func_version() !== 1034) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_func_version");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_func_wallet_name_from_descriptor() !== 49703) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_func_wallet_name_from_descriptor");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_electrumclient_new() !== 62930) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_constructor_electrumclient_new");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_electrumclient_with_options() !== 54404) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_constructor_electrumclient_with_options");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_esploraclient_new() !== 22120) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_constructor_esploraclient_new");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_esploraclient_with_options() !== 61482) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_constructor_esploraclient_with_options");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_finalizer_finalize() !== 29350) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_finalizer_finalize");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_fullscanprogressinspector_inspect() !== 49334) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_fullscanprogressinspector_inspect");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_kyotoclient_new() !== 29312) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_constructor_kyotoclient_new");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_kyotoclient_is_running() !== 33975) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_kyotoclient_is_running");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_kyotoclient_shutdown() !== 18283) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_kyotoclient_shutdown");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_kyotonodeeventhandler_on_info() !== 29289) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_kyotonodeeventhandler_on_info");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_kyotonodeeventhandler_on_warning() !== 46310) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_kyotonodeeventhandler_on_warning");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_mnemonic_from_entropy() !== 19558) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_constructor_mnemonic_from_entropy");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_mnemonic_from_entropy_in() !== 18300) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_constructor_mnemonic_from_entropy_in");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_mnemonic_from_string() !== 42146) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_constructor_mnemonic_from_string");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_mnemonic_from_string_in() !== 26390) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_constructor_mnemonic_from_string_in");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_mnemonic_new() !== 65002) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_constructor_mnemonic_new");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_mnemonic_language() !== 16692) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_mnemonic_language");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_mnemonic_to_seed_hex() !== 51397) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_mnemonic_to_seed_hex");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_mnemonic_to_string() !== 40512) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_mnemonic_to_string");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_mnemonic_word_count() !== 488) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_mnemonic_word_count");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_mnemonic_words() !== 51339) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_mnemonic_words");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_psbt_new() !== 45667) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_constructor_psbt_new");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbt_extract_tx_hex() !== 64035) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_psbt_extract_tx_hex");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbt_fee_amount() !== 47400) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_psbt_fee_amount");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbt_fee_rate() !== 53916) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_psbt_fee_rate");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbt_get_utxo_for() !== 51581) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_psbt_get_utxo_for");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbt_to_base64() !== 26797) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_psbt_to_base64");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbt_txid() !== 52614) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_psbt_txid");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_psbtparams_new() !== 27385) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_constructor_psbtparams_new");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_add_assets() !== 15815) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_psbtparams_add_assets");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_add_data() !== 45097) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_psbtparams_add_data");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_add_global_xpubs() !== 54830) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_psbtparams_add_global_xpubs");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_add_recipient() !== 31446) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_psbtparams_add_recipient");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_add_recipients() !== 52282) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_psbtparams_add_recipients");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_add_unspendable() !== 12895) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_psbtparams_add_unspendable");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_add_utxo() !== 27838) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_psbtparams_add_utxo");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_add_utxos() !== 24203) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_psbtparams_add_utxos");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_anti_fee_sniping_height() !== 52855) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_psbtparams_anti_fee_sniping_height");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_assume_canonical() !== 57013) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_psbtparams_assume_canonical");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_change_address() !== 15677) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_psbtparams_change_address");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_change_policy() !== 25247) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_psbtparams_change_policy");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_coin_selection() !== 7165) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_psbtparams_coin_selection");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_exclude_below_confirmations() !== 6790) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_psbtparams_exclude_below_confirmations");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_exclude_unconfirmed() !== 6614) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_psbtparams_exclude_unconfirmed");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_fallback_sequence() !== 29952) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_psbtparams_fallback_sequence");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_fee_rate() !== 8503) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_psbtparams_fee_rate");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_locktime() !== 16256) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_psbtparams_locktime");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_manually_selected_only() !== 23045) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_psbtparams_manually_selected_only");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_maturity_height() !== 11898) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_psbtparams_maturity_height");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_only_witness_utxo() !== 43778) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_psbtparams_only_witness_utxo");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_ordering() !== 51369) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_psbtparams_ordering");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_remove_utxo() !== 55652) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_psbtparams_remove_utxo");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_sequence_override() !== 58857) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_psbtparams_sequence_override");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_unspendable() !== 53893) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_psbtparams_unspendable");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_psbtparams_version() !== 31431) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_psbtparams_version");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_rpcclient_new() !== 40131) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_constructor_rpcclient_new");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_rpcclient_get_block_height() !== 10505) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_rpcclient_get_block_height");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_rpcsyncprogressinspector_inspect() !== 55656) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_rpcsyncprogressinspector_inspect");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_syncprogressinspector_inspect() !== 21297) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_syncprogressinspector_inspect");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_txbuilder_new() !== 63178) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_constructor_txbuilder_new");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_add_data() !== 6110) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_txbuilder_add_data");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_add_global_xpubs() !== 1787) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_txbuilder_add_global_xpubs");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_add_recipient() !== 12594) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_txbuilder_add_recipient");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_add_unspendable() !== 52996) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_txbuilder_add_unspendable");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_add_utxo() !== 42826) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_txbuilder_add_utxo");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_add_utxos() !== 32062) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_txbuilder_add_utxos");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_allow_dust() !== 14341) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_txbuilder_allow_dust");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_change_policy() !== 65098) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_txbuilder_change_policy");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_current_height() !== 4465) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_txbuilder_current_height");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_do_not_spend_change() !== 22162) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_txbuilder_do_not_spend_change");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_drain_to() !== 46015) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_txbuilder_drain_to");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_drain_wallet() !== 16971) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_txbuilder_drain_wallet");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_enable_rbf() !== 15080) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_txbuilder_enable_rbf");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_enable_rbf_with_sequence() !== 1958) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_txbuilder_enable_rbf_with_sequence");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_exclude_below_confirmations() !== 33257) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_txbuilder_exclude_below_confirmations");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_exclude_unconfirmed() !== 55927) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_txbuilder_exclude_unconfirmed");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_fee_absolute() !== 35900) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_txbuilder_fee_absolute");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_fee_rate() !== 30180) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_txbuilder_fee_rate");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_finish() !== 19754) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_txbuilder_finish");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_manually_selected_only() !== 10522) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_txbuilder_manually_selected_only");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_nlocktime() !== 34758) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_txbuilder_nlocktime");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_only_spend_change() !== 53841) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_txbuilder_only_spend_change");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_only_witness_utxo() !== 21662) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_txbuilder_only_witness_utxo");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_ordering() !== 2839) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_txbuilder_ordering");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_policy_path() !== 20272) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_txbuilder_policy_path");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_set_condition() !== 60786) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_txbuilder_set_condition");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_set_exact_sequence() !== 41481) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_txbuilder_set_exact_sequence");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_set_recipients() !== 64498) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_txbuilder_set_recipients");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_sighash() !== 43131) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_txbuilder_sighash");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_tx_version() !== 17694) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_txbuilder_tx_version");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_txbuilder_unspendable() !== 14958) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_txbuilder_unspendable");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_wallet_new() !== 53332) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_constructor_wallet_new");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_constructor_wallet_new_from_multipath() !== 35912) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_constructor_wallet_new_from_multipath");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_broadcast_with_electrum() !== 32446) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_broadcast_with_electrum");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_broadcast_with_esplora() !== 50185) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_broadcast_with_esplora");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_broadcast_with_kyoto() !== 18184) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_broadcast_with_kyoto");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_broadcast_with_rpc() !== 30693) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_broadcast_with_rpc");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_build_fee_bump() !== 25451) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_build_fee_bump");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_calculate_fee() !== 23202) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_calculate_fee");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_calculate_fee_rate() !== 16774) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_calculate_fee_rate");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_checkpoints() !== 8565) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_checkpoints");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_create_psbt() !== 2361) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_create_psbt");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_derivation_index() !== 62031) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_derivation_index");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_derivation_of_spk() !== 54659) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_derivation_of_spk");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_descriptor_checksum() !== 26508) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_descriptor_checksum");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_drain() !== 7368) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_drain");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_drain_with_electrum() !== 47265) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_drain_with_electrum");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_finalize_psbt() !== 36684) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_finalize_psbt");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_full_scan_with_electrum() !== 3559) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_full_scan_with_electrum");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_full_scan_with_esplora() !== 20702) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_full_scan_with_esplora");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_get_balance() !== 15256) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_get_balance");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_get_tx() !== 31223) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_get_tx");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_get_utxo() !== 32023) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_get_utxo");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_insert_txout() !== 21094) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_insert_txout");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_is_mine() !== 43647) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_is_mine");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_keychains() !== 61350) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_keychains");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_latest_checkpoint() !== 55429) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_latest_checkpoint");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_list_output() !== 56339) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_list_output");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_list_unspent() !== 34815) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_list_unspent");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_list_unused_addresses() !== 62327) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_list_unused_addresses");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_mark_used() !== 12674) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_mark_used");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_network() !== 22441) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_network");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_next_derivation_index() !== 29788) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_next_derivation_index");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_next_unused_address() !== 51509) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_next_unused_address");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_peek_address() !== 26911) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_peek_address");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_persist() !== 32604) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_persist");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_policies() !== 38976) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_policies");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_policy_condition() !== 32516) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_policy_condition");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_public_descriptor() !== 57701) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_public_descriptor");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_replace_by_fee() !== 58249) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_replace_by_fee");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_reveal_addresses_to() !== 972) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_reveal_addresses_to");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_reveal_next_address() !== 38695) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_reveal_next_address");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_revealed_scripts() !== 5205) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_revealed_scripts");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_send() !== 30966) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_send");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_send_with_electrum() !== 64062) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_send_with_electrum");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_sent_and_received() !== 49517) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_sent_and_received");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_sign() !== 16037) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_sign");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_sign_with_descriptors() !== 34121) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_sign_with_descriptors");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_spending_policy() !== 55920) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_spending_policy");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_sync_scripts_with_electrum() !== 44817) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_sync_scripts_with_electrum");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_sync_scripts_with_esplora() !== 52509) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_sync_scripts_with_esplora");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_sync_with_electrum() !== 47051) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_sync_with_electrum");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_sync_with_esplora() !== 46997) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_sync_with_esplora");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_sync_with_kyoto() !== 12234) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_sync_with_kyoto");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_sync_with_rpc() !== 38475) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_sync_with_rpc");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_transactions() !== 4241) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_transactions");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_try_finalize_psbt() !== 39879) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_try_finalize_psbt");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_tx_details() !== 39307) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_tx_details");
+    }
+    if (nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_unmark_used() !== 63499) {
+        throw new UniffiInternalError.ApiChecksumMismatch("uniffi_bdk_ffi_checksum_method_wallet_unmark_used");
+    }
 
-  uniffiCallbackInterfaceFullScanProgressInspector.register();
-  uniffiCallbackInterfaceKyotoNodeEventHandler.register();
-  uniffiCallbackInterfaceRpcSyncProgressInspector.register();
-  uniffiCallbackInterfaceSyncProgressInspector.register();
-}
+    uniffiCallbackInterfaceFullScanProgressInspector.register();
+    uniffiCallbackInterfaceKyotoNodeEventHandler.register();
+    uniffiCallbackInterfaceRpcSyncProgressInspector.register();
+    uniffiCallbackInterfaceSyncProgressInspector.register();
+    }
 
 export default Object.freeze({
   initialize: uniffiEnsureInitialized,
@@ -12922,5 +10516,5 @@ export default Object.freeze({
     FfiConverterTypeTxOutput,
     FfiConverterTypeWallet,
     FfiConverterTypeWordCount,
-  },
+  }
 });
