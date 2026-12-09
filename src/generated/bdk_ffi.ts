@@ -4361,8 +4361,10 @@ export type ElectrumClientOptions = {
   batchSize: bigint;
   /**
    * Seconds to connect, or to wait on a single read or write, before the
-   * call fails (at least 1). `None` waits forever, so a stalled server
-   * blocks the client, and every later call that uses it, indefinitely.
+   * call fails (at least 1). A failed call is retried once on a new
+   * connection, so a stalled call fails after about twice this. `None`
+   * waits forever, so a stalled server blocks the client, and every later
+   * call that uses it, indefinitely.
    */
   timeoutSecs?: bigint;
 };
@@ -8735,7 +8737,9 @@ export interface WalletLike {
    * Only the chosen scripts are checked for transactions that left the
    * mempool: a txid given on its own is updated if the server knows it,
    * and left as is if not. To notice a dropped or replaced unconfirmed
-   * transaction, include a script it pays to or spends from.
+   * transaction, include a script it pays to or spends from. After a
+   * reorg, confirmed transactions of other scripts may show as unconfirmed
+   * or go missing until a full sync.
    */
   syncScriptsWithElectrum(
     client: ElectrumClientLike,
@@ -8751,7 +8755,9 @@ export interface WalletLike {
    * Only the chosen scripts are checked for transactions that left the
    * mempool: a txid given on its own is updated if the server knows it,
    * and left as is if not. To notice a dropped or replaced unconfirmed
-   * transaction, include a script it pays to or spends from.
+   * transaction, include a script it pays to or spends from. After a
+   * reorg, confirmed transactions of other scripts may show as unconfirmed
+   * or go missing until a full sync.
    */
   syncScriptsWithEsplora(
     client: EsploraClientLike,
@@ -10319,7 +10325,9 @@ export class Wallet extends UniffiAbstractObject implements WalletLike {
    * Only the chosen scripts are checked for transactions that left the
    * mempool: a txid given on its own is updated if the server knows it,
    * and left as is if not. To notice a dropped or replaced unconfirmed
-   * transaction, include a script it pays to or spends from.
+   * transaction, include a script it pays to or spends from. After a
+   * reorg, confirmed transactions of other scripts may show as unconfirmed
+   * or go missing until a full sync.
    */
   async syncScriptsWithElectrum(
     client: ElectrumClientLike,
@@ -10376,7 +10384,9 @@ export class Wallet extends UniffiAbstractObject implements WalletLike {
    * Only the chosen scripts are checked for transactions that left the
    * mempool: a txid given on its own is updated if the server knows it,
    * and left as is if not. To notice a dropped or replaced unconfirmed
-   * transaction, include a script it pays to or spends from.
+   * transaction, include a script it pays to or spends from. After a
+   * reorg, confirmed transactions of other scripts may show as unconfirmed
+   * or go missing until a full sync.
    */
   async syncScriptsWithEsplora(
     client: EsploraClientLike,
@@ -12773,7 +12783,7 @@ function uniffiEnsureInitialized() {
   }
   if (
     nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_sync_scripts_with_electrum() !==
-    23869
+    44817
   ) {
     throw new UniffiInternalError.ApiChecksumMismatch(
       "uniffi_bdk_ffi_checksum_method_wallet_sync_scripts_with_electrum"
@@ -12781,7 +12791,7 @@ function uniffiEnsureInitialized() {
   }
   if (
     nativeModule().ubrn_uniffi_bdk_ffi_checksum_method_wallet_sync_scripts_with_esplora() !==
-    64521
+    52509
   ) {
     throw new UniffiInternalError.ApiChecksumMismatch(
       "uniffi_bdk_ffi_checksum_method_wallet_sync_scripts_with_esplora"

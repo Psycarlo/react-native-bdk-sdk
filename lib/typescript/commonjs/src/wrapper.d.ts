@@ -101,15 +101,17 @@ export type TxDetailsN = {
 export type ElectrumInput = string | BdkElectrumClient;
 export type BdkElectrumClientOptions = {
     /**
-     * Scripts sent per batch request in syncs and full scans (default 1).
-     * Larger batches cut round trips, which matters most over Tor. Servers may
+     * Scripts sent per batch request in syncs and full scans: a whole number,
+     * at least 1 (default 1). Larger batches cut round trips, which matters most over Tor. Servers may
      * cap or throttle large batches.
      */
     batchSize?: number;
     /**
      * Seconds to connect, or to wait on a single read or write, before the
-     * call fails (default: wait forever). Without it a stalled server blocks
-     * the client, and every later call that uses it, indefinitely.
+     * call fails: a whole number, at least 1 (default: wait forever). A failed
+     * call is retried once on a new connection, so a stalled call fails after
+     * about twice this. Without it a stalled server blocks the client, and
+     * every later call that uses it, indefinitely.
      */
     timeoutSecs?: number;
 };
@@ -122,11 +124,14 @@ export declare class BdkElectrumClient {
 export type EsploraInput = string | BdkEsploraClient;
 export type BdkEsploraClientOptions = {
     /**
-     * HTTP requests run at once in syncs and full scans (default 1). Public
-     * servers may rate-limit many parallel requests.
+     * HTTP requests run at once in syncs and full scans: a whole number, at
+     * least 1 (default 1). Public servers may rate-limit many parallel requests.
      */
     parallelRequests?: number;
-    /** Seconds a single HTTP request may take before it fails (default: no limit). */
+    /**
+     * Seconds a single HTTP request may take before it fails: a whole number,
+     * at least 1 (default: no limit).
+     */
     timeoutSecs?: number;
 };
 export declare class BdkEsploraClient {
@@ -282,7 +287,9 @@ export declare class BdkWallet {
      * Only the chosen scripts are checked for transactions that left the
      * mempool: a txid given on its own is updated if the server knows it, and
      * left as is if not. To notice a dropped or replaced unconfirmed
-     * transaction, include a script it pays to or spends from.
+     * transaction, include a script it pays to or spends from. After a reorg,
+     * confirmed transactions of other scripts may show as unconfirmed or go
+     * missing until a full sync.
      */
     syncScriptsWithEsplora(client: EsploraInput, request: SyncScriptsRequest, inspector?: SyncProgressInspectorN, options?: SyncOptions): Promise<void>;
     /** Electrum version of {@link syncScriptsWithEsplora}. */

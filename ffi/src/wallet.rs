@@ -517,7 +517,9 @@ impl Wallet {
     /// Only the chosen scripts are checked for transactions that left the
     /// mempool: a txid given on its own is updated if the server knows it,
     /// and left as is if not. To notice a dropped or replaced unconfirmed
-    /// transaction, include a script it pays to or spends from.
+    /// transaction, include a script it pays to or spends from. After a
+    /// reorg, confirmed transactions of other scripts may show as unconfirmed
+    /// or go missing until a full sync.
     pub async fn sync_scripts_with_esplora(
         &self,
         client: Arc<EsploraClient>,
@@ -554,7 +556,9 @@ impl Wallet {
     /// Only the chosen scripts are checked for transactions that left the
     /// mempool: a txid given on its own is updated if the server knows it,
     /// and left as is if not. To notice a dropped or replaced unconfirmed
-    /// transaction, include a script it pays to or spends from.
+    /// transaction, include a script it pays to or spends from. After a
+    /// reorg, confirmed transactions of other scripts may show as unconfirmed
+    /// or go missing until a full sync.
     pub async fn sync_scripts_with_electrum(
         &self,
         client: Arc<ElectrumClient>,

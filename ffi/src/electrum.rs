@@ -18,8 +18,10 @@ pub struct ElectrumClientOptions {
     #[uniffi(default = 1)]
     pub batch_size: u64,
     /// Seconds to connect, or to wait on a single read or write, before the
-    /// call fails (at least 1). `None` waits forever, so a stalled server
-    /// blocks the client, and every later call that uses it, indefinitely.
+    /// call fails (at least 1). A failed call is retried once on a new
+    /// connection, so a stalled call fails after about twice this. `None`
+    /// waits forever, so a stalled server blocks the client, and every later
+    /// call that uses it, indefinitely.
     #[uniffi(default = None)]
     pub timeout_secs: Option<u64>,
 }

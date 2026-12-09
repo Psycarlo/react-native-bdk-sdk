@@ -4543,8 +4543,10 @@ export type ElectrumClientOptions = {
     batchSize: bigint;
     /**
      * Seconds to connect, or to wait on a single read or write, before the
-     * call fails (at least 1). `None` waits forever, so a stalled server
-     * blocks the client, and every later call that uses it, indefinitely.
+     * call fails (at least 1). A failed call is retried once on a new
+     * connection, so a stalled call fails after about twice this. `None`
+     * waits forever, so a stalled server blocks the client, and every later
+     * call that uses it, indefinitely.
      */
     timeoutSecs?: bigint;
 };
@@ -5903,7 +5905,9 @@ export interface WalletLike {
      * Only the chosen scripts are checked for transactions that left the
      * mempool: a txid given on its own is updated if the server knows it,
      * and left as is if not. To notice a dropped or replaced unconfirmed
-     * transaction, include a script it pays to or spends from.
+     * transaction, include a script it pays to or spends from. After a
+     * reorg, confirmed transactions of other scripts may show as unconfirmed
+     * or go missing until a full sync.
      */
     syncScriptsWithElectrum(client: ElectrumClientLike, request: SyncScriptsRequest, inspector: SyncProgressInspector | undefined, asyncOpts_?: {
         signal: AbortSignal;
@@ -5916,7 +5920,9 @@ export interface WalletLike {
      * Only the chosen scripts are checked for transactions that left the
      * mempool: a txid given on its own is updated if the server knows it,
      * and left as is if not. To notice a dropped or replaced unconfirmed
-     * transaction, include a script it pays to or spends from.
+     * transaction, include a script it pays to or spends from. After a
+     * reorg, confirmed transactions of other scripts may show as unconfirmed
+     * or go missing until a full sync.
      */
     syncScriptsWithEsplora(client: EsploraClientLike, request: SyncScriptsRequest, inspector: SyncProgressInspector | undefined, asyncOpts_?: {
         signal: AbortSignal;
@@ -6093,7 +6099,9 @@ export declare class Wallet extends UniffiAbstractObject implements WalletLike {
      * Only the chosen scripts are checked for transactions that left the
      * mempool: a txid given on its own is updated if the server knows it,
      * and left as is if not. To notice a dropped or replaced unconfirmed
-     * transaction, include a script it pays to or spends from.
+     * transaction, include a script it pays to or spends from. After a
+     * reorg, confirmed transactions of other scripts may show as unconfirmed
+     * or go missing until a full sync.
      */
     syncScriptsWithElectrum(client: ElectrumClientLike, request: SyncScriptsRequest, inspector: SyncProgressInspector | undefined, asyncOpts_?: {
         signal: AbortSignal;
@@ -6106,7 +6114,9 @@ export declare class Wallet extends UniffiAbstractObject implements WalletLike {
      * Only the chosen scripts are checked for transactions that left the
      * mempool: a txid given on its own is updated if the server knows it,
      * and left as is if not. To notice a dropped or replaced unconfirmed
-     * transaction, include a script it pays to or spends from.
+     * transaction, include a script it pays to or spends from. After a
+     * reorg, confirmed transactions of other scripts may show as unconfirmed
+     * or go missing until a full sync.
      */
     syncScriptsWithEsplora(client: EsploraClientLike, request: SyncScriptsRequest, inspector: SyncProgressInspector | undefined, asyncOpts_?: {
         signal: AbortSignal;

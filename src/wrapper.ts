@@ -249,15 +249,17 @@ export type ElectrumInput = string | BdkElectrumClient;
 
 export type BdkElectrumClientOptions = {
   /**
-   * Scripts sent per batch request in syncs and full scans (default 1).
-   * Larger batches cut round trips, which matters most over Tor. Servers may
+   * Scripts sent per batch request in syncs and full scans: a whole number,
+   * at least 1 (default 1). Larger batches cut round trips, which matters most over Tor. Servers may
    * cap or throttle large batches.
    */
   batchSize?: number;
   /**
    * Seconds to connect, or to wait on a single read or write, before the
-   * call fails (default: wait forever). Without it a stalled server blocks
-   * the client, and every later call that uses it, indefinitely.
+   * call fails: a whole number, at least 1 (default: wait forever). A failed
+   * call is retried once on a new connection, so a stalled call fails after
+   * about twice this. Without it a stalled server blocks the client, and
+   * every later call that uses it, indefinitely.
    */
   timeoutSecs?: number;
 };
@@ -270,8 +272,8 @@ export class BdkElectrumClient {
       options === undefined
         ? new ElectrumClient(url)
         : ElectrumClient.withOptions(url, {
-            batchSize: BigInt(options.batchSize ?? 1),
-            timeoutSecs: toOptionalBigInt(options.timeoutSecs),
+            batchSize: toPositiveBigInt(options.batchSize ?? 1, 'batchSize'),
+            timeoutSecs: toOptionalPositiveBigInt(options.timeoutSecs, 'timeoutSecs'),
           });
   }
 
@@ -296,11 +298,14 @@ export type EsploraInput = string | BdkEsploraClient;
 
 export type BdkEsploraClientOptions = {
   /**
-   * HTTP requests run at once in syncs and full scans (default 1). Public
-   * servers may rate-limit many parallel requests.
+   * HTTP requests run at once in syncs and full scans: a whole number, at
+   * least 1 (default 1). Public servers may rate-limit many parallel requests.
    */
   parallelRequests?: number;
-  /** Seconds a single HTTP request may take before it fails (default: no limit). */
+  /**
+   * Seconds a single HTTP request may take before it fails: a whole number,
+   * at least 1 (default: no limit).
+   */
   timeoutSecs?: number;
 };
 
@@ -312,8 +317,8 @@ export class BdkEsploraClient {
       options === undefined
         ? new EsploraClient(url)
         : EsploraClient.withOptions(url, {
-            parallelRequests: BigInt(options.parallelRequests ?? 1),
-            timeoutSecs: toOptionalBigInt(options.timeoutSecs),
+            parallelRequests: toPositiveBigInt(options.parallelRequests ?? 1, 'parallelRequests'),
+            timeoutSecs: toOptionalPositiveBigInt(options.timeoutSecs, 'timeoutSecs'),
           });
   }
 
@@ -339,8 +344,17 @@ export type SyncOptions = {
   signal?: AbortSignal;
 };
 
-function toOptionalBigInt(value?: number): bigint | undefined {
-  return value === undefined ? undefined : BigInt(value);
+// Checked here because the bindings wrap a negative number around to a huge
+// u64 instead of rejecting it.
+function toPositiveBigInt(value: number, name: string): bigint {
+  if (!Number.isSafeInteger(value) || value < 1) {
+    throw new RangeError(`${name} must be a whole number of at least 1, got ${value}`);
+  }
+  return BigInt(value);
+}
+
+function toOptionalPositiveBigInt(value: number | undefined, name: string): bigint | undefined {
+  return value === undefined ? undefined : toPositiveBigInt(value, name);
 }
 
 function toAsyncOpts(
@@ -773,7 +787,9 @@ export class BdkWallet {
    * Only the chosen scripts are checked for transactions that left the
    * mempool: a txid given on its own is updated if the server knows it, and
    * left as is if not. To notice a dropped or replaced unconfirmed
-   * transaction, include a script it pays to or spends from.
+   * transaction, include a script it pays to or spends from. After a reorg,
+   * confirmed transactions of other scripts may show as unconfirmed or go
+   * missing until a full sync.
    */
   syncScriptsWithEsplora(
     client: EsploraInput,

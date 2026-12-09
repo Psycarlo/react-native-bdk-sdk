@@ -11,14 +11,14 @@ Faster Electrum and Esplora syncs for wallets with many used addresses. No break
 
 ### Added
 
-- `BdkWallet.syncScriptsWithElectrum` and `BdkWallet.syncScriptsWithEsplora` — sync only chosen scripts (by keychain position, already revealed), outpoints and txids instead of every revealed script. The request keeps the chain tip and the txids already expected under the chosen scripts, like the full sync. Only the chosen scripts are checked for transactions that left the mempool, so include a script an unconfirmed transaction pays to or spends from to notice it being dropped or replaced
+- `BdkWallet.syncScriptsWithElectrum` and `BdkWallet.syncScriptsWithEsplora` — sync only chosen scripts (by keychain position, already revealed), outpoints and txids instead of every revealed script. The request keeps the chain tip and the txids already expected under the chosen scripts, like the full sync. Only the chosen scripts are checked for transactions that left the mempool, so include a script an unconfirmed transaction pays to or spends from to notice it being dropped or replaced. After a reorg, confirmed transactions of other scripts may show as unconfirmed or go missing until a full sync
 - `BdkWallet.revealedScripts` — the revealed scripts of a keychain with their index and whether they are used, to choose what a partial sync checks
-- `BdkElectrumClient` takes `{ batchSize, timeoutSecs }` and `BdkEsploraClient` takes `{ parallelRequests, timeoutSecs }` (`ElectrumClient.withOptions` / `EsploraClient.withOptions` with an `ElectrumClientOptions` / `EsploraClientOptions` record in the raw bindings). Batch size and parallel requests default to 1, as before, and apply to full scans, syncs and partial syncs; every script was one round trip, which is slow over Tor. The timeout defaults to none, as before
+- `BdkElectrumClient` takes `{ batchSize, timeoutSecs }` and `BdkEsploraClient` takes `{ parallelRequests, timeoutSecs }` (`ElectrumClient.withOptions` / `EsploraClient.withOptions` with an `ElectrumClientOptions` / `EsploraClientOptions` record in the raw bindings). Batch size and parallel requests default to 1, as before, and apply to full scans, syncs and partial syncs; every script was one round trip, which is slow over Tor. The timeout defaults to none, as before. The wrapper rejects values that are not whole numbers of at least 1 with a `RangeError`
 - The `BdkWallet` Electrum and Esplora sync and full scan methods take an optional `{ signal }` that cancels them. It reached only the raw bindings before
 
 ### Fixed
 
-- Cancelling an async call through its `signal` now also stops the work in Rust at its next await (Esplora requests, Kyoto sync). Before, the promise rejected but the work ran on in the background, and a cancelled Kyoto sync took the next update. Electrum requests already sent still run until they finish or time out
+- Cancelling an async call through its `signal` now also stops the work in Rust at its next await (Esplora requests, Kyoto sync). Before, the promise rejected but the work ran on in the background, and a cancelled Kyoto sync took the next update. Electrum requests already sent still run until they finish or time out. A Kyoto sync cancelled while it downloads matched blocks keeps them for the next sync, but that sync then waits for the next block
 
 ## [0.8.0] - 2026-10-18
 
