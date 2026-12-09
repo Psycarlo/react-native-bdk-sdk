@@ -513,6 +513,11 @@ impl Wallet {
     /// Sync only the given scripts, outpoints and txids against Esplora.
     /// Scripts are named by keychain position and must already be revealed.
     /// Use [`Wallet::sync_with_esplora`] to check every revealed script.
+    ///
+    /// Only the chosen scripts are checked for transactions that left the
+    /// mempool: a txid given on its own is updated if the server knows it,
+    /// and left as is if not. To notice a dropped or replaced unconfirmed
+    /// transaction, include a script it pays to or spends from.
     pub async fn sync_scripts_with_esplora(
         &self,
         client: Arc<EsploraClient>,
@@ -545,6 +550,11 @@ impl Wallet {
     /// Sync only the given scripts, outpoints and txids against Electrum.
     /// Scripts are named by keychain position and must already be revealed.
     /// Use [`Wallet::sync_with_electrum`] to check every revealed script.
+    ///
+    /// Only the chosen scripts are checked for transactions that left the
+    /// mempool: a txid given on its own is updated if the server knows it,
+    /// and left as is if not. To notice a dropped or replaced unconfirmed
+    /// transaction, include a script it pays to or spends from.
     pub async fn sync_scripts_with_electrum(
         &self,
         client: Arc<ElectrumClient>,
@@ -1178,12 +1188,13 @@ impl Wallet {
     }
 }
 
-type KeychainSyncRequest = bdk_wallet::chain::spk_client::SyncRequest<(bdk_wallet::KeychainKind, u32)>;
+type KeychainSyncRequest =
+    bdk_wallet::chain::spk_client::SyncRequest<(bdk_wallet::KeychainKind, u32)>;
 
 /// A sync request for the chosen scripts, outpoints and txids. Like
 /// `start_sync_with_revealed_spks`, it carries the chain tip and the txids
 /// already expected under the chosen scripts, so a dropped or replaced
-/// incoming transaction is noticed.
+/// transaction of a chosen script is noticed.
 pub(crate) fn build_scripts_sync_request(
     w: &bdk_wallet::Wallet,
     request: SyncScriptsRequest,

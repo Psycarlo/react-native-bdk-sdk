@@ -38,12 +38,46 @@ pub static RUNTIME: LazyLock<tokio::runtime::Runtime> = LazyLock::new(|| {
 });
 
 /// Run an async future on the global Tokio runtime.
+///
+/// If the returned future is dropped before it completes (a JS `AbortSignal`
+/// cancelled the call), the task is aborted at its next await point instead of
+/// running on in the background. Work inside `spawn_blocking` cannot be
+/// interrupted and still runs to completion.
 pub async fn run_async<F, T>(future: F) -> T
 where
     F: std::future::Future<Output = T> + Send + 'static,
     T: Send + 'static,
 {
-    RUNTIME.spawn(future).await.expect("Tokio task panicked")
+    struct AbortOnDrop(tokio::task::AbortHandle);
+    impl Drop for AbortOnDrop {
+        fn drop(&mut self) {
+            self.0.abort();
+        }
+    }
+
+    let handle = RUNTIME.spawn(future);
+    let _abort = AbortOnDrop(handle.abort_handle());
+    handle.await.expect("Tokio task panicked")
+}
+
+/// A count option that must be at least 1, as a `usize`.
+pub(crate) fn positive_usize(value: u64, what: &str) -> Result<usize, BdkError> {
+    usize::try_from(value)
+        .ok()
+        .filter(|&n| n > 0)
+        .ok_or_else(|| BdkError::Generic {
+            message: format!("{} must be between 1 and {}", what, usize::MAX),
+        })
+}
+
+/// A timeout option in seconds: `None` (no timeout) or at least 1.
+pub(crate) fn positive_timeout(secs: Option<u64>, what: &str) -> Result<Option<u64>, BdkError> {
+    match secs {
+        Some(0) => Err(BdkError::Generic {
+            message: format!("{} must be at least 1 second", what),
+        }),
+        other => Ok(other),
+    }
 }
 
 use bdk_wallet::bitcoin::{self, secp256k1, Address};

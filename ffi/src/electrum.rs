@@ -1,5 +1,7 @@
 use std::sync::Mutex;
+use std::time::Duration;
 
+use bdk_electrum::electrum_client::{Client, ConfigBuilder};
 use bdk_electrum::BdkElectrumClient;
 
 use crate::error::BdkError;
@@ -7,11 +9,35 @@ use crate::error::BdkError;
 /// Scripts per Electrum batch request when none is given.
 pub const DEFAULT_ELECTRUM_BATCH_SIZE: u64 = 1;
 
+/// Options for [`ElectrumClient::with_options`].
+#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+pub struct ElectrumClientOptions {
+    /// Scripts sent per batch request in syncs and full scans (at least 1).
+    /// Larger batches cut round trips, which matters most on high-latency
+    /// links such as Tor. Servers may cap or throttle large batches.
+    #[uniffi(default = 1)]
+    pub batch_size: u64,
+    /// Seconds to connect, or to wait on a single read or write, before the
+    /// call fails (at least 1). `None` waits forever, so a stalled server
+    /// blocks the client, and every later call that uses it, indefinitely.
+    #[uniffi(default = None)]
+    pub timeout_secs: Option<u64>,
+}
+
+impl Default for ElectrumClientOptions {
+    fn default() -> Self {
+        Self {
+            batch_size: DEFAULT_ELECTRUM_BATCH_SIZE,
+            timeout_secs: None,
+        }
+    }
+}
+
 /// A reusable Electrum client that holds a persistent TCP/TLS connection.
 /// Create once, pass to multiple wallet methods to avoid reconnecting each time.
 #[derive(uniffi::Object)]
 pub struct ElectrumClient {
-    pub(crate) inner: Mutex<BdkElectrumClient<bdk_electrum::electrum_client::Client>>,
+    pub(crate) inner: Mutex<BdkElectrumClient<Client>>,
     pub(crate) batch_size: usize,
 }
 
@@ -21,26 +47,23 @@ impl ElectrumClient {
     /// url: e.g. "ssl://electrum.blockstream.info:60002" or "tcp://localhost:50001"
     #[uniffi::constructor]
     pub fn new(url: String) -> Result<Self, BdkError> {
-        Self::with_options(url, DEFAULT_ELECTRUM_BATCH_SIZE)
+        Self::with_options(url, ElectrumClientOptions::default())
     }
 
-    /// Connect to an Electrum server, sending up to `batch_size` scripts per
-    /// request in syncs and full scans. Larger batches cut round trips, which
-    /// matters most on high-latency links such as Tor.
+    /// Connect to an Electrum server with a batch size and timeout.
     #[uniffi::constructor]
-    pub fn with_options(url: String, batch_size: u64) -> Result<Self, BdkError> {
-        if batch_size == 0 {
-            return Err(BdkError::Generic {
-                message: "Electrum batch size must be at least 1".into(),
-            });
-        }
-        let raw = bdk_electrum::electrum_client::Client::new(&url)
-            .map_err(|e| BdkError::SyncFailed {
-                message: format!("Failed to connect to Electrum server '{}': {}", url, e),
-            })?;
+    pub fn with_options(url: String, options: ElectrumClientOptions) -> Result<Self, BdkError> {
+        let batch_size = crate::positive_usize(options.batch_size, "Electrum batch size")?;
+        let timeout = crate::positive_timeout(options.timeout_secs, "Electrum timeout")?;
+        let config = ConfigBuilder::new()
+            .timeout(timeout.map(Duration::from_secs))
+            .build();
+        let raw = Client::from_config(&url, config).map_err(|e| BdkError::SyncFailed {
+            message: format!("Failed to connect to Electrum server '{}': {}", url, e),
+        })?;
         Ok(Self {
             inner: Mutex::new(BdkElectrumClient::new(raw)),
-            batch_size: batch_size as usize,
+            batch_size,
         })
     }
 }

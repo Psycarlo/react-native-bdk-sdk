@@ -754,15 +754,147 @@ fn scripts_sync_request_rejects_unrevealed_scripts() {
 }
 
 #[test]
-fn clients_reject_zero_batch_size() {
+fn clients_reject_invalid_options() {
+    let electrum = |batch_size, timeout_secs| {
+        ElectrumClient::with_options(
+            "tcp://127.0.0.1:1".into(),
+            ElectrumClientOptions {
+                batch_size,
+                timeout_secs,
+            },
+        )
+    };
+    assert!(matches!(electrum(0, None), Err(BdkError::Generic { .. })));
     assert!(matches!(
-        ElectrumClient::with_options("tcp://127.0.0.1:1".into(), 0),
+        electrum(1, Some(0)),
         Err(BdkError::Generic { .. })
     ));
-    assert!(matches!(
-        EsploraClient::with_options("http://127.0.0.1:1".into(), 0),
-        Err(BdkError::Generic { .. })
-    ));
-    let esplora = EsploraClient::with_options("http://127.0.0.1:1".into(), 8).unwrap();
-    assert_eq!(esplora.parallel_requests, 8);
+
+    let esplora = |parallel_requests, timeout_secs| {
+        EsploraClient::with_options(
+            "http://127.0.0.1:1".into(),
+            EsploraClientOptions {
+                parallel_requests,
+                timeout_secs,
+            },
+        )
+    };
+    assert!(matches!(esplora(0, None), Err(BdkError::Generic { .. })));
+    assert!(matches!(esplora(1, Some(0)), Err(BdkError::Generic { .. })));
+    assert_eq!(esplora(8, Some(30)).unwrap().parallel_requests, 8);
+    assert_eq!(
+        EsploraClient::new("http://127.0.0.1:1".into())
+            .unwrap()
+            .parallel_requests,
+        1
+    );
+}
+
+/// Runs `f` on a thread and returns its result, or panics if it takes longer
+/// than `secs` (so a missing timeout fails the test instead of hanging it).
+fn within<T: Send + 'static>(secs: u64, f: impl FnOnce() -> T + Send + 'static) -> T {
+    let (tx, rx) = std::sync::mpsc::channel();
+    std::thread::spawn(move || {
+        let _ = tx.send(f());
+    });
+    rx.recv_timeout(std::time::Duration::from_secs(secs))
+        .expect("call did not finish in time")
+}
+
+/// A fake Electrum server that answers the `server.version` handshake on each
+/// connection and then never answers again.
+fn stalling_electrum_server() -> String {
+    use std::io::{BufRead, BufReader, Write};
+
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let url = format!("tcp://{}", listener.local_addr().unwrap());
+    std::thread::spawn(move || {
+        for stream in listener.incoming() {
+            let Ok(mut stream) = stream else { break };
+            std::thread::spawn(move || {
+                let mut reader = BufReader::new(stream.try_clone().unwrap());
+                let mut line = String::new();
+                if reader.read_line(&mut line).unwrap_or(0) == 0 {
+                    return;
+                }
+                let id = serde_json::from_str::<serde_json::Value>(&line)
+                    .ok()
+                    .and_then(|v| v.get("id").cloned())
+                    .unwrap_or_default();
+                let reply = serde_json::json!({
+                    "jsonrpc": "2.0",
+                    "id": id,
+                    "result": ["stall", "1.4"],
+                });
+                let _ = writeln!(stream, "{reply}");
+                loop {
+                    line.clear();
+                    if reader.read_line(&mut line).unwrap_or(0) == 0 {
+                        break;
+                    }
+                }
+            });
+        }
+    });
+    url
+}
+
+#[test]
+fn electrum_timeout_unblocks_a_stalled_server() {
+    use bdk_electrum::electrum_client::ElectrumApi;
+
+    let options = ElectrumClientOptions {
+        batch_size: 4,
+        timeout_secs: Some(1),
+    };
+
+    // A server that never answers: connecting fails instead of hanging.
+    let silent = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let silent_url = format!("tcp://{}", silent.local_addr().unwrap());
+    let opts = options.clone();
+    let connect = within(15, move || ElectrumClient::with_options(silent_url, opts));
+    assert!(matches!(connect, Err(BdkError::SyncFailed { .. })));
+    drop(silent);
+
+    // A server that stops answering after the handshake: the call fails and
+    // releases the client.
+    let client =
+        Arc::new(ElectrumClient::with_options(stalling_electrum_server(), options).unwrap());
+    assert_eq!(client.batch_size, 4);
+    let c = Arc::clone(&client);
+    let stalled = within(15, move || {
+        c.inner.lock().unwrap().inner.server_features().is_err()
+    });
+    assert!(stalled);
+    assert!(client.inner.try_lock().is_ok());
+}
+
+#[test]
+fn run_async_aborts_its_task_when_dropped() {
+    use std::future::Future;
+    use std::task::{Context, Waker};
+    use std::time::{Duration, Instant};
+
+    assert_eq!(RUNTIME.block_on(crate::run_async(async { 7 })), 7);
+
+    let (tx, rx) = tokio::sync::oneshot::channel::<()>();
+    let mut call = Box::pin(crate::run_async(async move {
+        let _ = rx.await;
+    }));
+    // The first poll spawns the task.
+    assert!(call
+        .as_mut()
+        .poll(&mut Context::from_waker(Waker::noop()))
+        .is_pending());
+    drop(call);
+
+    // An aborted task drops its future, and the receiver with it.
+    let deadline = Instant::now() + Duration::from_secs(5);
+    while !tx.is_closed() {
+        assert!(
+            Instant::now() < deadline,
+            "task kept running after its caller was dropped"
+        );
+        std::thread::sleep(Duration::from_millis(10));
+    }
 }

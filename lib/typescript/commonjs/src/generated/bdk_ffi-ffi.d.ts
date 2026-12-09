@@ -98,9 +98,9 @@ interface NativeModuleInterface {
     ubrn_uniffi_bdk_ffi_fn_func_version(uniffi_out_err: UniffiRustCallStatus): Uint8Array;
     ubrn_uniffi_bdk_ffi_fn_func_wallet_name_from_descriptor(descriptor: Uint8Array, changeDescriptor: Uint8Array, network: Uint8Array, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
     ubrn_uniffi_bdk_ffi_fn_constructor_electrumclient_new(url: Uint8Array, uniffi_out_err: UniffiRustCallStatus): bigint;
-    ubrn_uniffi_bdk_ffi_fn_constructor_electrumclient_with_options(url: Uint8Array, batchSize: bigint, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_constructor_electrumclient_with_options(url: Uint8Array, options: Uint8Array, uniffi_out_err: UniffiRustCallStatus): bigint;
     ubrn_uniffi_bdk_ffi_fn_constructor_esploraclient_new(url: Uint8Array, uniffi_out_err: UniffiRustCallStatus): bigint;
-    ubrn_uniffi_bdk_ffi_fn_constructor_esploraclient_with_options(url: Uint8Array, parallelRequests: bigint, uniffi_out_err: UniffiRustCallStatus): bigint;
+    ubrn_uniffi_bdk_ffi_fn_constructor_esploraclient_with_options(url: Uint8Array, options: Uint8Array, uniffi_out_err: UniffiRustCallStatus): bigint;
     ubrn_uniffi_bdk_ffi_fn_method_finalizer_finalize(uniffiSelf: bigint, psbt: bigint, uniffi_out_err: UniffiRustCallStatus): Uint8Array;
     ubrn_uniffi_bdk_ffi_fn_method_fullscanprogressinspector_inspect(uniffiSelf: bigint, keychain: Uint8Array, index: number, visited: bigint, uniffi_out_err: UniffiRustCallStatus): void;
     ubrn_uniffi_bdk_ffi_fn_constructor_kyotoclient_new(wallet: bigint, scanType: Uint8Array, requiredPeers: number, peers: Uint8Array, dataDir: Uint8Array, handler: bigint, uniffi_out_err: UniffiRustCallStatus): bigint;
