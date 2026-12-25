@@ -421,6 +421,79 @@ fn replace_by_fee_refuses_forged_transactions() {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
+//  Bitcoin Core RPC sync
+// ═══════════════════════════════════════════════════════════════════════════════
+
+#[test]
+fn mempool_taproot_spend_with_foreign_input_needs_its_prevout() {
+    let wallet = Wallet::new(
+        format!("tr({XPRV}/86'/1'/0'/0/*)"),
+        Some(format!("tr({XPRV}/86'/1'/0'/1/*)")),
+        Network::Regtest,
+        ":memory:".into(),
+    )
+    .unwrap();
+    let owned = fund(&wallet, 100_000, 1);
+    let foreign = bitcoin::OutPoint::new(bitcoin::Txid::from_byte_array([7; 32]), 3);
+    let recipient = RECIPIENT
+        .parse::<bitcoin::Address<_>>()
+        .unwrap()
+        .assume_checked()
+        .script_pubkey();
+    let foreign_txout = TxOut {
+        value: Amount::from_sat(50_000),
+        script_pubkey: recipient.clone(),
+    };
+
+    let mut w = wallet.inner.lock().unwrap();
+    let mut builder = w.build_tx();
+    builder
+        .add_utxo(owned)
+        .unwrap()
+        .add_foreign_utxo(
+            foreign,
+            bitcoin::psbt::Input {
+                witness_utxo: Some(foreign_txout.clone()),
+                ..Default::default()
+            },
+            bitcoin::Weight::from_wu(107),
+        )
+        .unwrap()
+        .add_recipient(recipient, Amount::from_sat(120_000))
+        .only_witness_utxo();
+    let mut psbt = builder.finish().unwrap();
+    let opts = bdk_wallet::SignOptions {
+        trust_witness_utxo: true,
+        ..Default::default()
+    };
+    #[allow(deprecated)]
+    w.sign(&mut psbt, opts).unwrap();
+    let tx = Arc::new(psbt.extract_tx_unchecked_fee_rate());
+    let txid = tx.compute_txid();
+    // Spends an output of `tx`, so its prevout is known from the same batch.
+    // Not a taproot spend of the wallet, so its other input is not looked up.
+    let mut child = funding_tx(&mut w, 1_000, 8, 2);
+    child.input.push(TxIn {
+        previous_output: bitcoin::OutPoint::new(
+            txid,
+            tx.output.iter().position(|o| o.value.to_sat() == 120_000).unwrap() as u32,
+        ),
+        ..Default::default()
+    });
+    let mempool = vec![(tx, 1), (Arc::new(child), 1)];
+
+    let missing = crate::wallet::missing_taproot_prevouts(&w, &mempool);
+    assert_eq!(missing, vec![foreign]);
+    w.apply_unconfirmed_txs(mempool.clone());
+    assert!(w.get_tx(txid).is_none());
+
+    w.insert_txout(foreign, foreign_txout);
+    assert!(crate::wallet::missing_taproot_prevouts(&w, &mempool).is_empty());
+    w.apply_unconfirmed_txs(mempool);
+    assert!(w.get_tx(txid).is_some());
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
 //  try_finalize_psbt / sign_with_descriptors
 // ═══════════════════════════════════════════════════════════════════════════════
 

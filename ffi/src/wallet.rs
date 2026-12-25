@@ -1,4 +1,4 @@
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap};
 use std::ops::Deref;
 use std::sync::{Arc, Mutex};
 
@@ -673,7 +673,35 @@ impl Wallet {
                     let mempool = emitter.mempool().map_err(|e| BdkError::SyncFailed {
                         message: format!("RPC mempool fetch failed: {}", e),
                     })?;
+                    // Core only sends the transactions, so look up the foreign
+                    // outputs needed to verify them.
+                    let missing = {
+                        let w = self.inner.lock().unwrap();
+                        missing_taproot_prevouts(&w, &mempool.update)
+                    };
+                    let mut prevouts = Vec::with_capacity(missing.len());
+                    for op in missing {
+                        // Ignore the mempool: it would report the output as spent.
+                        let txout = rpc
+                            .get_tx_out(&op.txid, op.vout, Some(false))
+                            .map_err(|e| BdkError::SyncFailed {
+                                message: format!("RPC get_tx_out failed: {}", e),
+                            })?;
+                        if let Some(txout) = txout {
+                            prevouts.push((
+                                op,
+                                bitcoin::TxOut {
+                                    value: txout.value,
+                                    script_pubkey: ScriptBuf::from(txout.script_pub_key.hex),
+                                },
+                            ));
+                        }
+                    }
+
                     let mut w = self.inner.lock().unwrap();
+                    for (op, txout) in prevouts {
+                        w.insert_txout(op, txout);
+                    }
                     w.apply_evicted_txs(mempool.evicted);
                     w.apply_unconfirmed_txs(mempool.update);
                 }
@@ -1196,6 +1224,39 @@ impl Wallet {
         let w = self.inner.lock().unwrap();
         w.network().into()
     }
+}
+
+/// The unknown outputs spent by those `txs` that also spend a taproot output of
+/// the wallet. Taproot signatures commit to every spent output, so the wallet
+/// rejects these transactions as unverifiable until the outputs are inserted.
+pub(crate) fn missing_taproot_prevouts(
+    w: &bdk_wallet::Wallet,
+    txs: &[(Arc<Transaction>, u64)],
+) -> Vec<bitcoin::OutPoint> {
+    let batch: HashMap<Txid, &Transaction> = txs
+        .iter()
+        .map(|(tx, _)| (tx.compute_txid(), &**tx))
+        .collect();
+    let prevout = |op: &bitcoin::OutPoint| {
+        w.tx_graph().get_txout(*op).or_else(|| {
+            batch
+                .get(&op.txid)
+                .and_then(|tx| tx.output.get(op.vout as usize))
+        })
+    };
+    let spends_owned_taproot = |tx: &Transaction| {
+        tx.input.iter().any(|txin| {
+            prevout(&txin.previous_output).is_some_and(|txout| {
+                txout.script_pubkey.is_p2tr() && w.is_mine(txout.script_pubkey.clone())
+            })
+        })
+    };
+
+    txs.iter()
+        .filter(|(tx, _)| spends_owned_taproot(tx))
+        .flat_map(|(tx, _)| tx.input.iter().map(|txin| txin.previous_output))
+        .filter(|op| prevout(op).is_none())
+        .collect()
 }
 
 type KeychainSyncRequest =
