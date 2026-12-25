@@ -1018,19 +1018,23 @@ fn notices_payment_to(w: &mut bdk_wallet::Wallet, index: u32) -> bool {
 }
 
 #[test]
-fn reload_with_lookahead_watches_more_scripts_and_keeps_history() {
+fn recovery_copy_watches_up_to_the_used_script_index_and_keeps_history() {
     for wallet in [new_wallet(), new_multipath_wallet()] {
         // Funding is only staged, so this also covers persisting before the reload.
         let funding = fund(&wallet, 100_000, 1);
 
         let mut w = wallet.inner.lock().unwrap();
-        let mut reloaded = wallet.reload_with_lookahead(&mut w, 100).unwrap();
-        assert_eq!(reloaded.spk_index().lookahead(), 100);
-        assert_eq!(reloaded.latest_checkpoint(), w.latest_checkpoint());
-        assert!(reloaded.get_utxo(funding).is_some());
+        for (used_script_index, lookahead) in [(0, 25), (24, 25), (25, 26), (100, 101)] {
+            let copy = wallet.reload_for_recovery(&mut w, used_script_index).unwrap();
+            assert_eq!(copy.spk_index().lookahead(), lookahead);
+        }
 
-        assert!(notices_payment_to(&mut reloaded, 90));
-        assert!(!notices_payment_to(&mut w, 90));
+        let mut copy = wallet.reload_for_recovery(&mut w, 100).unwrap();
+        assert_eq!(copy.latest_checkpoint(), w.latest_checkpoint());
+        assert!(copy.get_utxo(funding).is_some());
+
+        assert!(notices_payment_to(&mut copy, 100));
+        assert!(!notices_payment_to(&mut w, 100));
     }
 }
 
@@ -1042,7 +1046,8 @@ fn kyoto_recovery_client_starts_for_a_used_script_index() {
         fn on_warning(&self, _: String) {}
     }
 
-    let client = KyotoClient::new(
+    // Dropping the client shuts its node down.
+    KyotoClient::new(
         new_wallet(),
         KyotoScanType::Recovery {
             used_script_index: 100,
@@ -1054,7 +1059,6 @@ fn kyoto_recovery_client_starts_for_a_used_script_index() {
         Arc::new(Ignore),
     )
     .unwrap();
-    client.shutdown().unwrap();
 }
 
 #[test]
@@ -1062,8 +1066,8 @@ fn kyoto_filter_messages_are_thinned_out() {
     use bdk_kyoto::Info;
 
     let forwarded = (1..=5_000)
-        .filter(|height| crate::kyoto::should_forward(&Info::FilterAdded(*height)))
+        .filter(|height| crate::kyoto::should_forward_info(&Info::FilterAdded(*height)))
         .collect::<Vec<_>>();
     assert_eq!(forwarded, [1_000, 2_000, 3_000, 4_000, 5_000]);
-    assert!(crate::kyoto::should_forward(&Info::NewChainHeight(1)));
+    assert!(crate::kyoto::should_forward_info(&Info::NewChainHeight(1)));
 }

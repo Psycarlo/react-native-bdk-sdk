@@ -3,6 +3,7 @@ use std::ops::Deref;
 use std::sync::{Arc, Mutex};
 
 use bdk_wallet::bitcoin::{self, consensus, Amount, FeeRate, ScriptBuf, Transaction, Txid};
+use bdk_wallet::chain::keychain_txout::DEFAULT_LOOKAHEAD;
 use bdk_wallet::descriptor::policy::{BuildSatisfaction, Policy};
 use bdk_wallet::descriptor::{Descriptor, DescriptorPublicKey, ExtractPolicy};
 use bdk_wallet::rusqlite::Connection;
@@ -1349,13 +1350,16 @@ impl Wallet {
             })
     }
 
-    /// Persist `wallet`, then load a separate copy of it that watches
-    /// `lookahead` scripts past the last revealed one of each keychain.
-    pub(crate) fn reload_with_lookahead(
+    /// Persist `wallet`, then load a separate copy of it for a Kyoto recovery.
+    /// Kyoto only checks filters for scripts within the wallet's lookahead,
+    /// which is fixed when a wallet is loaded. The copy's lookahead reaches
+    /// `used_script_index`, and is never below the default.
+    pub(crate) fn reload_for_recovery(
         &self,
         wallet: &mut PersistedWallet<Connection>,
-        lookahead: u32,
+        used_script_index: u32,
     ) -> Result<PersistedWallet<Connection>, BdkError> {
+        let lookahead = used_script_index.saturating_add(1).max(DEFAULT_LOOKAHEAD);
         self.persist_wallet(wallet)?;
         let mut conn = self.conn.lock().unwrap();
         bdk_wallet::Wallet::load()

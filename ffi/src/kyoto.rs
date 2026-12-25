@@ -7,7 +7,6 @@ use bdk_kyoto::{
     HashCheckpoint, Info, LightClient, Requester, SyncConfig, TrustedPeer, UpdateSubscriber,
 };
 use bdk_wallet::bitcoin::{self, BlockHash};
-use bdk_wallet::chain::keychain_txout::DEFAULT_LOOKAHEAD;
 use tokio::sync::Mutex as AsyncMutex;
 
 use crate::error::BdkError;
@@ -87,9 +86,7 @@ impl KyotoClient {
                     start,
                 } => {
                     let cp = to_checkpoint(start, network)?;
-                    // Kyoto only checks filters for scripts within the lookahead.
-                    let lookahead = used_script_index.saturating_add(1).max(DEFAULT_LOOKAHEAD);
-                    let w = wallet.reload_with_lookahead(&mut w, lookahead)?;
+                    let w = wallet.reload_for_recovery(&mut w, used_script_index)?;
                     builder
                         .build_with_wallet(&w, SyncConfig::wallet_recovery_sync(cp).build())?
                 }
@@ -104,7 +101,7 @@ impl KyotoClient {
         let mut info_rx = logging.info_subscriber;
         crate::RUNTIME.spawn(async move {
             while let Some(info) = info_rx.recv().await {
-                if should_forward(&info) {
+                if should_forward_info(&info) {
                     info_handler.on_info(info.to_string());
                 }
             }
@@ -155,7 +152,7 @@ impl Drop for KyotoClient {
 
 /// Kyoto reports every filter it checks, which is hundreds of thousands in a
 /// mainnet recovery. Only let one in 1000 cross the FFI boundary.
-pub(crate) fn should_forward(info: &Info) -> bool {
+pub(crate) fn should_forward_info(info: &Info) -> bool {
     match info {
         Info::FilterAdded(height) => height % 1000 == 0,
         _ => true,
