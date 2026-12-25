@@ -5,6 +5,25 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+Security fixes from `bdk_wallet` 3.2.1 and more reliable Kyoto recovery. No breaking changes.
+
+### Security
+
+- Bumped `bdk_wallet` to 3.2.1: syncs ignore unconfirmed transactions that spend the wallet's coins without valid signatures, and `BdkWallet.buildFeeBump` and `BdkWallet.replaceByFee` refuse to replace them (`BdkError.FeeBumpIrreplaceable`). A malicious server could use them to trick the wallet into signing a payment to an attacker
+- Updated Rust dependencies with known advisories, including `rustls`
+
+### Changed
+
+- Bumped `bdk_kyoto` to 0.19.0
+- Electrum syncs also fetch the outputs spent by new wallet transactions, so the fee of received transactions is known. The first sync of a wallet makes more requests
+- `KyotoNodeEventHandler.onInfo` reports block heights instead of "Percent complete" messages
+
+### Fixed
+
+- Kyoto recovery finds payments to addresses past `usedScriptIndex`: it also checks the same number of addresses (at least 25) past every used one it finds
+
 ## [0.9.0] - 2026-12-09
 
 Faster Electrum and Esplora syncs for wallets with many used addresses. No breaking changes.
