@@ -209,6 +209,7 @@ impl From<bdk_wallet::error::ReplaceByFeeError> for BdkError {
             }
             TransactionConfirmed(_) => Self::FeeBumpAlreadyConfirmed { message: msg },
             PreviousFee(_) => Self::FeeBumpFeeRateUnavailable { message: msg },
+            InvalidSignature(_) => Self::FeeBumpIrreplaceable { message: msg },
             _ => Self::TransactionBuildFailed { message: msg },
         }
     }

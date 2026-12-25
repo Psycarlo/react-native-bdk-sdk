@@ -393,6 +393,33 @@ fn replace_by_fee_bumps_fee() {
     assert!(err.is_some());
 }
 
+#[test]
+fn replace_by_fee_refuses_forged_transactions() {
+    let wallet = new_wallet();
+
+    // An unsigned spend of a funding tx the wallet has not seen yet cannot be
+    // checked on arrival, only once the funding tx is known.
+    let (funding, forged_txid) = {
+        let mut w = wallet.inner.lock().unwrap();
+        let funding = funding_tx(&mut w, 100_000, 1, 2);
+        let mut forged = funding_tx(&mut w, 90_000, 2, 2);
+        forged.input[0].previous_output = bitcoin::OutPoint::new(funding.compute_txid(), 0);
+        let txid = forged.compute_txid();
+        w.apply_unconfirmed_txs([(forged, 1)]);
+        assert!(w.get_tx(txid).is_some());
+        (funding, txid)
+    };
+    wallet.inner.lock().unwrap().apply_unconfirmed_txs([(funding, 1)]);
+
+    let err = block_on(
+        wallet
+            .clone()
+            .replace_by_fee(send_params(40_000, 10.0), vec![forged_txid.to_string()]),
+    )
+    .err();
+    assert!(matches!(err, Some(BdkError::FeeBumpIrreplaceable { .. })));
+}
+
 // ═══════════════════════════════════════════════════════════════════════════════
 //  try_finalize_psbt / sign_with_descriptors
 // ═══════════════════════════════════════════════════════════════════════════════
