@@ -1,4 +1,4 @@
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::ops::Deref;
 use std::sync::{Arc, Mutex};
 
@@ -11,9 +11,10 @@ use bdk_wallet::signer::SignersContainer;
 use bdk_wallet::SignOptions;
 use bdk_wallet::PersistedWallet;
 
+use bdk_bitcoind_rpc::bitcoincore_rpc::RpcApi;
 use bdk_bitcoind_rpc::Emitter;
 
-use crate::electrum::ElectrumClient;
+use crate::electrum::{fetch_new_prevouts, ElectrumClient};
 use crate::error::BdkError;
 use crate::esplora::EsploraClient;
 use crate::kyoto::KyotoClient;
@@ -21,12 +22,6 @@ use crate::psbt::Psbt;
 use crate::psbt_params::{CreatePsbtResult, PsbtParams};
 use crate::rpc::RpcClient;
 use crate::types::*;
-
-/// Have Electrum syncs also fetch the outputs that wallet transactions spend.
-/// `bdk_wallet` needs them to verify unconfirmed taproot spends with foreign
-/// inputs, which it otherwise drops, and to calculate the fee of transactions
-/// with inputs the wallet does not own.
-const FETCH_PREV_TXOUTS: bool = true;
 
 #[derive(uniffi::Object)]
 pub struct Wallet {
@@ -424,10 +419,10 @@ impl Wallet {
         stop_gap: u64,
         inspector: Option<Arc<dyn FullScanProgressInspector>>,
     ) -> Result<(), BdkError> {
-        let request = {
+        let (request, known) = {
             let w = self.inner.lock().unwrap();
             let builder = w.start_full_scan();
-            match inspector {
+            let request = match inspector {
                 Some(insp) => {
                     let mut visited = 0u64;
                     builder.inspect(move |keychain, index, _script| {
@@ -437,16 +432,20 @@ impl Wallet {
                 }
                 None => builder,
             }
-            .build()
+            .build();
+            (request, known_outpoints(&w))
         };
 
         let update = crate::run_async(async move {
             tokio::task::spawn_blocking(move || {
                 let c = client.inner.lock().unwrap();
-                c.full_scan(request, stop_gap as usize, client.batch_size, FETCH_PREV_TXOUTS)
+                let mut update = c
+                    .full_scan(request, stop_gap as usize, client.batch_size, false)
                     .map_err(|e| BdkError::SyncFailed {
                         message: format!("Electrum full scan failed: {}", e),
-                    })
+                    })?;
+                fetch_new_prevouts(&c, &mut update.tx_update, &known);
+                Ok::<_, BdkError>(update)
             })
             .await
             .map_err(|e| BdkError::SyncFailed {
@@ -454,10 +453,7 @@ impl Wallet {
             })?
         }).await?;
 
-        let mut w = self.inner.lock().unwrap();
-        w.apply_update(update)?;
-        self.persist_wallet(&mut w)?;
-        Ok(())
+        self.apply_electrum_update(update.into())
     }
 
     pub async fn sync_with_electrum(
@@ -466,25 +462,29 @@ impl Wallet {
         _stop_gap: u64,
         inspector: Option<Arc<dyn SyncProgressInspector>>,
     ) -> Result<(), BdkError> {
-        let request = {
+        let (request, known) = {
             let w = self.inner.lock().unwrap();
             let builder = w.start_sync_with_revealed_spks();
-            match inspector {
+            let request = match inspector {
                 Some(insp) => builder.inspect(move |_item, progress| {
                     insp.inspect(progress.consumed() as u64, progress.total() as u64);
                 }),
                 None => builder,
             }
-            .build()
+            .build();
+            (request, known_outpoints(&w))
         };
 
         let update = crate::run_async(async move {
             tokio::task::spawn_blocking(move || {
                 let c = client.inner.lock().unwrap();
-                c.sync(request, client.batch_size, FETCH_PREV_TXOUTS)
+                let mut update = c
+                    .sync(request, client.batch_size, false)
                     .map_err(|e| BdkError::SyncFailed {
                         message: format!("Electrum sync failed: {}", e),
-                    })
+                    })?;
+                fetch_new_prevouts(&c, &mut update.tx_update, &known);
+                Ok::<_, BdkError>(update)
             })
             .await
             .map_err(|e| BdkError::SyncFailed {
@@ -492,10 +492,7 @@ impl Wallet {
             })?
         }).await?;
 
-        let mut w = self.inner.lock().unwrap();
-        w.apply_update(update)?;
-        self.persist_wallet(&mut w)?;
-        Ok(())
+        self.apply_electrum_update(update.into())
     }
 
     // ── Partial sync (chosen scripts) ───────────────────────────────────────
@@ -572,18 +569,22 @@ impl Wallet {
         request: SyncScriptsRequest,
         inspector: Option<Arc<dyn SyncProgressInspector>>,
     ) -> Result<(), BdkError> {
-        let request = {
+        let (request, known) = {
             let w = self.inner.lock().unwrap();
-            build_scripts_sync_request(&w, request, inspector)?
+            let request = build_scripts_sync_request(&w, request, inspector)?;
+            (request, known_outpoints(&w))
         };
 
         let update = crate::run_async(async move {
             tokio::task::spawn_blocking(move || {
                 let c = client.inner.lock().unwrap();
-                c.sync(request, client.batch_size, FETCH_PREV_TXOUTS)
+                let mut update = c
+                    .sync(request, client.batch_size, false)
                     .map_err(|e| BdkError::SyncFailed {
                         message: format!("Electrum sync failed: {}", e),
-                    })
+                    })?;
+                fetch_new_prevouts(&c, &mut update.tx_update, &known);
+                Ok::<_, BdkError>(update)
             })
             .await
             .map_err(|e| BdkError::SyncFailed {
@@ -591,10 +592,7 @@ impl Wallet {
             })?
         }).await?;
 
-        let mut w = self.inner.lock().unwrap();
-        w.apply_update(update)?;
-        self.persist_wallet(&mut w)?;
-        Ok(())
+        self.apply_electrum_update(update.into())
     }
 
     // ── Sync (Bitcoin Core RPC) ──────────────────────────────────────────────
@@ -628,7 +626,6 @@ impl Wallet {
 
         crate::run_async(async move {
             tokio::task::spawn_blocking(move || {
-                use bdk_bitcoind_rpc::bitcoincore_rpc::RpcApi;
                 let rpc = client.inner.lock().unwrap();
 
                 // The node's tip is the denominator for a real progress fraction.
@@ -676,28 +673,14 @@ impl Wallet {
                     })?;
                     // Core only sends the transactions, so look up the foreign
                     // outputs needed to verify them.
+                    let mut update = bdk_wallet::Update::default();
+                    update.tx_update.txs =
+                        mempool.update.iter().map(|(tx, _)| Arc::clone(tx)).collect();
                     let missing = {
                         let w = self.inner.lock().unwrap();
-                        missing_taproot_prevouts(&w, &mempool.update)
+                        missing_taproot_prevouts(&w, &update)
                     };
-                    let mut prevouts = Vec::with_capacity(missing.len());
-                    for op in missing {
-                        // Ignore the mempool: it would report the output as spent.
-                        let txout = rpc
-                            .get_tx_out(&op.txid, op.vout, Some(false))
-                            .map_err(|e| BdkError::SyncFailed {
-                                message: format!("RPC get_tx_out failed: {}", e),
-                            })?;
-                        if let Some(txout) = txout {
-                            prevouts.push((
-                                op,
-                                bitcoin::TxOut {
-                                    value: txout.value,
-                                    script_pubkey: ScriptBuf::from(txout.script_pub_key.hex),
-                                },
-                            ));
-                        }
-                    }
+                    let prevouts = fetch_confirmed_txouts(&*rpc, missing)?;
 
                     let mut w = self.inner.lock().unwrap();
                     for (op, txout) in prevouts {
@@ -1227,37 +1210,91 @@ impl Wallet {
     }
 }
 
-/// The unknown outputs spent by those `txs` that also spend a taproot output of
-/// the wallet. Taproot signatures commit to every spent output, so the wallet
-/// rejects these transactions as unverifiable until the outputs are inserted.
+/// Every output the wallet has stored, its own or not.
+fn known_outpoints(w: &bdk_wallet::Wallet) -> HashSet<bitcoin::OutPoint> {
+    w.tx_graph().all_txouts().map(|(op, _)| op).collect()
+}
+
+/// The unknown outputs spent by those unconfirmed transactions of `update` that
+/// also spend a taproot output of the wallet. Taproot signatures commit to every
+/// spent output, so `bdk_wallet` can't verify these transactions without them.
+///
+/// Don't apply the update while any is missing. `bdk_wallet` would drop the
+/// transaction but keep the ones that spend its outputs, so the wallet would
+/// count both the coins it spent and its change.
 pub(crate) fn missing_taproot_prevouts(
     w: &bdk_wallet::Wallet,
-    txs: &[(Arc<Transaction>, u64)],
+    update: &bdk_wallet::Update,
 ) -> Vec<bitcoin::OutPoint> {
-    let batch: HashMap<Txid, &Transaction> = txs
+    // A full scan can find scripts that the wallet does not watch yet.
+    let mut index = w.spk_index().clone();
+    let _ = index.reveal_to_target_multi(&update.last_active_indices);
+
+    let tx_update = &update.tx_update;
+    let confirmed: HashSet<Txid> = tx_update.anchors.iter().map(|(_, txid)| *txid).collect();
+    let txs: HashMap<Txid, &Transaction> = tx_update
+        .txs
         .iter()
-        .map(|(tx, _)| (tx.compute_txid(), &**tx))
+        .map(|tx| (tx.compute_txid(), &**tx))
         .collect();
     let prevout = |op: &bitcoin::OutPoint| {
-        w.tx_graph().get_txout(*op).or_else(|| {
-            batch
-                .get(&op.txid)
-                .and_then(|tx| tx.output.get(op.vout as usize))
-        })
+        w.tx_graph()
+            .get_txout(*op)
+            .or_else(|| txs.get(&op.txid)?.output.get(op.vout as usize))
+            .or_else(|| tx_update.txouts.get(op))
     };
     let spends_owned_taproot = |tx: &Transaction| {
         tx.input.iter().any(|txin| {
             prevout(&txin.previous_output).is_some_and(|txout| {
-                txout.script_pubkey.is_p2tr() && w.is_mine(txout.script_pubkey.clone())
+                txout.script_pubkey.is_p2tr()
+                    && index.index_of_spk(txout.script_pubkey.clone()).is_some()
             })
         })
     };
 
-    txs.iter()
-        .filter(|(tx, _)| spends_owned_taproot(tx))
-        .flat_map(|(tx, _)| tx.input.iter().map(|txin| txin.previous_output))
+    tx_update
+        .txs
+        .iter()
+        .filter(|tx| !confirmed.contains(&tx.compute_txid()) && spends_owned_taproot(tx))
+        .flat_map(|tx| tx.input.iter().map(|txin| txin.previous_output))
         .filter(|op| prevout(op).is_none())
         .collect()
+}
+
+/// Look up confirmed outputs that no confirmed transaction has spent. Fails if
+/// one can't be found, e.g. because a new block has just spent it.
+pub(crate) fn fetch_confirmed_txouts(
+    rpc: &impl RpcApi,
+    outpoints: Vec<bitcoin::OutPoint>,
+) -> Result<Vec<(bitcoin::OutPoint, bitcoin::TxOut)>, BdkError> {
+    outpoints
+        .into_iter()
+        .map(|op| {
+            // Ignore the mempool: it would report the output as spent.
+            let txout = rpc
+                .get_tx_out(&op.txid, op.vout, Some(false))
+                .map_err(|e| BdkError::SyncFailed {
+                    message: format!("RPC get_tx_out failed: {}", e),
+                })?
+                .ok_or_else(|| missing_prevout_error("RPC", op))?;
+            Ok((
+                op,
+                bitcoin::TxOut {
+                    value: txout.value,
+                    script_pubkey: ScriptBuf::from(txout.script_pub_key.hex),
+                },
+            ))
+        })
+        .collect()
+}
+
+fn missing_prevout_error(source: &str, op: bitcoin::OutPoint) -> BdkError {
+    BdkError::SyncFailed {
+        message: format!(
+            "{source} sync failed: could not get output {op}, needed to verify an \
+             unconfirmed transaction. Try again, or wait until it confirms"
+        ),
+    }
 }
 
 type KeychainSyncRequest =
@@ -1348,6 +1385,18 @@ impl Wallet {
             .map_err(|e| BdkError::PersistError {
                 message: format!("Failed to persist wallet: {}", e),
             })
+    }
+
+    /// Apply and persist an Electrum update, unless it lacks an output needed to
+    /// verify one of its transactions.
+    fn apply_electrum_update(&self, update: bdk_wallet::Update) -> Result<(), BdkError> {
+        let mut w = self.inner.lock().unwrap();
+        if let Some(op) = missing_taproot_prevouts(&w, &update).first() {
+            return Err(missing_prevout_error("Electrum", *op));
+        }
+        w.apply_update(update)?;
+        self.persist_wallet(&mut w)?;
+        Ok(())
     }
 
     /// Persist `wallet`, then load a separate copy of it for a Kyoto recovery.

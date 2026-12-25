@@ -1,8 +1,11 @@
+use std::collections::HashSet;
 use std::sync::Mutex;
 use std::time::Duration;
 
-use bdk_electrum::electrum_client::{Client, ConfigBuilder};
+use bdk_electrum::electrum_client::{Client, ConfigBuilder, Error};
 use bdk_electrum::BdkElectrumClient;
+use bdk_wallet::bitcoin::OutPoint;
+use bdk_wallet::chain::{ConfirmationBlockTime, TxUpdate};
 
 use crate::error::BdkError;
 
@@ -67,5 +70,42 @@ impl ElectrumClient {
             inner: Mutex::new(BdkElectrumClient::new(raw)),
             batch_size,
         })
+    }
+}
+
+/// Add the outputs that the transactions of `update` spend, except the `known`
+/// ones the wallet has already stored. They are needed to calculate the fee of
+/// transactions with foreign inputs, and sometimes to verify them.
+///
+/// Leaves out what it can't fetch, and the next sync asks for it again.
+/// `Wallet::apply_electrum_update` rejects the update if that matters.
+/// `BdkElectrumClient` can fetch these outputs too, but it always fails the
+/// whole sync, and fetches known outputs again for every new client.
+pub(crate) fn fetch_new_prevouts(
+    client: &BdkElectrumClient<Client>,
+    update: &mut TxUpdate<ConfirmationBlockTime>,
+    known: &HashSet<OutPoint>,
+) {
+    let in_update: HashSet<_> = update.txs.iter().map(|tx| tx.compute_txid()).collect();
+    let missing: HashSet<OutPoint> = update
+        .txs
+        .iter()
+        .filter(|tx| !tx.is_coinbase())
+        .flat_map(|tx| tx.input.iter().map(|txin| txin.previous_output))
+        .filter(|op| !known.contains(op) && !in_update.contains(&op.txid))
+        .collect();
+
+    for op in missing {
+        match client.fetch_tx(op.txid) {
+            Ok(tx) => {
+                if let Some(txout) = tx.output.get(op.vout as usize) {
+                    update.txouts.insert(op, txout.clone());
+                }
+            }
+            // The server answered that it can't return this one.
+            Err(Error::Protocol(_)) => {}
+            // The connection is likely down, so don't wait for more timeouts.
+            Err(_) => break,
+        }
     }
 }

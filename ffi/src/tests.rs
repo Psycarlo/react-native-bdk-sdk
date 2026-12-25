@@ -50,6 +50,18 @@ fn new_multipath_wallet() -> Arc<Wallet> {
     Arc::new(Wallet::new_from_multipath(desc, Network::Regtest, ":memory:".into()).unwrap())
 }
 
+fn new_taproot_wallet() -> Arc<Wallet> {
+    Arc::new(
+        Wallet::new(
+            format!("tr({XPRV}/86'/1'/0'/0/*)"),
+            Some(format!("tr({XPRV}/86'/1'/0'/1/*)")),
+            Network::Regtest,
+            ":memory:".into(),
+        )
+        .unwrap(),
+    )
+}
+
 fn block_on<F: std::future::Future>(f: F) -> F::Output {
     crate::RUNTIME.block_on(f)
 }
@@ -101,6 +113,78 @@ fn fund_unconfirmed(wallet: &Wallet, sats: u64, seed: u8, version: i32) -> bitco
     let op = bitcoin::OutPoint::new(tx.compute_txid(), 0);
     w.apply_unconfirmed_txs([(tx, 1)]);
     op
+}
+
+/// A signed transaction that spends 100k sats of a taproot wallet together with
+/// a foreign output, and pays change back to the wallet.
+struct Payjoin {
+    funding: bitcoin::Transaction,
+    foreign_parent: bitcoin::Transaction,
+    foreign: bitcoin::OutPoint,
+    tx: bitcoin::Transaction,
+    change: bitcoin::OutPoint,
+}
+
+impl Payjoin {
+    /// Fund `wallet` and build the transaction, without adding it to the wallet.
+    fn new(wallet: &Wallet) -> Self {
+        let owned = fund_unconfirmed(wallet, 100_000, 1, 2);
+        let recipient = RECIPIENT
+            .parse::<bitcoin::Address<_>>()
+            .unwrap()
+            .assume_checked()
+            .script_pubkey();
+
+        let mut w = wallet.inner.lock().unwrap();
+        let funding = w.get_tx(owned.txid).unwrap().tx_node.tx.as_ref().clone();
+        let mut foreign_parent = funding.clone();
+        foreign_parent.input[0].previous_output.vout = 1;
+        foreign_parent.output[0] = TxOut {
+            value: Amount::from_sat(50_000),
+            script_pubkey: recipient.clone(),
+        };
+        let foreign = bitcoin::OutPoint::new(foreign_parent.compute_txid(), 0);
+
+        let mut builder = w.build_tx();
+        builder
+            .add_utxo(owned)
+            .unwrap()
+            .add_foreign_utxo(
+                foreign,
+                bitcoin::psbt::Input {
+                    witness_utxo: Some(foreign_parent.output[0].clone()),
+                    ..Default::default()
+                },
+                bitcoin::Weight::from_wu(107),
+            )
+            .unwrap()
+            .add_recipient(recipient.clone(), Amount::from_sat(120_000))
+            .only_witness_utxo();
+        let mut psbt = builder.finish().unwrap();
+        let tx = sign_trusting_witness_utxos(&w, &mut psbt);
+        let vout = tx.output.iter().position(|o| o.script_pubkey != recipient);
+        let change = bitcoin::OutPoint::new(tx.compute_txid(), vout.unwrap() as u32);
+        Self {
+            funding,
+            foreign_parent,
+            foreign,
+            tx,
+            change,
+        }
+    }
+}
+
+fn sign_trusting_witness_utxos(
+    w: &bdk_wallet::Wallet,
+    psbt: &mut bitcoin::Psbt,
+) -> bitcoin::Transaction {
+    let opts = bdk_wallet::SignOptions {
+        trust_witness_utxo: true,
+        ..Default::default()
+    };
+    #[allow(deprecated)]
+    w.sign(psbt, opts).unwrap();
+    psbt.clone().extract_tx_unchecked_fee_rate()
 }
 
 fn ffi_outpoint(op: bitcoin::OutPoint) -> OutPoint {
@@ -442,71 +526,130 @@ fn replace_by_fee_refuses_forged_transactions() {
 
 #[test]
 fn mempool_taproot_spend_with_foreign_input_needs_its_prevout() {
-    let wallet = Wallet::new(
-        format!("tr({XPRV}/86'/1'/0'/0/*)"),
-        Some(format!("tr({XPRV}/86'/1'/0'/1/*)")),
-        Network::Regtest,
-        ":memory:".into(),
-    )
-    .unwrap();
-    let owned = fund(&wallet, 100_000, 1);
-    let foreign = bitcoin::OutPoint::new(bitcoin::Txid::from_byte_array([7; 32]), 3);
-    let recipient = RECIPIENT
-        .parse::<bitcoin::Address<_>>()
-        .unwrap()
-        .assume_checked()
-        .script_pubkey();
-    let foreign_txout = TxOut {
-        value: Amount::from_sat(50_000),
-        script_pubkey: recipient.clone(),
-    };
+    use crate::wallet::missing_taproot_prevouts;
 
+    let wallet = new_taproot_wallet();
+    let payjoin = Payjoin::new(&wallet);
     let mut w = wallet.inner.lock().unwrap();
-    let mut builder = w.build_tx();
-    builder
-        .add_utxo(owned)
-        .unwrap()
-        .add_foreign_utxo(
-            foreign,
-            bitcoin::psbt::Input {
-                witness_utxo: Some(foreign_txout.clone()),
-                ..Default::default()
-            },
-            bitcoin::Weight::from_wu(107),
-        )
-        .unwrap()
-        .add_recipient(recipient, Amount::from_sat(120_000))
-        .only_witness_utxo();
-    let mut psbt = builder.finish().unwrap();
-    let opts = bdk_wallet::SignOptions {
-        trust_witness_utxo: true,
-        ..Default::default()
-    };
-    #[allow(deprecated)]
-    w.sign(&mut psbt, opts).unwrap();
-    let tx = Arc::new(psbt.extract_tx_unchecked_fee_rate());
-    let txid = tx.compute_txid();
-    // Spends an output of `tx`, so its prevout is known from the same batch.
-    // Not a taproot spend of the wallet, so its other input is not looked up.
+    // Spends change that is only known from the same batch, and a second foreign
+    // output.
     let mut child = funding_tx(&mut w, 1_000, 8, 2);
+    let child_foreign = child.input[0].previous_output;
     child.input.push(TxIn {
-        previous_output: bitcoin::OutPoint::new(
-            txid,
-            tx.output.iter().position(|o| o.value.to_sat() == 120_000).unwrap() as u32,
-        ),
+        previous_output: payjoin.change,
         ..Default::default()
     });
-    let mempool = vec![(tx, 1), (Arc::new(child), 1)];
+    // Does not spend the wallet's coins, so its input is not looked up.
+    let unrelated = funding_tx(&mut w, 1_000, 9, 2);
+    let txid = payjoin.tx.compute_txid();
+    let mut update = bdk_wallet::Update::default();
+    update.tx_update.txs = [payjoin.tx, child, unrelated].map(Arc::new).to_vec();
+    let mempool: Vec<_> = update.tx_update.txs.iter().map(|tx| (tx.clone(), 1)).collect();
 
-    let missing = crate::wallet::missing_taproot_prevouts(&w, &mempool);
-    assert_eq!(missing, vec![foreign]);
+    let missing = missing_taproot_prevouts(&w, &update);
+    assert_eq!(missing, [payjoin.foreign, child_foreign]);
     w.apply_unconfirmed_txs(mempool.clone());
     assert!(w.get_tx(txid).is_none());
 
-    w.insert_txout(foreign, foreign_txout);
-    assert!(crate::wallet::missing_taproot_prevouts(&w, &mempool).is_empty());
+    // The outputs can come with the update or from the wallet.
+    let foreign_txout = payjoin.foreign_parent.output[0].clone();
+    let mut complete = update.clone();
+    for op in [payjoin.foreign, child_foreign] {
+        complete.tx_update.txouts.insert(op, foreign_txout.clone());
+        w.insert_txout(op, foreign_txout.clone());
+    }
+    assert_eq!(missing_taproot_prevouts(&new_taproot_wallet().inner.lock().unwrap(), &complete), []);
+    assert_eq!(missing_taproot_prevouts(&w, &update), []);
     w.apply_unconfirmed_txs(mempool);
     assert!(w.get_tx(txid).is_some());
+}
+
+#[test]
+fn unverifiable_spends_only_matter_while_unconfirmed_and_owned() {
+    use crate::wallet::missing_taproot_prevouts;
+    use bdk_wallet::chain::{BlockId, ConfirmationBlockTime};
+
+    let payjoin = Payjoin::new(&new_taproot_wallet());
+    let mut update = bdk_wallet::Update::default();
+    update.tx_update.txs = vec![Arc::new(payjoin.funding), Arc::new(payjoin.tx.clone())];
+
+    // Not a spend of this wallet's coins.
+    let other = new_wallet();
+    assert_eq!(missing_taproot_prevouts(&other.inner.lock().unwrap(), &update), []);
+
+    // A wallet that never saw the coin still recognizes it in the update.
+    let wallet = new_taproot_wallet();
+    let w = wallet.inner.lock().unwrap();
+    assert_eq!(missing_taproot_prevouts(&w, &update), [payjoin.foreign]);
+
+    let anchor = ConfirmationBlockTime {
+        block_id: BlockId {
+            height: 1,
+            hash: bitcoin::BlockHash::all_zeros(),
+        },
+        confirmation_time: 0,
+    };
+    update.tx_update.anchors.insert((anchor, payjoin.tx.compute_txid()));
+    assert_eq!(missing_taproot_prevouts(&w, &update), []);
+}
+
+#[test]
+fn full_scan_finds_unverifiable_spends_past_the_lookahead() {
+    let owner = new_taproot_wallet();
+    let external = bdk_wallet::KeychainKind::External;
+    let _ = owner.inner.lock().unwrap().reveal_addresses_to(external, 39);
+    let payjoin = Payjoin::new(&owner);
+
+    let mut update = bdk_wallet::Update::default();
+    update.tx_update.txs = vec![Arc::new(payjoin.funding), Arc::new(payjoin.tx)];
+    let wallet = new_taproot_wallet();
+    let w = wallet.inner.lock().unwrap();
+    assert_eq!(crate::wallet::missing_taproot_prevouts(&w, &update), []);
+    update.last_active_indices.insert(external, 40);
+    let missing = crate::wallet::missing_taproot_prevouts(&w, &update);
+    assert_eq!(missing, [payjoin.foreign]);
+}
+
+#[test]
+fn rpc_txout_lookup_fails_when_an_output_is_not_found() {
+    use bdk_bitcoind_rpc::bitcoincore_rpc::{jsonrpc::serde, Error, RpcApi};
+
+    /// Answers `gettxout` for output 0, fails for output 1 and finds no other.
+    struct FakeNode;
+    impl RpcApi for FakeNode {
+        fn call<T: for<'a> serde::de::Deserialize<'a>>(
+            &self,
+            cmd: &str,
+            args: &[serde_json::Value],
+        ) -> Result<T, Error> {
+            assert_eq!(cmd, "gettxout");
+            assert_eq!(args[2], false);
+            let reply = match args[1].as_u64().unwrap() {
+                0 => serde_json::json!({
+                    "bestblock": "00".repeat(32),
+                    "confirmations": 1,
+                    "value": 0.0005,
+                    "scriptPubKey": { "asm": "1", "hex": "51" },
+                    "coinbase": false,
+                }),
+                1 => return Err(Error::UnexpectedStructure),
+                _ => serde_json::Value::Null,
+            };
+            Ok(serde_json::from_value(reply)?)
+        }
+    }
+
+    let [found, failing, unknown] = [0, 1, 2]
+        .map(|vout| bitcoin::OutPoint::new(bitcoin::Txid::from_byte_array([7; 32]), vout));
+    let lookup = |ops: &[_]| crate::wallet::fetch_confirmed_txouts(&FakeNode, ops.to_vec());
+    let expected = TxOut {
+        value: Amount::from_sat(50_000),
+        script_pubkey: bitcoin::ScriptBuf::from(vec![0x51]),
+    };
+    assert_eq!(lookup(&[found]).unwrap(), [(found, expected)]);
+    for op in [failing, unknown] {
+        assert!(matches!(lookup(&[found, op]), Err(BdkError::SyncFailed { .. })));
+    }
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -905,37 +1048,42 @@ fn within<T: Send + 'static>(secs: u64, f: impl FnOnce() -> T + Send + 'static) 
         .expect("call did not finish in time")
 }
 
-/// A fake Electrum server that answers the `server.version` handshake on each
-/// connection and then never answers again.
-fn stalling_electrum_server() -> String {
+/// A fake Electrum server. `answer` gets the method and params of each request
+/// after the handshake, and returns the result, the error, or `None` to stall.
+fn fake_electrum_server<F>(answer: F) -> String
+where
+    F: Fn(&str, &serde_json::Value) -> Option<Result<serde_json::Value, serde_json::Value>>
+        + Send
+        + Sync
+        + 'static,
+{
     use std::io::{BufRead, BufReader, Write};
 
+    let answer = Arc::new(answer);
     let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
     let url = format!("tcp://{}", listener.local_addr().unwrap());
     std::thread::spawn(move || {
         for stream in listener.incoming() {
             let Ok(mut stream) = stream else { break };
+            let answer = Arc::clone(&answer);
             std::thread::spawn(move || {
-                let mut reader = BufReader::new(stream.try_clone().unwrap());
-                let mut line = String::new();
-                if reader.read_line(&mut line).unwrap_or(0) == 0 {
-                    return;
-                }
-                let id = serde_json::from_str::<serde_json::Value>(&line)
-                    .ok()
-                    .and_then(|v| v.get("id").cloned())
-                    .unwrap_or_default();
-                let reply = serde_json::json!({
-                    "jsonrpc": "2.0",
-                    "id": id,
-                    "result": ["stall", "1.4"],
-                });
-                let _ = writeln!(stream, "{reply}");
-                loop {
-                    line.clear();
-                    if reader.read_line(&mut line).unwrap_or(0) == 0 {
-                        break;
-                    }
+                let reader = BufReader::new(stream.try_clone().unwrap());
+                for line in reader.lines() {
+                    let Ok(line) = line else { break };
+                    let request: serde_json::Value = serde_json::from_str(&line).unwrap();
+                    let method = request["method"].as_str().unwrap();
+                    let answer = match method {
+                        "server.version" => Some(Ok(serde_json::json!(["fake", "1.4"]))),
+                        _ => answer(method, &request["params"]),
+                    };
+                    let (key, value) = match answer {
+                        Some(Ok(result)) => ("result", result),
+                        Some(Err(error)) => ("error", error),
+                        None => continue,
+                    };
+                    let id = &request["id"];
+                    let reply = serde_json::json!({ "jsonrpc": "2.0", "id": id, key: value });
+                    let _ = writeln!(stream, "{reply}");
                 }
             });
         }
@@ -962,8 +1110,8 @@ fn electrum_timeout_unblocks_a_stalled_server() {
 
     // A server that stops answering after the handshake: the call fails and
     // releases the client.
-    let client =
-        Arc::new(ElectrumClient::with_options(stalling_electrum_server(), options).unwrap());
+    let stalling = fake_electrum_server(|_, _| None);
+    let client = Arc::new(ElectrumClient::with_options(stalling, options).unwrap());
     assert_eq!(client.batch_size, 4);
     let c = Arc::clone(&client);
     let stalled = within(15, move || {
@@ -971,6 +1119,193 @@ fn electrum_timeout_unblocks_a_stalled_server() {
     });
     assert!(stalled);
     assert!(client.inner.try_lock().is_ok());
+}
+
+/// A fake Electrum server at height 0.
+struct MempoolServer {
+    url: String,
+    /// Txids of the transactions requested so far.
+    requested: Arc<std::sync::Mutex<Vec<bitcoin::Txid>>>,
+    /// A transaction the server fails to return.
+    unavailable: Arc<std::sync::Mutex<Option<bitcoin::Txid>>>,
+}
+
+impl MempoolServer {
+    /// `mempool` is in the history of the scripts it pays to or spends from.
+    /// `others` can only be requested by txid, and no other transaction exists.
+    fn new(mempool: &[&bitcoin::Transaction], others: &[&bitcoin::Transaction]) -> Self {
+        use bitcoin::consensus::encode::serialize_hex;
+        use bitcoin::hashes::sha256;
+        use std::collections::{BTreeSet, HashMap};
+
+        let script_hash = |txout: &TxOut| {
+            let mut hash = sha256::Hash::hash(txout.script_pubkey.as_bytes()).to_byte_array();
+            hash.reverse();
+            serialize_hex(&hash)
+        };
+        let txs: HashMap<_, _> = mempool
+            .iter()
+            .chain(others)
+            .map(|tx| (tx.compute_txid(), (*tx).clone()))
+            .collect();
+        let mut history = HashMap::<String, BTreeSet<bitcoin::Txid>>::new();
+        for tx in mempool {
+            let spent = tx.input.iter().filter_map(|txin| {
+                let op = txin.previous_output;
+                txs.get(&op.txid)?.output.get(op.vout as usize)
+            });
+            for txout in tx.output.iter().chain(spent) {
+                let txids = history.entry(script_hash(txout)).or_default();
+                txids.insert(tx.compute_txid());
+            }
+        }
+
+        let requested = Arc::new(std::sync::Mutex::new(Vec::new()));
+        let unavailable = Arc::new(std::sync::Mutex::new(None));
+        let genesis = bitcoin::constants::genesis_block(bitcoin::Network::Regtest);
+        let genesis = serialize_hex(&genesis.header);
+        let (requests, missing) = (Arc::clone(&requested), Arc::clone(&unavailable));
+        let url = fake_electrum_server(move |method, params| {
+            Some(Ok(match method {
+                "blockchain.headers.subscribe" => {
+                    serde_json::json!({ "height": 0, "hex": genesis })
+                }
+                "blockchain.block.headers" => {
+                    serde_json::json!({ "count": 1, "max": 2016, "hex": genesis })
+                }
+                "blockchain.scripthash.get_history" => history
+                    .get(params[0].as_str().unwrap())
+                    .into_iter()
+                    .flatten()
+                    .map(|txid| serde_json::json!({ "height": 0, "tx_hash": txid, "fee": 1 }))
+                    .collect(),
+                "blockchain.transaction.get" => {
+                    let txid = params[0].as_str().unwrap().parse().unwrap();
+                    requests.lock().unwrap().push(txid);
+                    let available = *missing.lock().unwrap() != Some(txid);
+                    match txs.get(&txid).filter(|_| available) {
+                        Some(tx) => serde_json::json!(serialize_hex(tx)),
+                        None => {
+                            let error = "no such transaction";
+                            return Some(Err(serde_json::json!({ "code": 2, "message": error })));
+                        }
+                    }
+                }
+                other => panic!("unexpected request {other}"),
+            }))
+        });
+        Self {
+            url,
+            requested,
+            unavailable,
+        }
+    }
+
+    fn client(&self) -> Arc<ElectrumClient> {
+        Arc::new(ElectrumClient::new(self.url.clone()).unwrap())
+    }
+}
+
+#[test]
+fn electrum_syncs_fetch_each_foreign_prevout_once() {
+    let wallet = new_wallet();
+
+    // A payment to the wallet that spends the outputs of two foreign txs.
+    let mut payment = funding_tx(&mut wallet.inner.lock().unwrap(), 15_000, 0, 2);
+    let parents = [1, 2].map(|seed| {
+        let mut tx = payment.clone();
+        tx.input[0].previous_output.txid = bitcoin::Txid::from_byte_array([seed; 32]);
+        tx.output[0].value = Amount::from_sat(10_000);
+        tx.output[0].script_pubkey = bitcoin::ScriptBuf::new();
+        tx
+    });
+    payment.input = parents
+        .iter()
+        .map(|tx| TxIn {
+            previous_output: bitcoin::OutPoint::new(tx.compute_txid(), 0),
+            ..Default::default()
+        })
+        .collect();
+    let [first, second] = parents.each_ref().map(|tx| tx.compute_txid());
+    let txid = payment.compute_txid();
+
+    // Each sync uses a new client, as when the app passes a URL.
+    let server = MempoolServer::new(&[&payment], &[&parents[0], &parents[1]]);
+    let requested_parents = || {
+        let mut txids = std::mem::take(&mut *server.requested.lock().unwrap());
+        txids.retain(|requested| *requested != txid);
+        txids.sort();
+        txids
+    };
+
+    // An unavailable parent does not fail the sync, only the fee stays unknown.
+    *server.unavailable.lock().unwrap() = Some(second);
+    block_on(wallet.full_scan_with_electrum(server.client(), 5, None)).unwrap();
+    assert_eq!(requested_parents(), [first.min(second), first.max(second)]);
+    {
+        let w = wallet.inner.lock().unwrap();
+        assert!(w.get_tx(txid).is_some());
+        assert!(w.calculate_fee(&payment).is_err());
+    }
+
+    // The next sync only asks for the parent that is still missing.
+    *server.unavailable.lock().unwrap() = None;
+    block_on(wallet.sync_with_electrum(server.client(), 5, None)).unwrap();
+    assert_eq!(requested_parents(), [second]);
+
+    // Nothing is missing, so nothing is fetched again.
+    block_on(wallet.sync_with_electrum(server.client(), 5, None)).unwrap();
+    let request = SyncScriptsRequest {
+        txids: vec![txid.to_string()],
+        ..Default::default()
+    };
+    block_on(wallet.sync_scripts_with_electrum(server.client(), request, None)).unwrap();
+    assert_eq!(requested_parents(), []);
+
+    // The fetched outputs are in the database, so a restart does not lose them.
+    let mut w = wallet.inner.lock().unwrap();
+    let reopened = wallet.reload_for_recovery(&mut w, 0).unwrap();
+    assert_eq!(reopened.calculate_fee(&payment).unwrap().to_sat(), 5_000);
+}
+
+#[test]
+fn electrum_sync_fails_when_a_taproot_spend_cannot_be_verified() {
+    let owner = new_taproot_wallet();
+    let payjoin = Payjoin::new(&owner);
+    // Spends the change. Applying it without `payjoin.tx` would count both the
+    // funding and this change.
+    let child = {
+        let mut w = owner.inner.lock().unwrap();
+        w.insert_txout(payjoin.foreign, payjoin.foreign_parent.output[0].clone());
+        w.apply_unconfirmed_txs([(payjoin.tx.clone(), 2)]);
+        let recipient = payjoin.foreign_parent.output[0].script_pubkey.clone();
+        let mut builder = w.build_tx();
+        builder
+            .add_utxo(payjoin.change)
+            .unwrap()
+            .manually_selected_only()
+            .add_recipient(recipient, Amount::from_sat(5_000));
+        let mut psbt = builder.finish().unwrap();
+        let child = sign_trusting_witness_utxos(&w, &mut psbt);
+        w.apply_unconfirmed_txs([(child.clone(), 3)]);
+        child
+    };
+    let balance = |wallet: &Wallet| wallet.inner.lock().unwrap().balance().total();
+
+    let server = MempoolServer::new(
+        &[&payjoin.funding, &payjoin.tx, &child],
+        &[&payjoin.foreign_parent],
+    );
+    let wallet = new_taproot_wallet();
+    *server.unavailable.lock().unwrap() = Some(payjoin.foreign.txid);
+    let err = block_on(wallet.full_scan_with_electrum(server.client(), 5, None)).unwrap_err();
+    assert!(err.to_string().contains(&payjoin.foreign.to_string()), "{err}");
+    assert_eq!(wallet.inner.lock().unwrap().transactions().count(), 0);
+
+    *server.unavailable.lock().unwrap() = None;
+    block_on(wallet.full_scan_with_electrum(server.client(), 5, None)).unwrap();
+    assert_eq!(wallet.inner.lock().unwrap().transactions().count(), 3);
+    assert_eq!(balance(&wallet), balance(&owner));
 }
 
 #[test]
