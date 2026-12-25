@@ -29,6 +29,7 @@ Security fixes from `bdk_wallet` 3.2.1, working progress inspectors and more rel
 - Native memory leak on each Kyoto info and warning message
 - Progress inspectors work. Before, every sync or full scan that was given one failed with "Cannot lower this object to a pointer"
 - `BdkRpcClient.getBlockHeight` and `BdkWallet.broadcastWithRpc` no longer wait for a running `BdkWallet.syncWithRpc` on the same client
+- `BdkWallet.syncWithRpc` saves the blocks it has synced even if reading the mempool then fails
 
 ## [0.9.0] - 2026-12-09
 
