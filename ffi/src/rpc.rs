@@ -1,5 +1,4 @@
 use std::path::PathBuf;
-use std::sync::Mutex;
 
 use bdk_bitcoind_rpc::bitcoincore_rpc::{Auth, Client, RpcApi};
 
@@ -15,7 +14,7 @@ use crate::error::BdkError;
 /// [`Wallet::broadcast_with_rpc`].
 #[derive(uniffi::Object)]
 pub struct RpcClient {
-    pub(crate) inner: Mutex<Client>,
+    pub(crate) inner: Client,
 }
 
 #[uniffi::export]
@@ -44,18 +43,18 @@ impl RpcClient {
             message: format!("Failed to connect to Bitcoin Core RPC '{}': {}", url, e),
         })?;
 
-        Ok(Self {
-            inner: Mutex::new(client),
-        })
+        Ok(Self { inner: client })
     }
 
     /// The node's current chain-tip height. Blocks the calling thread on a
     /// single RPC round-trip (fast against a local node).
     pub fn get_block_height(&self) -> Result<u32, BdkError> {
-        let client = self.inner.lock().unwrap();
-        let height = client.get_block_count().map_err(|e| BdkError::SyncFailed {
-            message: format!("RPC get_block_count failed: {}", e),
-        })?;
+        let height = self
+            .inner
+            .get_block_count()
+            .map_err(|e| BdkError::SyncFailed {
+                message: format!("RPC get_block_count failed: {}", e),
+            })?;
         Ok(height as u32)
     }
 }

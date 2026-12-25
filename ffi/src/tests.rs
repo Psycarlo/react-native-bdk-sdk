@@ -1115,10 +1115,10 @@ fn electrum_timeout_unblocks_a_stalled_server() {
     assert_eq!(client.batch_size, 4);
     let c = Arc::clone(&client);
     let stalled = within(15, move || {
-        c.inner.lock().unwrap().inner.server_features().is_err()
+        c.lock().inner.server_features().is_err()
     });
     assert!(stalled);
-    assert!(client.inner.try_lock().is_ok());
+    within(1, move || drop(client.lock()));
 }
 
 /// A fake Electrum server at height 0.
@@ -1306,6 +1306,114 @@ fn electrum_sync_fails_when_a_taproot_spend_cannot_be_verified() {
     block_on(wallet.full_scan_with_electrum(server.client(), 5, None)).unwrap();
     assert_eq!(wallet.inner.lock().unwrap().transactions().count(), 3);
     assert_eq!(balance(&wallet), balance(&owner));
+}
+
+/// Calls the closure on every progress report.
+struct Inspector<F>(F);
+
+impl<F: Fn() + Send + Sync> SyncProgressInspector for Inspector<F> {
+    fn inspect(&self, _consumed: u64, _total: u64) {
+        (self.0)()
+    }
+}
+
+impl<F: Fn() + Send + Sync> RpcSyncProgressInspector for Inspector<F> {
+    fn inspect(&self, _current_height: u32, _tip_height: u32) {
+        (self.0)()
+    }
+}
+
+/// A fake Bitcoin Core node whose chain is only the regtest genesis block.
+fn fake_bitcoin_node() -> String {
+    use std::io::{BufRead, BufReader, Read, Write};
+
+    let genesis = bitcoin::constants::genesis_block(bitcoin::Network::Regtest);
+    let block_info = serde_json::json!({
+        "hash": genesis.block_hash(),
+        "confirmations": 1,
+        "size": 285,
+        "weight": 1140,
+        "height": 0,
+        "version": 1,
+        "merkleroot": genesis.header.merkle_root,
+        "tx": [genesis.txdata[0].compute_txid()],
+        "time": genesis.header.time,
+        "nonce": genesis.header.nonce,
+        "bits": "207fffff",
+        "difficulty": 0.0,
+        "chainwork": "02",
+        "nTx": 1,
+    });
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let url = format!("http://{}", listener.local_addr().unwrap());
+    std::thread::spawn(move || {
+        for stream in listener.incoming() {
+            let Ok(mut stream) = stream else { break };
+            let mut reader = BufReader::new(stream.try_clone().unwrap());
+            let mut length = 0;
+            let mut line = String::new();
+            while reader.read_line(&mut line).is_ok_and(|read| read > 0) {
+                let header = line.trim().to_lowercase();
+                line.clear();
+                if let Some(value) = header.strip_prefix("content-length:") {
+                    length = value.trim().parse().unwrap();
+                }
+                if !header.is_empty() {
+                    continue;
+                }
+                let mut body = vec![0; length];
+                reader.read_exact(&mut body).unwrap();
+                let request: serde_json::Value = serde_json::from_slice(&body).unwrap();
+                let result = match request["method"].as_str().unwrap() {
+                    "getblockcount" => serde_json::json!(0),
+                    "getblock" => block_info.clone(),
+                    other => panic!("unexpected request {other}"),
+                };
+                let id = &request["id"];
+                let reply = serde_json::json!({ "result": result, "error": null, "id": id });
+                let reply = reply.to_string();
+                let length = reply.len();
+                let _ = write!(stream, "HTTP/1.1 200 OK\r\nContent-Length: {length}\r\n\r\n{reply}");
+            }
+        }
+    });
+    url
+}
+
+#[test]
+fn rpc_client_can_be_used_while_an_inspector_runs() {
+    let client = Arc::new(RpcClient::new(fake_bitcoin_node(), None, None, None).unwrap());
+    let heights = Arc::new(std::sync::Mutex::new(Vec::new()));
+
+    let (c, seen) = (Arc::clone(&client), Arc::clone(&heights));
+    let inspector = Arc::new(Inspector(move || {
+        seen.lock().unwrap().push(c.get_block_height().unwrap());
+    }));
+    within(15, move || {
+        block_on(new_wallet().sync_with_rpc(client, 0, false, Some(inspector)))
+    })
+    .unwrap();
+    assert_eq!(*heights.lock().unwrap(), [0]);
+}
+
+#[test]
+fn an_inspector_that_throws_does_not_break_the_client() {
+    let wallet = new_wallet();
+    let throwing = || Arc::new(Inspector(|| panic!("inspector failed")));
+
+    let _ = wallet.next_unused_address(KeychainKind::External);
+    let electrum = MempoolServer::new(&[], &[]).client();
+    let sync = |inspector| block_on(wallet.sync_with_electrum(Arc::clone(&electrum), 5, inspector));
+    assert!(sync(Some(throwing())).is_err());
+    sync(None).unwrap();
+
+    let rpc = Arc::new(RpcClient::new(fake_bitcoin_node(), None, None, None).unwrap());
+    let sync = |inspector| {
+        let wallet = Arc::clone(&wallet);
+        block_on(wallet.sync_with_rpc(Arc::clone(&rpc), 0, false, inspector))
+    };
+    assert!(sync(Some(throwing())).is_err());
+    sync(None).unwrap();
 }
 
 #[test]

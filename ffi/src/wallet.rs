@@ -438,7 +438,7 @@ impl Wallet {
 
         let update = crate::run_async(async move {
             tokio::task::spawn_blocking(move || {
-                let c = client.inner.lock().unwrap();
+                let c = client.lock();
                 let mut update = c
                     .full_scan(request, stop_gap as usize, client.batch_size, false)
                     .map_err(|e| BdkError::SyncFailed {
@@ -477,7 +477,7 @@ impl Wallet {
 
         let update = crate::run_async(async move {
             tokio::task::spawn_blocking(move || {
-                let c = client.inner.lock().unwrap();
+                let c = client.lock();
                 let mut update = c
                     .sync(request, client.batch_size, false)
                     .map_err(|e| BdkError::SyncFailed {
@@ -577,7 +577,7 @@ impl Wallet {
 
         let update = crate::run_async(async move {
             tokio::task::spawn_blocking(move || {
-                let c = client.inner.lock().unwrap();
+                let c = client.lock();
                 let mut update = c
                     .sync(request, client.batch_size, false)
                     .map_err(|e| BdkError::SyncFailed {
@@ -626,7 +626,7 @@ impl Wallet {
 
         crate::run_async(async move {
             tokio::task::spawn_blocking(move || {
-                let rpc = client.inner.lock().unwrap();
+                let rpc = &client.inner;
 
                 // The node's tip is the denominator for a real progress fraction.
                 let tip_height = rpc.get_block_count().map_err(|e| BdkError::SyncFailed {
@@ -638,7 +638,7 @@ impl Wallet {
                 let stride = (tip_height.saturating_sub(start_height) / 1000).max(1);
 
                 let mut emitter = Emitter::new(
-                    &*rpc,
+                    rpc,
                     last_cp,
                     start_height,
                     core::iter::empty::<Arc<bitcoin::Transaction>>(),
@@ -680,7 +680,7 @@ impl Wallet {
                         let w = self.inner.lock().unwrap();
                         missing_taproot_prevouts(&w, &update)
                     };
-                    let prevouts = fetch_confirmed_txouts(&*rpc, missing)?;
+                    let prevouts = fetch_confirmed_txouts(rpc, missing)?;
 
                     let mut w = self.inner.lock().unwrap();
                     for (op, txout) in prevouts {
@@ -778,7 +778,7 @@ impl Wallet {
         crate::run_async(async move {
             tokio::task::spawn_blocking(move || {
                 use bdk_electrum::electrum_client::ElectrumApi;
-                let c = client.inner.lock().unwrap();
+                let c = client.lock();
                 c.inner
                     .transaction_broadcast(&tx)
                     .map_err(|e| BdkError::BroadcastFailed {
@@ -816,8 +816,9 @@ impl Wallet {
         crate::run_async(async move {
             tokio::task::spawn_blocking(move || {
                 use bdk_bitcoind_rpc::bitcoincore_rpc::RpcApi;
-                let c = client.inner.lock().unwrap();
-                c.send_raw_transaction(&tx)
+                client
+                    .inner
+                    .send_raw_transaction(&tx)
                     .map_err(|e| BdkError::BroadcastFailed {
                         message: format!("RPC broadcast failed: {}", e),
                     })?;
@@ -931,7 +932,7 @@ impl Wallet {
         crate::run_async(async move {
             tokio::task::spawn_blocking(move || {
                 use bdk_electrum::electrum_client::ElectrumApi;
-                let c = client.inner.lock().unwrap();
+                let c = client.lock();
                 c.inner
                     .transaction_broadcast(&tx)
                     .map_err(|e| BdkError::BroadcastFailed {
@@ -962,7 +963,7 @@ impl Wallet {
         crate::run_async(async move {
             tokio::task::spawn_blocking(move || {
                 use bdk_electrum::electrum_client::ElectrumApi;
-                let c = client.inner.lock().unwrap();
+                let c = client.lock();
                 c.inner
                     .transaction_broadcast(&tx)
                     .map_err(|e| BdkError::BroadcastFailed {

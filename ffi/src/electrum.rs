@@ -1,5 +1,5 @@
 use std::collections::HashSet;
-use std::sync::Mutex;
+use std::sync::{Mutex, MutexGuard, PoisonError};
 use std::time::Duration;
 
 use bdk_electrum::electrum_client::{Client, ConfigBuilder, Error};
@@ -42,7 +42,7 @@ impl Default for ElectrumClientOptions {
 /// Create once, pass to multiple wallet methods to avoid reconnecting each time.
 #[derive(uniffi::Object)]
 pub struct ElectrumClient {
-    pub(crate) inner: Mutex<BdkElectrumClient<Client>>,
+    inner: Mutex<BdkElectrumClient<Client>>,
     pub(crate) batch_size: usize,
 }
 
@@ -70,6 +70,14 @@ impl ElectrumClient {
             inner: Mutex::new(BdkElectrumClient::new(raw)),
             batch_size,
         })
+    }
+}
+
+impl ElectrumClient {
+    /// Waits for calls that already use the client. An inspector that throws
+    /// panics during a sync, which leaves the client usable, so ignore that.
+    pub(crate) fn lock(&self) -> MutexGuard<'_, BdkElectrumClient<Client>> {
+        self.inner.lock().unwrap_or_else(PoisonError::into_inner)
     }
 }
 
