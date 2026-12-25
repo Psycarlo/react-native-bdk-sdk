@@ -27,6 +27,8 @@ Security fixes from `bdk_wallet` 3.2.1 and more reliable Kyoto recovery. No API 
 
 - Kyoto recovery keeps looking past `usedScriptIndex`: after each used address it finds, it checks the next `usedScriptIndex + 1` (at least 25)
 - Native memory leak on each Kyoto info and warning message
+- Progress inspectors work. Before, every sync or full scan that was given one failed with "Cannot lower this object to a pointer"
+- `BdkRpcClient.getBlockHeight` and `BdkWallet.broadcastWithRpc` no longer wait for a running `BdkWallet.syncWithRpc` on the same client
 
 ## [0.9.0] - 2026-12-09
 

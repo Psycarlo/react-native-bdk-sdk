@@ -38,6 +38,7 @@ import type {
   TxOrdering,
 } from './generated/bdk_ffi';
 
+import './callbacks';
 import {
   ElectrumClient,
   EsploraClient,
@@ -365,24 +366,31 @@ function toAsyncOpts(
 
 // Bridge the number-friendly inspector callbacks to the bigint-based FFI ones.
 // Counts here fit comfortably in a JS number (well under 2^53), so the bigint
-// → number conversion is lossless.
+// → number conversion is lossless. An aborted Electrum call keeps running for a
+// while in Rust, so stop reporting its progress.
 function adaptSyncInspector(
-  inspector?: SyncProgressInspectorN
+  inspector?: SyncProgressInspectorN,
+  options?: SyncOptions
 ): SyncProgressInspector | undefined {
   if (!inspector) return undefined;
   return {
-    inspect: (consumed, total) =>
-      inspector.inspect(Number(consumed), Number(total)),
+    inspect: (consumed, total) => {
+      if (options?.signal?.aborted) return;
+      inspector.inspect(Number(consumed), Number(total));
+    },
   };
 }
 
 function adaptFullScanInspector(
-  inspector?: FullScanProgressInspectorN
+  inspector?: FullScanProgressInspectorN,
+  options?: SyncOptions
 ): FullScanProgressInspector | undefined {
   if (!inspector) return undefined;
   return {
-    inspect: (keychain, index, visited) =>
-      inspector.inspect(keychain, index, Number(visited)),
+    inspect: (keychain, index, visited) => {
+      if (options?.signal?.aborted) return;
+      inspector.inspect(keychain, index, Number(visited));
+    },
   };
 }
 
@@ -720,7 +728,7 @@ export class BdkWallet {
     return this.inner.fullScanWithEsplora(
       resolveEsplora(client),
       BigInt(stopGap),
-      adaptFullScanInspector(inspector),
+      adaptFullScanInspector(inspector, options),
       toAsyncOpts(options)
     );
   }
@@ -734,7 +742,7 @@ export class BdkWallet {
     return this.inner.syncWithEsplora(
       resolveEsplora(client),
       BigInt(stopGap),
-      adaptSyncInspector(inspector),
+      adaptSyncInspector(inspector, options),
       toAsyncOpts(options)
     );
   }
@@ -750,7 +758,7 @@ export class BdkWallet {
     return this.inner.fullScanWithElectrum(
       resolveElectrum(client),
       BigInt(stopGap),
-      adaptFullScanInspector(inspector),
+      adaptFullScanInspector(inspector, options),
       toAsyncOpts(options)
     );
   }
@@ -764,7 +772,7 @@ export class BdkWallet {
     return this.inner.syncWithElectrum(
       resolveElectrum(client),
       BigInt(stopGap),
-      adaptSyncInspector(inspector),
+      adaptSyncInspector(inspector, options),
       toAsyncOpts(options)
     );
   }
@@ -800,7 +808,7 @@ export class BdkWallet {
     return this.inner.syncScriptsWithEsplora(
       resolveEsplora(client),
       request,
-      adaptSyncInspector(inspector),
+      adaptSyncInspector(inspector, options),
       toAsyncOpts(options)
     );
   }
@@ -815,7 +823,7 @@ export class BdkWallet {
     return this.inner.syncScriptsWithElectrum(
       resolveElectrum(client),
       request,
-      adaptSyncInspector(inspector),
+      adaptSyncInspector(inspector, options),
       toAsyncOpts(options)
     );
   }

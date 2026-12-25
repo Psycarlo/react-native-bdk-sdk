@@ -9,6 +9,7 @@
  * the entire Bitcoin supply in satoshis (2.1 quadrillion).
  */
 import type { AddressInfo, BlockId, ChangeSpendPolicy, Condition, CreatePsbtResult, DerivationInfo, ElectrumClientLike, EsploraClientLike, FinalizePsbtOutcome, KeychainInfo, KeychainKind, KyotoClientLike, KyotoNodeEventHandler, KyotoScanType, Network, OutPoint, PsbtLike, RevealedScript, RpcClientLike, SelectionStrategy, SpendAssets, SyncScriptsRequest, TxOrdering } from './generated/bdk_ffi';
+import './callbacks';
 import { PsbtParams, TxBuilder, Wallet } from './generated/bdk_ffi';
 export type BalanceN = {
     immature: number;
