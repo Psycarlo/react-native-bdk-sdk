@@ -17,12 +17,13 @@ Security fixes from `bdk_wallet` 3.2.1 and more reliable Kyoto recovery. No brea
 ### Changed
 
 - Bumped `bdk_kyoto` to 0.19.0
-- Electrum syncs also fetch the outputs spent by new wallet transactions, so the fee of received transactions is known. The first sync of a wallet makes more requests
-- `KyotoNodeEventHandler.onInfo` reports block heights instead of "Percent complete" messages
+- Electrum syncs also fetch the outputs that new wallet transactions spend, so the fee of received transactions is known. The first sync after updating makes an extra request for each foreign transaction the wallet's history spends from
+- Electrum and Bitcoin Core RPC syncs fail with `BdkError.SyncFailed` if they can't get the data to verify an unconfirmed transaction that spends the wallet's taproot coins together with someone else's (e.g. a payjoin). Try again, or wait until it confirms
+- `KyotoNodeEventHandler.onInfo` no longer sends "Percent complete" messages. It reports heights instead: new chain heights, filter headers and every 1000th filter
 
 ### Fixed
 
-- Kyoto recovery finds payments to addresses past `usedScriptIndex`: it also checks the same number of addresses (at least 25) past every used one it finds
+- Kyoto recovery keeps looking past `usedScriptIndex`: after each used address it finds, it checks the next `usedScriptIndex + 1` (at least 25)
 
 ## [0.9.0] - 2026-12-09
 
