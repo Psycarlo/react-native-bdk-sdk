@@ -21,6 +21,12 @@ use crate::psbt_params::{CreatePsbtResult, PsbtParams};
 use crate::rpc::RpcClient;
 use crate::types::*;
 
+/// Have Electrum syncs also fetch the outputs that wallet transactions spend.
+/// `bdk_wallet` needs them to verify unconfirmed taproot spends with foreign
+/// inputs, which it otherwise drops, and to calculate the fee of transactions
+/// with inputs the wallet does not own.
+const FETCH_PREV_TXOUTS: bool = true;
+
 #[derive(uniffi::Object)]
 pub struct Wallet {
     pub(crate) inner: Mutex<PersistedWallet<Connection>>,
@@ -436,7 +442,7 @@ impl Wallet {
         let update = crate::run_async(async move {
             tokio::task::spawn_blocking(move || {
                 let c = client.inner.lock().unwrap();
-                c.full_scan(request, stop_gap as usize, client.batch_size, false)
+                c.full_scan(request, stop_gap as usize, client.batch_size, FETCH_PREV_TXOUTS)
                     .map_err(|e| BdkError::SyncFailed {
                         message: format!("Electrum full scan failed: {}", e),
                     })
@@ -474,7 +480,7 @@ impl Wallet {
         let update = crate::run_async(async move {
             tokio::task::spawn_blocking(move || {
                 let c = client.inner.lock().unwrap();
-                c.sync(request, client.batch_size, false)
+                c.sync(request, client.batch_size, FETCH_PREV_TXOUTS)
                     .map_err(|e| BdkError::SyncFailed {
                         message: format!("Electrum sync failed: {}", e),
                     })
@@ -573,7 +579,7 @@ impl Wallet {
         let update = crate::run_async(async move {
             tokio::task::spawn_blocking(move || {
                 let c = client.inner.lock().unwrap();
-                c.sync(request, client.batch_size, false)
+                c.sync(request, client.batch_size, FETCH_PREV_TXOUTS)
                     .map_err(|e| BdkError::SyncFailed {
                         message: format!("Electrum sync failed: {}", e),
                     })
