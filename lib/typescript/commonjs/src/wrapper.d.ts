@@ -27,7 +27,8 @@ export type ConfirmationBlockTimeN = {
 /**
  * Number-friendly sync progress callback. `consumed` items processed out of
  * `total` items in the request — `consumed / total` is a completion fraction.
- * Called from a background thread; keep it fast and non-blocking.
+ * Called from a background thread; keep it fast and non-blocking. The sync
+ * fails if it throws.
  */
 export type SyncProgressInspectorN = {
     inspect(consumed: number, total: number): void;
@@ -36,6 +37,7 @@ export type SyncProgressInspectorN = {
  * Number-friendly full-scan progress callback. A full scan has no fixed total
  * (stop-gap driven), so only the running `visited` count of scripts is given,
  * not a fraction. Called from a background thread; keep it fast and non-blocking.
+ * The scan fails if it throws.
  */
 export type FullScanProgressInspectorN = {
     inspect(keychain: KeychainKind, index: number, visited: number): void;
@@ -53,6 +55,7 @@ export type RpcSyncProgressN = {
  * Number-friendly RPC sync progress callback. Unlike Electrum/Esplora, an RPC
  * sync walks blocks toward a known tip, so `progress` is a real fraction (not a
  * raw count). Called from a background thread; keep it fast and non-blocking.
+ * The sync fails if it throws.
  */
 export type RpcSyncProgressInspectorN = {
     inspect(progress: RpcSyncProgressN): void;

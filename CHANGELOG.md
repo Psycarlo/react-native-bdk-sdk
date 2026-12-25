@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-Security fixes from `bdk_wallet` 3.2.1 and more reliable Kyoto recovery. No API changes, but React Native 0.75 or later is now required.
+Security fixes from `bdk_wallet` 3.2.1, working progress inspectors and more reliable Kyoto recovery. No API changes, but React Native 0.75 or later is now required.
 
 ### Security
 
