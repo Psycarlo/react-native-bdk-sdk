@@ -1,4 +1,4 @@
-import { type UniffiByteArray, type UniffiGcObject, type UniffiHandle, Cursor, FfiConverterObject, FfiConverterObjectWithCallbacks, UniffiAbstractObject, destructorGuardSymbol, pointerLiteralSymbol, uniffiTypeNameSymbol } from "@ubjs/core";
+import { type Cursor as UniffiCursor, type UniffiByteArray, type UniffiGcObject, type UniffiHandle, FfiConverterObject, FfiConverterObjectWithCallbacks, UniffiAbstractObject, destructorGuardSymbol, pointerLiteralSymbol, uniffiTypeNameSymbol } from "@ubjs/core";
 /**
  * Convert a scriptPubKey (hex) to an address string for the given network.
  * Returns the address string, or an error if the script cannot be converted.
@@ -6279,108 +6279,108 @@ declare const _default: Readonly<{
     initialize: typeof uniffiEnsureInitialized;
     converters: {
         FfiConverterTypeAddressInfo: {
-            readFromCursor(c: Cursor): AddressInfo;
-            writeIntoCursor(value: AddressInfo, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): AddressInfo;
+            writeIntoCursor(value: AddressInfo, c: UniffiCursor): void;
             allocationSize(value: AddressInfo): number;
             lift(value: UniffiByteArray): AddressInfo;
             lower(value: AddressInfo, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeBalance: {
-            readFromCursor(c: Cursor): Balance;
-            writeIntoCursor(value: Balance, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): Balance;
+            writeIntoCursor(value: Balance, c: UniffiCursor): void;
             allocationSize(value: Balance): number;
             lift(value: UniffiByteArray): Balance;
             lower(value: Balance, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeBdkError: {
-            readFromCursor(c: Cursor): BdkError;
-            writeIntoCursor(value: BdkError, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): BdkError;
+            writeIntoCursor(value: BdkError, c: UniffiCursor): void;
             allocationSize(value: BdkError): number;
             lift(value: UniffiByteArray): BdkError;
             lower(value: BdkError, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeBlockId: {
-            readFromCursor(c: Cursor): BlockId;
-            writeIntoCursor(value: BlockId, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): BlockId;
+            writeIntoCursor(value: BlockId, c: UniffiCursor): void;
             allocationSize(value: BlockId): number;
             lift(value: UniffiByteArray): BlockId;
             lower(value: BlockId, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeChangeSpendPolicy: {
-            readFromCursor(c: Cursor): ChangeSpendPolicy;
-            writeIntoCursor(value: ChangeSpendPolicy, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): ChangeSpendPolicy;
+            writeIntoCursor(value: ChangeSpendPolicy, c: UniffiCursor): void;
             allocationSize(value: ChangeSpendPolicy): number;
             lift(value: UniffiByteArray): ChangeSpendPolicy;
             lower(value: ChangeSpendPolicy, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeCondition: {
-            readFromCursor(c: Cursor): Condition;
-            writeIntoCursor(value: Condition, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): Condition;
+            writeIntoCursor(value: Condition, c: UniffiCursor): void;
             allocationSize(value: Condition): number;
             lift(value: UniffiByteArray): Condition;
             lower(value: Condition, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeConfirmationBlockTime: {
-            readFromCursor(c: Cursor): ConfirmationBlockTime;
-            writeIntoCursor(value: ConfirmationBlockTime, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): ConfirmationBlockTime;
+            writeIntoCursor(value: ConfirmationBlockTime, c: UniffiCursor): void;
             allocationSize(value: ConfirmationBlockTime): number;
             lift(value: UniffiByteArray): ConfirmationBlockTime;
             lower(value: ConfirmationBlockTime, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeCreatePsbtResult: {
-            readFromCursor(c: Cursor): CreatePsbtResult;
-            writeIntoCursor(value: CreatePsbtResult, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): CreatePsbtResult;
+            writeIntoCursor(value: CreatePsbtResult, c: UniffiCursor): void;
             allocationSize(value: CreatePsbtResult): number;
             lift(value: UniffiByteArray): CreatePsbtResult;
             lower(value: CreatePsbtResult, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeDerivationInfo: {
-            readFromCursor(c: Cursor): DerivationInfo;
-            writeIntoCursor(value: DerivationInfo, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): DerivationInfo;
+            writeIntoCursor(value: DerivationInfo, c: UniffiCursor): void;
             allocationSize(value: DerivationInfo): number;
             lift(value: UniffiByteArray): DerivationInfo;
             lower(value: DerivationInfo, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeDescriptorTemplate: {
-            readFromCursor(c: Cursor): DescriptorTemplate;
-            writeIntoCursor(value: DescriptorTemplate, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): DescriptorTemplate;
+            writeIntoCursor(value: DescriptorTemplate, c: UniffiCursor): void;
             allocationSize(value: DescriptorTemplate): number;
             lift(value: UniffiByteArray): DescriptorTemplate;
             lower(value: DescriptorTemplate, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeElectrumClient: FfiConverterObject<ElectrumClientLike>;
         FfiConverterTypeElectrumClientOptions: {
-            readFromCursor(c: Cursor): ElectrumClientOptions;
-            writeIntoCursor(value: ElectrumClientOptions, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): ElectrumClientOptions;
+            writeIntoCursor(value: ElectrumClientOptions, c: UniffiCursor): void;
             allocationSize(value: ElectrumClientOptions): number;
             lift(value: UniffiByteArray): ElectrumClientOptions;
             lower(value: ElectrumClientOptions, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeEsploraClient: FfiConverterObject<EsploraClientLike>;
         FfiConverterTypeEsploraClientOptions: {
-            readFromCursor(c: Cursor): EsploraClientOptions;
-            writeIntoCursor(value: EsploraClientOptions, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): EsploraClientOptions;
+            writeIntoCursor(value: EsploraClientOptions, c: UniffiCursor): void;
             allocationSize(value: EsploraClientOptions): number;
             lift(value: UniffiByteArray): EsploraClientOptions;
             lower(value: EsploraClientOptions, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeFinalizeInputOutcome: {
-            readFromCursor(c: Cursor): FinalizeInputOutcome;
-            writeIntoCursor(value: FinalizeInputOutcome, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): FinalizeInputOutcome;
+            writeIntoCursor(value: FinalizeInputOutcome, c: UniffiCursor): void;
             allocationSize(value: FinalizeInputOutcome): number;
             lift(value: UniffiByteArray): FinalizeInputOutcome;
             lower(value: FinalizeInputOutcome, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeFinalizeInputResult: {
-            readFromCursor(c: Cursor): FinalizeInputResult;
-            writeIntoCursor(value: FinalizeInputResult, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): FinalizeInputResult;
+            writeIntoCursor(value: FinalizeInputResult, c: UniffiCursor): void;
             allocationSize(value: FinalizeInputResult): number;
             lift(value: UniffiByteArray): FinalizeInputResult;
             lower(value: FinalizeInputResult, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeFinalizePsbtOutcome: {
-            readFromCursor(c: Cursor): FinalizePsbtOutcome;
-            writeIntoCursor(value: FinalizePsbtOutcome, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): FinalizePsbtOutcome;
+            writeIntoCursor(value: FinalizePsbtOutcome, c: UniffiCursor): void;
             allocationSize(value: FinalizePsbtOutcome): number;
             lift(value: UniffiByteArray): FinalizePsbtOutcome;
             lower(value: FinalizePsbtOutcome, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
@@ -6388,15 +6388,15 @@ declare const _default: Readonly<{
         FfiConverterTypeFinalizer: FfiConverterObject<FinalizerLike>;
         FfiConverterTypeFullScanProgressInspector: FfiConverterObjectWithCallbacks<FullScanProgressInspector>;
         FfiConverterTypeKeychainInfo: {
-            readFromCursor(c: Cursor): KeychainInfo;
-            writeIntoCursor(value: KeychainInfo, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): KeychainInfo;
+            writeIntoCursor(value: KeychainInfo, c: UniffiCursor): void;
             allocationSize(value: KeychainInfo): number;
             lift(value: UniffiByteArray): KeychainInfo;
             lower(value: KeychainInfo, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeKeychainKind: {
-            readFromCursor(c: Cursor): KeychainKind;
-            writeIntoCursor(value: KeychainKind, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): KeychainKind;
+            writeIntoCursor(value: KeychainKind, c: UniffiCursor): void;
             allocationSize(value: KeychainKind): number;
             lift(value: UniffiByteArray): KeychainKind;
             lower(value: KeychainKind, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
@@ -6404,44 +6404,44 @@ declare const _default: Readonly<{
         FfiConverterTypeKyotoClient: FfiConverterObject<KyotoClientLike>;
         FfiConverterTypeKyotoNodeEventHandler: FfiConverterObjectWithCallbacks<KyotoNodeEventHandler>;
         FfiConverterTypeKyotoRecoveryStart: {
-            readFromCursor(c: Cursor): KyotoRecoveryStart;
-            writeIntoCursor(value: KyotoRecoveryStart, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): KyotoRecoveryStart;
+            writeIntoCursor(value: KyotoRecoveryStart, c: UniffiCursor): void;
             allocationSize(value: KyotoRecoveryStart): number;
             lift(value: UniffiByteArray): KyotoRecoveryStart;
             lower(value: KyotoRecoveryStart, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeKyotoScanType: {
-            readFromCursor(c: Cursor): KyotoScanType;
-            writeIntoCursor(value: KyotoScanType, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): KyotoScanType;
+            writeIntoCursor(value: KyotoScanType, c: UniffiCursor): void;
             allocationSize(value: KyotoScanType): number;
             lift(value: UniffiByteArray): KyotoScanType;
             lower(value: KyotoScanType, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeLanguage: {
-            readFromCursor(c: Cursor): Language;
-            writeIntoCursor(value: Language, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): Language;
+            writeIntoCursor(value: Language, c: UniffiCursor): void;
             allocationSize(value: Language): number;
             lift(value: UniffiByteArray): Language;
             lower(value: Language, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeLocalOutput: {
-            readFromCursor(c: Cursor): LocalOutput;
-            writeIntoCursor(value: LocalOutput, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): LocalOutput;
+            writeIntoCursor(value: LocalOutput, c: UniffiCursor): void;
             allocationSize(value: LocalOutput): number;
             lift(value: UniffiByteArray): LocalOutput;
             lower(value: LocalOutput, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeMnemonic: FfiConverterObject<MnemonicLike>;
         FfiConverterTypeNetwork: {
-            readFromCursor(c: Cursor): Network;
-            writeIntoCursor(value: Network, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): Network;
+            writeIntoCursor(value: Network, c: UniffiCursor): void;
             allocationSize(value: Network): number;
             lift(value: UniffiByteArray): Network;
             lower(value: Network, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeOutPoint: {
-            readFromCursor(c: Cursor): OutPoint;
-            writeIntoCursor(value: OutPoint, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): OutPoint;
+            writeIntoCursor(value: OutPoint, c: UniffiCursor): void;
             allocationSize(value: OutPoint): number;
             lift(value: UniffiByteArray): OutPoint;
             lower(value: OutPoint, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
@@ -6449,15 +6449,15 @@ declare const _default: Readonly<{
         FfiConverterTypePsbt: FfiConverterObject<PsbtLike>;
         FfiConverterTypePsbtParams: FfiConverterObject<PsbtParamsLike>;
         FfiConverterTypeRecipient: {
-            readFromCursor(c: Cursor): Recipient;
-            writeIntoCursor(value: Recipient, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): Recipient;
+            writeIntoCursor(value: Recipient, c: UniffiCursor): void;
             allocationSize(value: Recipient): number;
             lift(value: UniffiByteArray): Recipient;
             lower(value: Recipient, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeRevealedScript: {
-            readFromCursor(c: Cursor): RevealedScript;
-            writeIntoCursor(value: RevealedScript, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): RevealedScript;
+            writeIntoCursor(value: RevealedScript, c: UniffiCursor): void;
             allocationSize(value: RevealedScript): number;
             lift(value: UniffiByteArray): RevealedScript;
             lower(value: RevealedScript, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
@@ -6465,88 +6465,88 @@ declare const _default: Readonly<{
         FfiConverterTypeRpcClient: FfiConverterObject<RpcClientLike>;
         FfiConverterTypeRpcSyncProgressInspector: FfiConverterObjectWithCallbacks<RpcSyncProgressInspector>;
         FfiConverterTypeScriptPosition: {
-            readFromCursor(c: Cursor): ScriptPosition;
-            writeIntoCursor(value: ScriptPosition, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): ScriptPosition;
+            writeIntoCursor(value: ScriptPosition, c: UniffiCursor): void;
             allocationSize(value: ScriptPosition): number;
             lift(value: UniffiByteArray): ScriptPosition;
             lower(value: ScriptPosition, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeSelectionStrategy: {
-            readFromCursor(c: Cursor): SelectionStrategy;
-            writeIntoCursor(value: SelectionStrategy, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): SelectionStrategy;
+            writeIntoCursor(value: SelectionStrategy, c: UniffiCursor): void;
             allocationSize(value: SelectionStrategy): number;
             lift(value: UniffiByteArray): SelectionStrategy;
             lower(value: SelectionStrategy, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeSentAndReceived: {
-            readFromCursor(c: Cursor): SentAndReceived;
-            writeIntoCursor(value: SentAndReceived, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): SentAndReceived;
+            writeIntoCursor(value: SentAndReceived, c: UniffiCursor): void;
             allocationSize(value: SentAndReceived): number;
             lift(value: UniffiByteArray): SentAndReceived;
             lower(value: SentAndReceived, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeSingleKeyDescriptorTemplate: {
-            readFromCursor(c: Cursor): SingleKeyDescriptorTemplate;
-            writeIntoCursor(value: SingleKeyDescriptorTemplate, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): SingleKeyDescriptorTemplate;
+            writeIntoCursor(value: SingleKeyDescriptorTemplate, c: UniffiCursor): void;
             allocationSize(value: SingleKeyDescriptorTemplate): number;
             lift(value: UniffiByteArray): SingleKeyDescriptorTemplate;
             lower(value: SingleKeyDescriptorTemplate, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeSpendAssets: {
-            readFromCursor(c: Cursor): SpendAssets;
-            writeIntoCursor(value: SpendAssets, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): SpendAssets;
+            writeIntoCursor(value: SpendAssets, c: UniffiCursor): void;
             allocationSize(value: SpendAssets): number;
             lift(value: UniffiByteArray): SpendAssets;
             lower(value: SpendAssets, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeSyncProgressInspector: FfiConverterObjectWithCallbacks<SyncProgressInspector>;
         FfiConverterTypeSyncScriptsRequest: {
-            readFromCursor(c: Cursor): SyncScriptsRequest;
-            writeIntoCursor(value: SyncScriptsRequest, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): SyncScriptsRequest;
+            writeIntoCursor(value: SyncScriptsRequest, c: UniffiCursor): void;
             allocationSize(value: SyncScriptsRequest): number;
             lift(value: UniffiByteArray): SyncScriptsRequest;
             lower(value: SyncScriptsRequest, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeTxBuilder: FfiConverterObject<TxBuilderLike>;
         FfiConverterTypeTxDetails: {
-            readFromCursor(c: Cursor): TxDetails;
-            writeIntoCursor(value: TxDetails, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): TxDetails;
+            writeIntoCursor(value: TxDetails, c: UniffiCursor): void;
             allocationSize(value: TxDetails): number;
             lift(value: UniffiByteArray): TxDetails;
             lower(value: TxDetails, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeTxInput: {
-            readFromCursor(c: Cursor): TxInput;
-            writeIntoCursor(value: TxInput, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): TxInput;
+            writeIntoCursor(value: TxInput, c: UniffiCursor): void;
             allocationSize(value: TxInput): number;
             lift(value: UniffiByteArray): TxInput;
             lower(value: TxInput, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeTxOrdering: {
-            readFromCursor(c: Cursor): TxOrdering;
-            writeIntoCursor(value: TxOrdering, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): TxOrdering;
+            writeIntoCursor(value: TxOrdering, c: UniffiCursor): void;
             allocationSize(value: TxOrdering): number;
             lift(value: UniffiByteArray): TxOrdering;
             lower(value: TxOrdering, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeTxOut: {
-            readFromCursor(c: Cursor): TxOut;
-            writeIntoCursor(value: TxOut, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): TxOut;
+            writeIntoCursor(value: TxOut, c: UniffiCursor): void;
             allocationSize(value: TxOut): number;
             lift(value: UniffiByteArray): TxOut;
             lower(value: TxOut, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeTxOutput: {
-            readFromCursor(c: Cursor): TxOutput;
-            writeIntoCursor(value: TxOutput, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): TxOutput;
+            writeIntoCursor(value: TxOutput, c: UniffiCursor): void;
             allocationSize(value: TxOutput): number;
             lift(value: UniffiByteArray): TxOutput;
             lower(value: TxOutput, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;
         };
         FfiConverterTypeWallet: FfiConverterObject<WalletLike>;
         FfiConverterTypeWordCount: {
-            readFromCursor(c: Cursor): WordCount;
-            writeIntoCursor(value: WordCount, c: Cursor): void;
+            readFromCursor(c: UniffiCursor): WordCount;
+            writeIntoCursor(value: WordCount, c: UniffiCursor): void;
             allocationSize(value: WordCount): number;
             lift(value: UniffiByteArray): WordCount;
             lower(value: WordCount, alloc: import("@ubjs/core").RustBufferAllocator): UniffiByteArray;

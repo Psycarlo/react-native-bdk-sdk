@@ -5,6 +5,32 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+Security fixes from `bdk_wallet` 3.2.1, working progress inspectors and more reliable Kyoto recovery. No API changes, but React Native 0.75 or later is now required.
+
+### Security
+
+- Bumped `bdk_wallet` to 3.2.1: syncs ignore unconfirmed transactions that spend the wallet's coins without valid signatures, and `BdkWallet.buildFeeBump` and `BdkWallet.replaceByFee` refuse to replace them (`BdkError.FeeBumpIrreplaceable`). A malicious server could use them to trick the wallet into signing a payment to an attacker
+- Updated Rust dependencies with known advisories, including `rustls`
+
+### Changed
+
+- React Native 0.75 or later is required. 0.74 no longer compiles
+- Bumped `uniffi-bindgen-react-native` and `@ubjs/core` to 0.31.0-8
+- Bumped `bdk_kyoto` to 0.19.0
+- Electrum syncs also fetch the outputs that new wallet transactions spend, so the fee of received transactions is known. The first sync after updating makes an extra request for each foreign transaction the wallet's history spends from
+- Electrum and Bitcoin Core RPC syncs fail with `BdkError.SyncFailed` if they can't get the data to verify an unconfirmed transaction that spends the wallet's taproot coins together with someone else's (e.g. a payjoin). Try again, or wait until it confirms
+- `KyotoNodeEventHandler.onInfo` no longer sends "Percent complete" messages. It reports heights instead: new chain heights, filter headers and every 1000th filter
+
+### Fixed
+
+- Kyoto recovery keeps looking past `usedScriptIndex`: after each used address it finds, it checks the next `usedScriptIndex + 1` (at least 25)
+- Native memory leak on each Kyoto info and warning message
+- Progress inspectors work. Before, every sync or full scan that was given one failed with "Cannot lower this object to a pointer"
+- `BdkRpcClient.getBlockHeight` and `BdkWallet.broadcastWithRpc` no longer wait for a running `BdkWallet.syncWithRpc` on the same client
+- `BdkWallet.syncWithRpc` saves the blocks it has synced even if reading the mempool then fails
+
 ## [0.9.0] - 2026-12-09
 
 Faster Electrum and Esplora syncs for wallets with many used addresses. No breaking changes.

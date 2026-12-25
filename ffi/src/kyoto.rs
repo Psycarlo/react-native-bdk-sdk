@@ -3,7 +3,9 @@ use std::sync::Arc;
 
 use bdk_kyoto::builder::{Builder, BuilderExt};
 use bdk_kyoto::wallets::Single;
-use bdk_kyoto::{HashCheckpoint, LightClient, Requester, SyncConfig, TrustedPeer, UpdateSubscriber};
+use bdk_kyoto::{
+    HashCheckpoint, Info, LightClient, Requester, SyncConfig, TrustedPeer, UpdateSubscriber,
+};
 use bdk_wallet::bitcoin::{self, BlockHash};
 use tokio::sync::Mutex as AsyncMutex;
 
@@ -72,7 +74,7 @@ impl KyotoClient {
         // `build_with_wallet` snapshots the wallet's scripts and checkpoint, so the
         // client is independent of the wallet after construction (no borrow held).
         let light_client: LightClient<_, Single> = {
-            let w = wallet.inner.lock().unwrap();
+            let mut w = wallet.inner.lock().unwrap();
             match scan_type {
                 KyotoScanType::Sync => builder
                     .build_with_wallet(&w, SyncConfig::sync_from_last_checkpoint().build())?,
@@ -84,10 +86,9 @@ impl KyotoClient {
                     start,
                 } => {
                     let cp = to_checkpoint(start, network)?;
-                    builder.build_with_wallet(
-                        &w,
-                        SyncConfig::wallet_recovery_sync(cp, used_script_index).build(),
-                    )?
+                    let w = wallet.reload_for_recovery(&mut w, used_script_index)?;
+                    builder
+                        .build_with_wallet(&w, SyncConfig::wallet_recovery_sync(cp).build())?
                 }
             }
         };
@@ -100,7 +101,9 @@ impl KyotoClient {
         let mut info_rx = logging.info_subscriber;
         crate::RUNTIME.spawn(async move {
             while let Some(info) = info_rx.recv().await {
-                info_handler.on_info(info.to_string());
+                if should_forward_info(&info) {
+                    info_handler.on_info(info.to_string());
+                }
             }
         });
         let warn_handler = handler;
@@ -144,6 +147,15 @@ impl Drop for KyotoClient {
         // Best-effort: stop the background node when the client is dropped so we
         // don't leak a running P2P node. Errors (already-stopped) are ignored.
         let _ = self.requester.shutdown();
+    }
+}
+
+/// Kyoto reports every filter it checks, which is hundreds of thousands in a
+/// mainnet recovery. Only let one in 1000 cross the FFI boundary.
+pub(crate) fn should_forward_info(info: &Info) -> bool {
+    match info {
+        Info::FilterAdded(height) => height % 1000 == 0,
+        _ => true,
     }
 }
 

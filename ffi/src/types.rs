@@ -234,7 +234,9 @@ pub enum KyotoScanType {
     Sync,
     /// Rescan the chain to recover history. Use the first time a wallet is restored.
     Recovery {
-        /// Highest derivation index known to have been used (lookahead during recovery).
+        /// Highest derivation index known to have been used. The recovery checks
+        /// the scripts up to it, and after each used script it finds, the next
+        /// `used_script_index + 1` (at least 25).
         used_script_index: u32,
         /// Block height/hash at which to begin the rescan.
         start: KyotoRecoveryStart,

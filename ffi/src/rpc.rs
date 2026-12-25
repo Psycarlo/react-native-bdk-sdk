@@ -1,7 +1,8 @@
 use std::path::PathBuf;
-use std::sync::Mutex;
+use std::sync::{Mutex, PoisonError};
 
-use bdk_bitcoind_rpc::bitcoincore_rpc::{Auth, Client, RpcApi};
+use bdk_bitcoind_rpc::bitcoincore_rpc::jsonrpc::{serde::Deserialize, serde_json};
+use bdk_bitcoind_rpc::bitcoincore_rpc::{self, Auth, Client, RpcApi};
 
 use crate::error::BdkError;
 
@@ -15,7 +16,22 @@ use crate::error::BdkError;
 /// [`Wallet::broadcast_with_rpc`].
 #[derive(uniffi::Object)]
 pub struct RpcClient {
-    pub(crate) inner: Mutex<Client>,
+    pub(crate) inner: SerialClient,
+}
+
+/// Makes one call at a time. After a timeout, `Client` briefly lets other
+/// threads use the connection before it closes it, and the next call could then
+/// get the late reply to the one that timed out.
+pub(crate) struct SerialClient(Mutex<Client>);
+
+impl RpcApi for SerialClient {
+    fn call<T: for<'a> Deserialize<'a>>(
+        &self,
+        cmd: &str,
+        args: &[serde_json::Value],
+    ) -> bitcoincore_rpc::Result<T> {
+        self.0.lock().unwrap_or_else(PoisonError::into_inner).call(cmd, args)
+    }
 }
 
 #[uniffi::export]
@@ -45,17 +61,19 @@ impl RpcClient {
         })?;
 
         Ok(Self {
-            inner: Mutex::new(client),
+            inner: SerialClient(Mutex::new(client)),
         })
     }
 
     /// The node's current chain-tip height. Blocks the calling thread on a
     /// single RPC round-trip (fast against a local node).
     pub fn get_block_height(&self) -> Result<u32, BdkError> {
-        let client = self.inner.lock().unwrap();
-        let height = client.get_block_count().map_err(|e| BdkError::SyncFailed {
-            message: format!("RPC get_block_count failed: {}", e),
-        })?;
+        let height = self
+            .inner
+            .get_block_count()
+            .map_err(|e| BdkError::SyncFailed {
+                message: format!("RPC get_block_count failed: {}", e),
+            })?;
         Ok(height as u32)
     }
 }

@@ -38,6 +38,7 @@ import type {
   TxOrdering,
 } from './generated/bdk_ffi';
 
+import './callbacks';
 import {
   ElectrumClient,
   EsploraClient,
@@ -72,7 +73,8 @@ export type ConfirmationBlockTimeN = {
 /**
  * Number-friendly sync progress callback. `consumed` items processed out of
  * `total` items in the request — `consumed / total` is a completion fraction.
- * Called from a background thread; keep it fast and non-blocking.
+ * Called from a background thread; keep it fast and non-blocking. The sync
+ * fails if it throws.
  */
 export type SyncProgressInspectorN = {
   inspect(consumed: number, total: number): void;
@@ -82,6 +84,7 @@ export type SyncProgressInspectorN = {
  * Number-friendly full-scan progress callback. A full scan has no fixed total
  * (stop-gap driven), so only the running `visited` count of scripts is given,
  * not a fraction. Called from a background thread; keep it fast and non-blocking.
+ * The scan fails if it throws.
  */
 export type FullScanProgressInspectorN = {
   inspect(keychain: KeychainKind, index: number, visited: number): void;
@@ -101,6 +104,7 @@ export type RpcSyncProgressN = {
  * Number-friendly RPC sync progress callback. Unlike Electrum/Esplora, an RPC
  * sync walks blocks toward a known tip, so `progress` is a real fraction (not a
  * raw count). Called from a background thread; keep it fast and non-blocking.
+ * The sync fails if it throws.
  */
 export type RpcSyncProgressInspectorN = {
   inspect(progress: RpcSyncProgressN): void;
@@ -365,24 +369,33 @@ function toAsyncOpts(
 
 // Bridge the number-friendly inspector callbacks to the bigint-based FFI ones.
 // Counts here fit comfortably in a JS number (well under 2^53), so the bigint
-// → number conversion is lossless.
+// → number conversion is lossless. An aborted Electrum call keeps running for a
+// while in Rust, so stop reporting its progress.
 function adaptSyncInspector(
-  inspector?: SyncProgressInspectorN
+  inspector?: SyncProgressInspectorN,
+  options?: SyncOptions
 ): SyncProgressInspector | undefined {
   if (!inspector) return undefined;
+  const signal = options?.signal;
   return {
-    inspect: (consumed, total) =>
-      inspector.inspect(Number(consumed), Number(total)),
+    inspect: (consumed, total) => {
+      if (signal?.aborted) return;
+      inspector.inspect(Number(consumed), Number(total));
+    },
   };
 }
 
 function adaptFullScanInspector(
-  inspector?: FullScanProgressInspectorN
+  inspector?: FullScanProgressInspectorN,
+  options?: SyncOptions
 ): FullScanProgressInspector | undefined {
   if (!inspector) return undefined;
+  const signal = options?.signal;
   return {
-    inspect: (keychain, index, visited) =>
-      inspector.inspect(keychain, index, Number(visited)),
+    inspect: (keychain, index, visited) => {
+      if (signal?.aborted) return;
+      inspector.inspect(keychain, index, Number(visited));
+    },
   };
 }
 
@@ -720,7 +733,7 @@ export class BdkWallet {
     return this.inner.fullScanWithEsplora(
       resolveEsplora(client),
       BigInt(stopGap),
-      adaptFullScanInspector(inspector),
+      adaptFullScanInspector(inspector, options),
       toAsyncOpts(options)
     );
   }
@@ -734,7 +747,7 @@ export class BdkWallet {
     return this.inner.syncWithEsplora(
       resolveEsplora(client),
       BigInt(stopGap),
-      adaptSyncInspector(inspector),
+      adaptSyncInspector(inspector, options),
       toAsyncOpts(options)
     );
   }
@@ -750,7 +763,7 @@ export class BdkWallet {
     return this.inner.fullScanWithElectrum(
       resolveElectrum(client),
       BigInt(stopGap),
-      adaptFullScanInspector(inspector),
+      adaptFullScanInspector(inspector, options),
       toAsyncOpts(options)
     );
   }
@@ -764,7 +777,7 @@ export class BdkWallet {
     return this.inner.syncWithElectrum(
       resolveElectrum(client),
       BigInt(stopGap),
-      adaptSyncInspector(inspector),
+      adaptSyncInspector(inspector, options),
       toAsyncOpts(options)
     );
   }
@@ -800,7 +813,7 @@ export class BdkWallet {
     return this.inner.syncScriptsWithEsplora(
       resolveEsplora(client),
       request,
-      adaptSyncInspector(inspector),
+      adaptSyncInspector(inspector, options),
       toAsyncOpts(options)
     );
   }
@@ -815,7 +828,7 @@ export class BdkWallet {
     return this.inner.syncScriptsWithElectrum(
       resolveElectrum(client),
       request,
-      adaptSyncInspector(inspector),
+      adaptSyncInspector(inspector, options),
       toAsyncOpts(options)
     );
   }
