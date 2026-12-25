@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-Security fixes from `bdk_wallet` 3.2.1 and more reliable Kyoto recovery. No breaking changes.
+Security fixes from `bdk_wallet` 3.2.1 and more reliable Kyoto recovery. No API changes, but React Native 0.75 or later is now required.
 
 ### Security
 
@@ -16,6 +16,8 @@ Security fixes from `bdk_wallet` 3.2.1 and more reliable Kyoto recovery. No brea
 
 ### Changed
 
+- React Native 0.75 or later is required. 0.74 no longer compiles
+- Bumped `uniffi-bindgen-react-native` and `@ubjs/core` to 0.31.0-8
 - Bumped `bdk_kyoto` to 0.19.0
 - Electrum syncs also fetch the outputs that new wallet transactions spend, so the fee of received transactions is known. The first sync after updating makes an extra request for each foreign transaction the wallet's history spends from
 - Electrum and Bitcoin Core RPC syncs fail with `BdkError.SyncFailed` if they can't get the data to verify an unconfirmed transaction that spends the wallet's taproot coins together with someone else's (e.g. a payjoin). Try again, or wait until it confirms
@@ -24,6 +26,7 @@ Security fixes from `bdk_wallet` 3.2.1 and more reliable Kyoto recovery. No brea
 ### Fixed
 
 - Kyoto recovery keeps looking past `usedScriptIndex`: after each used address it finds, it checks the next `usedScriptIndex + 1` (at least 25)
+- Native memory leak on each Kyoto info and warning message
 
 ## [0.9.0] - 2026-12-09
 

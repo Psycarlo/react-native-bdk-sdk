@@ -9,11 +9,11 @@ importers:
   .:
     dependencies:
       '@ubjs/core':
-        specifier: 0.31.0-5
-        version: 0.31.0-5
+        specifier: 0.31.0-8
+        version: 0.31.0-8
       uniffi-bindgen-react-native:
-        specifier: 0.31.0-5
-        version: 0.31.0-5
+        specifier: 0.31.0-8
+        version: 0.31.0-8
     devDependencies:
       '@expo/config-plugins':
         specifier: ^57.0.9
@@ -1565,8 +1565,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@ubjs/core@0.31.0-5':
-    resolution: {integrity: sha512-oRBRtyYOhaodiOY3rLMZFgAHGFMmD44XefMpsAx4Ja0/rO+45kVdQB1VZsblQMLYxP965i3IHm56eymgo3I5eQ==}
+  '@ubjs/core@0.31.0-8':
+    resolution: {integrity: sha512-jkCckXuDkjX8PUlNRAHg5JzvqzKKZVx9Qxk3s+tVbeuycqdtQYXVdXQse/yJxY4mQjGQzl30+t4jNeDbiDrQ5A==}
 
   '@ungap/structured-clone@1.4.0':
     resolution: {integrity: sha512-1mEZtMKPM09vDmQt5y7YvmN2+DFTP7Tg0EWXdic8/C6VRnpb33e4ghisCIE3WZjsE2N8mf+QV1Zqh7ZFYLWInQ==}
@@ -4822,8 +4822,8 @@ packages:
     resolution: {integrity: sha512-+QBBXBCvifc56fsbuxZQ6Sic3wqqc3WWaqxs58gvJrcOuN83HGTCwz3oS5phzU9LthRNE9VrJCFCLUgHeeFnfA==}
     engines: {node: '>=18'}
 
-  uniffi-bindgen-react-native@0.31.0-5:
-    resolution: {integrity: sha512-YtL3gTe+RVXAQx/2P2Iuypic/CunRZC65Cs47v//YRfwWNYU4Ufd1jT3rqxSrH5b5QFCYblP89Nf/9ssZRvNgg==}
+  uniffi-bindgen-react-native@0.31.0-8:
+    resolution: {integrity: sha512-cW9ixYjkJw08vCcNlbK1/3icNnLuw1XRIvvHMzKt52iOs4mZXVVXzRnZYqaTB/ytFG8uwIZdg/6hLCGJxGgW7g==}
     hasBin: true
 
   universalify@0.1.2:
@@ -7472,7 +7472,7 @@ snapshots:
   '@typescript/typescript-win32-x64@7.0.2':
     optional: true
 
-  '@ubjs/core@0.31.0-5': {}
+  '@ubjs/core@0.31.0-8': {}
 
   '@ungap/structured-clone@1.4.0': {}
 
@@ -11822,7 +11822,7 @@ snapshots:
 
   unicorn-magic@0.3.0: {}
 
-  uniffi-bindgen-react-native@0.31.0-5: {}
+  uniffi-bindgen-react-native@0.31.0-8: {}
 
   universalify@0.1.2: {}
 

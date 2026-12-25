@@ -18,7 +18,7 @@ A modern, lightweight, descriptor-based wallet library written in Rust! And now,
 
 ## Requirements
 
-- React Native **0.74+**
+- React Native **0.75+**
 - **New Architecture enabled** (`newArchEnabled=true`) — this library uses TurboModules via JSI and does not support the old bridge. React Native 0.76+ has New Architecture on by default.
 
 ## Installation
