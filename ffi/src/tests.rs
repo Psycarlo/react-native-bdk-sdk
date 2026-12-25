@@ -34,6 +34,22 @@ fn new_wallet() -> Arc<Wallet> {
     )
 }
 
+/// Like `new_wallet`, but watch-only and from one multipath descriptor.
+/// Miniscript can't parse multipath private keys.
+fn new_multipath_wallet() -> Arc<Wallet> {
+    use bdk_wallet::bitcoin::bip32::{DerivationPath, Xpriv, Xpub};
+    use std::str::FromStr;
+
+    let secp = bitcoin::secp256k1::Secp256k1::new();
+    let xprv = Xpriv::from_str(XPRV).unwrap();
+    let path = DerivationPath::from_str("m/84'/1'/0'").unwrap();
+    let xpub = Xpub::from_priv(&secp, &xprv.derive_priv(&secp, &path).unwrap());
+    let fp = xprv.fingerprint(&secp);
+    let desc = format!("wpkh([{fp}/84'/1'/0']{xpub}/<0;1>/*)");
+
+    Arc::new(Wallet::new_from_multipath(desc, Network::Regtest, ":memory:".into()).unwrap())
+}
+
 fn block_on<F: std::future::Future>(f: F) -> F::Output {
     crate::RUNTIME.block_on(f)
 }
@@ -544,20 +560,8 @@ fn sign_with_descriptors_errors_and_wrong_keys() {
 
 #[test]
 fn sign_multipath_wallet_with_single_path_descriptors() {
-    // Watch-only multipath wallet; miniscript can't parse multipath private keys,
-    // so sign with one private descriptor per path.
-    use bdk_wallet::bitcoin::bip32::{DerivationPath, Xpriv, Xpub};
-    use std::str::FromStr;
-
-    let secp = bitcoin::secp256k1::Secp256k1::new();
-    let xprv = Xpriv::from_str(XPRV).unwrap();
-    let path = DerivationPath::from_str("m/84'/1'/0'").unwrap();
-    let xpub = Xpub::from_priv(&secp, &xprv.derive_priv(&secp, &path).unwrap());
-    let fp = xprv.fingerprint(&secp);
-    let desc = format!("wpkh([{fp}/84'/1'/0']{xpub}/<0;1>/*)");
-
-    let wallet =
-        Arc::new(Wallet::new_from_multipath(desc, Network::Regtest, ":memory:".into()).unwrap());
+    // Sign with one private descriptor per path.
+    let wallet = new_multipath_wallet();
     fund(&wallet, 100_000, 1);
 
     let res = block_on(wallet.clone().create_psbt(send_params(10_000, 1.0))).unwrap();
@@ -997,4 +1001,69 @@ fn run_async_aborts_its_task_when_dropped() {
         );
         std::thread::sleep(Duration::from_millis(10));
     }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+//  Kyoto
+// ═══════════════════════════════════════════════════════════════════════════════
+
+/// Pay external script `index` of `w` and return whether the wallet noticed.
+fn notices_payment_to(w: &mut bdk_wallet::Wallet, index: u32) -> bool {
+    let external = bdk_wallet::KeychainKind::External;
+    let mut tx = funding_tx(w, 10_000, 9, 2);
+    tx.output[0].script_pubkey = w.peek_address(external, index).script_pubkey();
+    let txid = tx.compute_txid();
+    w.apply_unconfirmed_txs([(tx, 1)]);
+    w.get_tx(txid).is_some()
+}
+
+#[test]
+fn reload_with_lookahead_watches_more_scripts_and_keeps_history() {
+    for wallet in [new_wallet(), new_multipath_wallet()] {
+        // Funding is only staged, so this also covers persisting before the reload.
+        let funding = fund(&wallet, 100_000, 1);
+
+        let mut w = wallet.inner.lock().unwrap();
+        let mut reloaded = wallet.reload_with_lookahead(&mut w, 100).unwrap();
+        assert_eq!(reloaded.spk_index().lookahead(), 100);
+        assert_eq!(reloaded.latest_checkpoint(), w.latest_checkpoint());
+        assert!(reloaded.get_utxo(funding).is_some());
+
+        assert!(notices_payment_to(&mut reloaded, 90));
+        assert!(!notices_payment_to(&mut w, 90));
+    }
+}
+
+#[test]
+fn kyoto_recovery_client_starts_for_a_used_script_index() {
+    struct Ignore;
+    impl KyotoNodeEventHandler for Ignore {
+        fn on_info(&self, _: String) {}
+        fn on_warning(&self, _: String) {}
+    }
+
+    let client = KyotoClient::new(
+        new_wallet(),
+        KyotoScanType::Recovery {
+            used_script_index: 100,
+            start: KyotoRecoveryStart::Genesis,
+        },
+        1,
+        vec!["127.0.0.1".into()],
+        String::new(),
+        Arc::new(Ignore),
+    )
+    .unwrap();
+    client.shutdown().unwrap();
+}
+
+#[test]
+fn kyoto_filter_messages_are_thinned_out() {
+    use bdk_kyoto::Info;
+
+    let forwarded = (1..=5_000)
+        .filter(|height| crate::kyoto::should_forward(&Info::FilterAdded(*height)))
+        .collect::<Vec<_>>();
+    assert_eq!(forwarded, [1_000, 2_000, 3_000, 4_000, 5_000]);
+    assert!(crate::kyoto::should_forward(&Info::NewChainHeight(1)));
 }

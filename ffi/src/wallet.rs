@@ -1349,6 +1349,23 @@ impl Wallet {
             })
     }
 
+    /// Persist `wallet`, then load a separate copy of it that watches
+    /// `lookahead` scripts past the last revealed one of each keychain.
+    pub(crate) fn reload_with_lookahead(
+        &self,
+        wallet: &mut PersistedWallet<Connection>,
+        lookahead: u32,
+    ) -> Result<PersistedWallet<Connection>, BdkError> {
+        self.persist_wallet(wallet)?;
+        let mut conn = self.conn.lock().unwrap();
+        bdk_wallet::Wallet::load()
+            .lookahead(lookahead)
+            .load_wallet(&mut *conn)?
+            .ok_or_else(|| BdkError::PersistError {
+                message: "Wallet not found in its database".into(),
+            })
+    }
+
     fn auto_persist(&self, wallet: &mut PersistedWallet<Connection>) {
         let _ = self.persist_wallet(wallet);
     }
