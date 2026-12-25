@@ -666,6 +666,9 @@ impl Wallet {
                     }
                 }
 
+                // Keep the blocks even if the mempool step fails.
+                self.persist_wallet(&mut self.inner.lock().unwrap())?;
+
                 // Unconfirmed mempool, if requested.
                 if fetch_mempool {
                     let mempool = emitter.mempool().map_err(|e| BdkError::SyncFailed {
@@ -815,7 +818,6 @@ impl Wallet {
         let txid = tx.compute_txid().to_string();
         crate::run_async(async move {
             tokio::task::spawn_blocking(move || {
-                use bdk_bitcoind_rpc::bitcoincore_rpc::RpcApi;
                 client
                     .inner
                     .send_raw_transaction(&tx)

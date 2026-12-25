@@ -75,7 +75,8 @@ impl ElectrumClient {
 
 impl ElectrumClient {
     /// Waits for calls that already use the client. An inspector that throws
-    /// panics during a sync, which leaves the client usable, so ignore that.
+    /// panics while the lock is held, but the client stays usable, so ignore the
+    /// poisoning.
     pub(crate) fn lock(&self) -> MutexGuard<'_, BdkElectrumClient<Client>> {
         self.inner.lock().unwrap_or_else(PoisonError::into_inner)
     }
